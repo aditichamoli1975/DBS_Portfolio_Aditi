@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.parquet
+*.wal
+*.shm
+
+# Environment and editor files
+.env
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
