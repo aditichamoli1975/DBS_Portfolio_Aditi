@@ -1,78 +1,29 @@
-# Module 1
+# Module 01 — Introduction and Local Toolchain
 
-> **Example module** from the IoT introduction class. Adjust the headings and tasks to match your actual course content.
+This module records the initial repository setup, development environment, SQLite shell practice, introductory SQL exercises, and first data-ingestion experiments.
 
-> When you start editing this file, remove this description.
->
-> Usually the first things you have to document are some inspirations hinting at what
-> you might be able to build in this class, a personal profile description regarding
-> programming expertise, previous MCU knowledge, creative qualities, and expectations
+## Learning goals
 
-Module description
+- **LG1 — Toolchain:** establish a reproducible Python, Git, VS Code, and SQLite workflow.
+- **LG2 — SQLite shell:** create and inspect a local database and execute SQL scripts.
+- **LG3 — SQL basics:** practise filtering, sorting, joins, and aggregation.
+- **LG4 — Data and performance:** load sample data, measure queries, and inspect query plans.
 
-## Learning Goals
+## Tasks and evidence
 
-> **How to use the learning goals.** Copy the module's learning goals from the course workbook into the block below. Keep the `LG1`, `LG2`, … IDs and a one-word keyword. In each task, write `Proves: LG2` (or link to `[LG2](#lg2)`) so you can find the evidence quickly at checkpoint time. In the **Evidence** line under each goal, link to the task that proves it.
+| Task | Work to document | Evidence |
+|---|---|---|
+| 1–2 | Repository setup and collaboration workflow | Repository configuration and notes |
+| 3 | Python environment and dependency setup | Commands, configuration, successful checks |
+| 4 | SQLite command-line shell tour | SQL session and schema inspection |
+| 5 | SQL Island or equivalent SQL practice | [sql-island.md](sql-island.md) |
+| 6 | Synthetic telemetry generation and loading | Script, schema, row counts, measured timings |
+| 7 | LLM-assisted query-plan verification | Query, explanation, and independently checked plan |
 
-<a id="lg1"></a>
-### LG1 — `<keyword>`
+## Working files
 
-<copy the goal here>
+Add scripts, SQL files, and result captures for each task in this folder. Generated database files should remain local and be excluded by `.gitignore`.
 
-**Evidence:** [Task Inspirations](#task-inspirations)
+## Reflection
 
-<a id="lg2"></a>
-### LG2 — `<keyword>`
-
-<copy the goal here>
-
-**Evidence:** [Task Personal Profile](#task-personal-profile)
-
-<a id="lg3"></a>
-### LG3 — `<keyword>`
-
-<copy the goal here>
-
-**Evidence:** [Task What is IoT](#task-what-is-iot)
-
-<a id="task-inspirations"></a>
-## Task Inspirations
-
-**Proves:** [LG1](#lg1)
-
-- Inspiration 1
-- Inspiration 2
-
-<a id="task-personal-profile"></a>
-## Task Personal Profile
-
-**Proves:** [LG2](#lg2)
-
-<a id="task-what-is-iot"></a>
-## Task What is IoT
-
-**Proves:** [LG3](#lg3)
-
-Domains and included areas:
-
--
--
-
-Commonly used (data) protocols:
-
--
--
-
-Typical devices (appliance or micro controller):
-
--
--
-
-Challenges:
-
--
--
-
-## Reflection 1
-
-[Reflection 1](../Reflections/ref01.md)
+When complete, link the relevant entry from [Reflections](../Reflections/README.md).
