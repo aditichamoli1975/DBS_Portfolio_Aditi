@@ -101,3 +101,21 @@ This repository remains private. The syllabus requires it to be public or readab
 ## Completion rule
 
 A file in GitHub proves that an artefact exists; it does not prove that the author executed it or took part in a class activity. The final review should distinguish **implemented**, **locally run**, **captured as evidence**, and **personally reflected on**. Do not mark a task complete until the relevant kind of evidence exists.
+
+
+## Automated evidence added to CI
+
+The portfolio workflow now attempts a clean, sequential run of the reproducible technical exercises for Modules 1–6b on GitHub Actions using Python 3.14 and the dependencies resolved by `uv sync`. It saves command output as the `portfolio-module-run-evidence` workflow artifact (30-day retention) and publishes `uv.lock` separately.
+
+The run logs cover:
+- Module 1 smoke checks and telemetry-audit regression tests.
+- Module 2 legacy fixture rebuild, SQL audits and contract tests.
+- Module 3 dataset setup, query/index benchmarks and injection demonstration.
+- Module 4 clean setup, two ingestion passes, trigger tests, read-only check and update test.
+- Module 5 complete pipeline.
+- Module 6a SQLite/DuckDB comparison, plans, boundary/compression tests and two refresh checks.
+- Module 6b JSON, key-value and local SQLite concurrency-fallback exercises.
+
+**Interpretation:** a successful CI run is reproducibility evidence for the checked-in code in the GitHub-hosted Linux environment. It is not proof that I ran the exercises on my own computer, attended a pod discussion, used an LLM in a particular way, or observed the course PostgreSQL server. Do not copy CI timings into a claim about local-machine performance. For final submission, download the run artifact, compare the outputs with the expected behaviour, and separately record local environment details where the assignment requires them.
+
+The workflow does not claim to complete Module 7. WeatherSense remains in its separate repository and still needs its own clean-run demonstration, project/team evidence, and presentation preparation. Personal reflection and classroom interaction evidence also remains the author's responsibility.
