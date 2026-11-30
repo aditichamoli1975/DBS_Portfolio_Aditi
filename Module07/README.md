@@ -50,3 +50,9 @@ The plan still needs real dates. The contribution record should describe only wo
 - [ ] Rehearse the live demo and prepare for the individual discussion
 
 Keep the final-project files in their existing repository. This page is a navigation and assessment map, not a duplicate copy of the project.
+
+## Project boundary and individual evidence
+
+WeatherSense is the applied project that brings several course ideas together: local persistence, structured validation, ingestion, analytical queries and a runnable interface. Its implementation remains in the separate project repository; this portfolio page maps the project to the syllabus and records what evidence is still required.
+
+I will distinguish team-level artefacts from my own contribution. The individual-contribution record should name the files or decisions I personally worked on and link to commits or other verifiable evidence. A planned feature is not a completed feature, and a sample CSV is not evidence of a live sensor deployment. The final presentation should demonstrate a clean rebuild, a representative query and one failure case, using the actual project state at submission time.
