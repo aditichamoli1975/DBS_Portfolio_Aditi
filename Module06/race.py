@@ -1,0 +1,90 @@
+import sqlite3
+import statistics
+import time
+from pathlib import Path
+
+import duckdb
+
+RUNS = 5
+
+here = Path(__file__).parent
+sq = sqlite3.connect(here / "history.db")
+duck = duckdb.connect()
+pq = str(here / "report_history.parquet")
+
+dashboard = """
+SELECT machine_id, site, technician, SUM(part_price) AS cost
+FROM {src}
+WHERE done_on >= '2026-01-01'
+GROUP BY machine_id, site, technician
+"""
+
+monthly_sqlite = """
+SELECT strftime('%Y-%m', done_on) AS month,
+       machine_id, COUNT(*) AS jobs, SUM(part_price) AS cost
+FROM report_history
+GROUP BY month, machine_id
+ORDER BY month, machine_id
+"""
+
+monthly_duckdb = """
+SELECT strftime(done_on, '%Y-%m') AS month,
+       machine_id, COUNT(*) AS jobs, SUM(part_price) AS cost
+FROM read_parquet('{pq}')
+GROUP BY month, machine_id
+ORDER BY month, machine_id
+"""
+
+
+def timed_ms(fn):
+    t0 = time.perf_counter()
+    fn()
+    return (time.perf_counter() - t0) * 1000
+
+
+def spread(times):
+    return f"{min(times):.1f}-{max(times):.1f}"
+
+
+queries = [
+    (
+        "dashboard",
+        lambda: sq.execute(
+            dashboard.format(src="report_history")
+        ).fetchall(),
+        lambda: duck.execute(
+            dashboard.format(src=f"read_parquet('{pq}')")
+        ).fetchall(),
+    ),
+    (
+        "monthly",
+        lambda: sq.execute(monthly_sqlite).fetchall(),
+        lambda: duck.execute(
+            monthly_duckdb.format(pq=pq)
+        ).fetchall(),
+    ),
+]
+
+for name, run_sqlite, run_duckdb in queries:
+    run_sqlite()  # warm-up
+    run_duckdb()
+
+    sqlite_times = []
+    duckdb_times = []
+
+    for _ in range(RUNS):
+        sqlite_times.append(timed_ms(run_sqlite))
+        duckdb_times.append(timed_ms(run_duckdb))
+
+    s = statistics.median(sqlite_times)
+    d = statistics.median(duckdb_times)
+
+    print(
+        f"{name:10s} "
+        f"sqlite {s:7.1f} ms [{spread(sqlite_times)}] "
+        f"duckdb {d:7.1f} ms [{spread(duckdb_times)}] "
+        f"{s / d:6.1f}x"
+    )
+
+sq.close()
+duck.close()

@@ -1,61 +1,150 @@
-# Module 2
+# Module 2 – Database Modeling and Integrity
 
-> **Example module** from the IoT introduction class. Adjust the headings and tasks to match your actual course content.
+This module documents practical work on database modeling, cardinality, database integrity, data validation, schema repair, and EER inheritance.
 
-We are going to show here notes for Task 1, 2, 3, 4, and 5 to prove
+The practical exercises use a maintenance database consisting of machines, maintenance jobs, technicians, and spare parts.
 
 ## Learning Goals
 
-> **How to use the learning goals.** Copy the module's learning goals from the course workbook into the block below. Keep the `LG1`, `LG2`, … IDs and a one-word keyword. In each task, write `Proves: LG2` (or link to `[LG2](#lg2)`) so you can find the evidence quickly at checkpoint time. In the **Evidence** line under each goal, link to the task that proves it.
+This module covers the following topics:
 
-<a id="lg1"></a>
-### LG1 — `<keyword>`
+- Relational database design and cardinality.
+- Database integrity and identification of data defects.
+- Application-level validation and database constraints.
+- EER generalization and inheritance.
 
-<copy the goal here>
+---
 
-**Evidence:** [Task 1](#task-1)
+## Task 1 – Cardinality Analysis
 
-<a id="lg2"></a>
-### LG2 — `<keyword>`
+This task investigates the relationships and cardinalities within the maintenance database.
 
-<copy the goal here>
+The analysis includes:
 
-**Evidence:** [Task 2](#task-2)
+- Number of parts used in each maintenance job.
+- One-to-many relationship between machines and maintenance jobs.
+- Candidate key tests for machine names and serial numbers.
+- Number of jobs performed by each technician.
+- Candidate key analysis for part numbers.
 
-<a id="lg3"></a>
-### LG3 — `<keyword>`
+**Task 1 Files:**
 
-<copy the goal here>
+- [Task 1 – SQL Queries](task1_cardinality.sql)
+- [Task 1 – Query Results](task1_results.txt)
 
-**Evidence:** [Task 3](#task-3)
+---
 
-<a id="task-1"></a>
-## Task 1 — `<short title>`
+## Task 2 – Database Integrity Defects
 
-**Proves:** [LG1](#lg1)
+This task identifies and demonstrates integrity problems in the original maintenance database.
 
-This task was executed by myself.
+The identified defects include:
 
-<a id="task-2"></a>
-## Task 2 — `<short title>`
+- Orphan maintenance jobs.
+- Duplicate part numbers.
+- Unit prices stored as text instead of numeric values.
+- Invalid installation dates.
+- Many-to-many relationships incorrectly represented using comma-separated values.
 
-**Proves:** [LG2](#lg2)
+**Task 2 Files:**
 
-This task was executed by my partner. The implementation was about ...
-It is [here](https://github.com/partner/iot-portfolio/Module02/README.md#task-2).
+- [Task 2 – SQL Queries](task2_defects.sql)
+- [Task 2 – Query Results](task2_results.txt)
 
-<a id="task-3"></a>
-## Task 3 — `<short title>`
+---
 
-**Proves:** [LG3](#lg3)
+## Task 3 – Data Contract and Schema Repair
 
-...
+This task implements a repaired database schema and application-level data validation.
 
-## Reflection 2
+The implementation uses:
+
+- Pydantic models for data validation.
+- SQLAlchemy for database table definitions.
+- Primary keys and foreign keys.
+- Unique constraints.
+- DATE and NUMERIC data types.
+- A junction table to represent many-to-many relationships.
+
+The validation demo tests invalid dates and serial numbers without the required prefix.
+
+**Task 3 Files:**
+
+- [Task 3 – Python Implementation](contract.py)
+- [Task 3 – Generated Database DDL](contract_ddl.txt)
+
+---
+
+## Task 4 – EER Inheritance
+
+This task explores EER generalization by specializing the Machine entity into two subtypes:
+
+- CNC Mill
+- Injection Molder
+
+Two alternative relational database designs are implemented and compared:
+
+1. Single-table approach using a discriminator column and CHECK constraints.
+2. Supertype/subtype approach using shared primary keys and foreign keys.
+
+The implementation demonstrates disjoint specialization, subtype-specific constraints, and the advantages and disadvantages of both approaches.
+
+**Task 4 Files:**
+
+- [Task 4 – SQL Implementation](task4_inheritance.sql)
+- [Task 4 – Query Results](task4_results.txt)
+
+---
+
+## ER Diagram
+
+The following diagram illustrates the structure of the maintenance database and the relationships between its entities.
+
+
+```mermaid
+erDiagram
+    MACHINE ||--o{ MAINT_JOB : services
+    TECHNICIAN ||--o{ MAINT_JOB : performs
+    MAINT_JOB ||--o{ JOB_PART : uses
+    PART ||--o{ JOB_PART : included_in
+
+    MACHINE {
+        int machine_id PK
+        string serial_no UK
+        string machine_name
+        string site
+        date installed
+    }
+
+    TECHNICIAN {
+        int technician_id PK
+        string name
+    }
+
+    MAINT_JOB {
+        int job_id PK
+        int machine_id FK
+        int technician_id FK
+        date done_on
+    }
+
+    PART {
+        string part_no PK
+        string description
+        decimal unit_price
+    }
+
+    JOB_PART {
+        int job_id PK
+        string part_no PK
+    }
+```
+
+
+**Diagram source:** [er_diagram.mmd](er_diagram.mmd)
+
+---
+
+## Reflection
 
 [Reflection 2](../Reflections/ref02.md)
-
-If the module is longer than 1 week, you might have several reflections within it. If not, delete this and the following.
-
-## Reflection 3
-[Reflection 3](../Reflections/ref03.md)

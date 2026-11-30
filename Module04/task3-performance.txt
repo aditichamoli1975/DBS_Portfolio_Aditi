@@ -1,0 +1,30 @@
+MODULE 04 - TASK 3: TRIGGER PERFORMANCE
+
+Test environment:
+Python 3.14
+SQLite database
+10,000 inserted reading rows
+
+Results:
+
+Without trigger: 0.006617 seconds
+With trigger:    0.020664 seconds
+
+Alarm rows: 10,000
+Measured overhead: 212.28%
+
+Analysis:
+
+The trigger increased the insertion time by approximately
+212.28%, making the operation about 3.12 times slower.
+
+This happens because the AFTER INSERT trigger executes
+for every inserted row and creates a corresponding alarm
+record when the vibration value exceeds 2.0 mm/s.
+
+Conclusion:
+
+Triggers provide automatic data integrity and alarm
+handling, but they introduce additional write overhead.
+Their use on high-volume ingestion paths should therefore
+be considered carefully.

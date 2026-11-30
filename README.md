@@ -1,50 +1,74 @@
-# Database Systems Portfolio
+# Personal Portfolio – HSBI
 
-## About this portfolio
+## About This Portfolio
 
-This repository documents my database-systems learning journey at HSBI. It is organised by teaching block and contains task documentation, source code, SQL scripts, experiment notes, measured results, diagrams, and personal reflections.
+This repository documents my learning journey, practical exercises, projects, and technical skills developed during my studies at HSBI.
 
-The structure follows the course portfolio workflow. Task evidence and conclusions will be added as I complete and verify each activity.
+It serves as a personal record of course activities and provides documented evidence of the work completed throughout the semester.
+
+The portfolio includes practical tasks, code examples, technical experiments, results, and reflections.
 
 ## Author
 
-- **Name:** Aditi Chamoli
-- **University:** HSBI
-- **GitHub:** [@aditichamoli1975](https://github.com/aditichamoli1975)
-- **Portfolio:** [DBS_Portfolio_Aditi](https://github.com/aditichamoli1975/DBS_Portfolio_Aditi)
+**Name:** Sevim Nur Aksoy
 
-## Contents
+**University:** HSBI
+
+**Study Programme:** B.Sc. Industrial Engineering
+
+**GitHub Profile:** [@sevim26](https://github.com/sevim26)
+
+**Portfolio Repository:** [Databases Portfolio](https://github.com/sevim26/dbs-portfolio)
+
+## Pod Members
+
+Our database study pod consists of the following members:
+
+- **Rithwik** — [@RxckysomA](https://github.com/RxckysomA) · [Portfolio](https://github.com/RxckysomA/dbs-portfolio)
+- **Sevim** — [@sevim26](https://github.com/sevim26) · [Portfolio](https://github.com/sevim26/dbs-portfolio)
+- **Aditi** — [@aditichamoli1975](https://github.com/aditichamoli1975) · [Portfolio](https://github.com/aditichamoli1975/dbs-portfolio)
+
+## Table of Contents
 
 - [Pre-Study](PreStudy/README.md)
-- [Module 01 — Introduction and Local Toolchain](Module01/README.md)
-- [Module 02 — Hardware, Data Modelling and Contracts](Module02/README.md)
-- [Module 03 — SQL, Query Profiling and LLM-Assisted Analysis](Module03/README.md)
-- [Module 04 — Data Integrity, Constraints and Triggers](Module04/README.md)
-- [Module 05 — Normalization and Denormalization](Module05/README.md)
-- [Module 06 — Polyglot and Embedded Persistence](Module06/README.md)
-  - [Module 06a](Module06/Module06a/README.md)
-  - [Module 06b](Module06b/README.md)
-- [Hardware](Hardware/README.md)
+- [Module 01 – Introduction](Module01/README.md)
+- [Module 02 – Hardware and Basic Electronics](Module02/README.md)
+- [Module 03 – LLM-Assisted SQL & Query Profiling](Module03/README.md)
+- [Module 04 – Data Integrity, Constraints & Edge Triggers](Module04/README.md)
+- [Module 05 – Normalization vs. Denormalization](Module05/README.md)
+- [Module 06 – Polyglot & Embedded Persistence](Module06/README.md)
 - [Reflections](Reflections/README.md)
 
-## How the portfolio is organised
+## Course Modules
 
-Each module has its own README with learning goals, task descriptions, implementation links, evidence, and a short summary of what was learned. Supporting files are stored beside the task they document. Images and diagrams belong in the relevant `pictures/` directory.
+Each module contains documentation of exercises, practical work, code, test results, and relevant learning outcomes.
 
-## Technical topics
+The module documentation is organized into separate folders to make the work easy to navigate and review.
 
-- Python development and reproducible environments
-- Relational modelling and SQL
-- SQLite and embedded databases
-- Query planning and performance measurement
-- Data integrity, constraints, transactions, and triggers
-- Normalization and storage trade-offs
-- Analytical and polyglot persistence
+## Technical Work
 
-## Evidence and academic integrity
+This portfolio includes practical work involving:
 
-Results, timings, screenshots, and reflections will be recorded from my own work. Any external examples or assistance will be identified where relevant. Draft sections are marked as pending until they have been completed and checked.
+- Python programming
+- SQL and SQLite database development
+- Database constraints and integrity
+- Data ingestion and processing
+- Triggers and automated database operations
+- Practical technical exercises and experiments
 
-## Separate project
+## Hardware
 
-The WeatherSense final project is maintained separately and is not part of this learning-portfolio structure.
+Information about hardware and equipment used during the course can be found here:
+
+[Hardware Documentation](Hardware/README.md)
+
+## Reflections
+
+Personal learning reflections are documented separately in the `Reflections` folder.
+
+## Notes
+
+All personal documentation and code are maintained in this repository using Markdown, SQL, Python, and other appropriate text-based formats.
+
+External projects, resources, and contributions from peers will be linked here when applicable.
+

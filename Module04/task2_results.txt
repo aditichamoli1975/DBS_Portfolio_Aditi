@@ -1,0 +1,19 @@
+Module 04 - Task 2: UPSERT
+==========================
+
+The UPSERT script was executed twice.
+
+First execution:
+Current records:
+(1, 'normal', '2026-11-11 10:00:00')
+
+Second execution:
+Current records:
+(1, 'normal', '2026-11-11 10:00:00')
+
+Final row count:
+Total sensor_status rows: 1
+
+Conclusion:
+Running the UPSERT statement twice did not create a duplicate row.
+The ON CONFLICT clause updated the existing record.

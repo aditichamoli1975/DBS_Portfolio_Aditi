@@ -1,0 +1,42 @@
+
+MODULE 3 – TASK 3
+SQL INJECTION DEMONSTRATION
+
+Test 1: Normal input
+Input: Customer 1
+Output: [(1, 'Customer 1')]
+
+Test 2: SQL Injection
+Payload: ' OR '1'='1
+Output: [(1, 'Customer 1'), (2, 'Customer 2'),
+(3, 'Customer 3'), ...]
+
+Test 3: Safe parameterized query
+Payload: ' OR '1'='1
+Output: []
+
+Analysis:
+
+The vulnerable function builds an SQL statement
+using string formatting. User input becomes part
+of the SQL command and can change its logic.
+
+The injection payload makes the WHERE condition
+always true, returning multiple customer records.
+
+The safe function uses a bound parameter with ?.
+The input is treated as data rather than executable
+SQL code.
+
+Why is manual escaping not the correct solution?
+
+Manually filtering or replacing quotation marks
+is error-prone. Other special characters or SQL
+syntax may still be handled incorrectly.
+Parameterized queries separate SQL instructions
+from user-supplied values and are the correct fix.
+
+Conclusion:
+
+Bound parameters protect this query against
+the demonstrated SQL injection attack.
