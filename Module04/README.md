@@ -69,3 +69,17 @@ See [Reflection 4](../Reflections/ref04.md). Record the actual local output, SQL
 This module takes the telemetry theme one step closer to a dependable ingestion pipeline. A reading should not become trusted just because an insert statement succeeded: the database must reject invalid ranges, missing references and duplicate sensor/time combinations. The examples deliberately separate three responsibilities: schema constraints protect stored facts, UPSERT makes repeated ingestion safe, and triggers record derived alarm/audit events.
 
 My design question is: **what must remain true even if the Python loader is changed or bypassed?** Those rules belong in the database schema wherever SQLite can enforce them. The read-only demonstration is deliberately described as a file/connection boundary, not as a substitute for server database user permissions.
+
+
+## Integrity verification checklist
+
+Use this sequence when reviewing the exercise:
+
+- Open a fresh connection and explicitly enable foreign keys with `PRAGMA foreign_keys = ON`; SQLite does not make that setting a permanent database-file property.
+- Query `PRAGMA foreign_keys` on the same connection used for the test.
+- Test one valid insert and at least one invalid insert for each important CHECK, NOT NULL, UNIQUE and FOREIGN KEY rule.
+- Run the CSV ingestion twice and compare the key count before and after the second run. Idempotency means the second run does not create duplicate logical readings; it does not mean every column must remain unchanged if the incoming values were updated.
+- Test trigger behaviour for both INSERT and UPDATE paths, and inspect the actual alarm/audit rows rather than relying only on printed messages.
+- Keep trigger timing separate from correctness tests. Use repeated runs and identical input sizes when measuring overhead.
+
+The read-only connection example demonstrates protection through the SQLite connection/file boundary. It should not be described as user-level role-based access control: SQLite does not provide the same database-user and GRANT model as a client/server DBMS.
