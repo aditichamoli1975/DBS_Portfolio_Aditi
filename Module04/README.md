@@ -63,3 +63,9 @@ A trigger adds work to the write path. The saved benchmark records 0.006617 seco
 ## Reflection
 
 See [Reflection 4](../Reflections/ref04.md). Record the actual local output, SQLite version, trigger benchmark method, and any real peer discussion before submission.
+
+## Why these integrity rules matter
+
+This module takes the telemetry theme one step closer to a dependable ingestion pipeline. A reading should not become trusted just because an insert statement succeeded: the database must reject invalid ranges, missing references and duplicate sensor/time combinations. The examples deliberately separate three responsibilities: schema constraints protect stored facts, UPSERT makes repeated ingestion safe, and triggers record derived alarm/audit events.
+
+My design question is: **what must remain true even if the Python loader is changed or bypassed?** Those rules belong in the database schema wherever SQLite can enforce them. The read-only demonstration is deliberately described as a file/connection boundary, not as a substitute for server database user permissions.
