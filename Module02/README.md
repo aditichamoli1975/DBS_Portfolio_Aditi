@@ -78,12 +78,13 @@ The implementation uses:
 - DATE and NUMERIC data types.
 - A junction table to represent many-to-many relationships.
 
-The validation demo tests invalid dates and serial numbers without the required prefix.
+The validation demo tests invalid dates, serial numbers without the required prefix, and non-positive prices. The corrected schema has separate Machine, Technician, MaintenanceJob, Part and JobPart tables; both machine and technician references are enforced by foreign keys.
 
 **Task 3 Files:**
 
 - [Task 3 – Python Implementation](contract.py)
 - [Task 3 – Generated Database DDL](contract_ddl.txt)
+- [Contract smoke tests](test_contract.py)
 
 ---
 
