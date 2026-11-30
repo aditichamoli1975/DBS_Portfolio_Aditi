@@ -2,12 +2,6 @@
 
 Setting up a reproducible local environment for database engineering using Python 3.14, `uv`, SQLite, and VS Code, along with baseline performance measurement and query execution plan analysis.
 
-## Pod Members
-
-- **Rithwik** — [@RxckysomA](https://github.com/RxckysomA) ·[Portfolio](https://github.com/RxckysomA/dbs-portfolio)
-- **Sevim** — [@sevim26](https://github.com/sevim26) · [Portfolio](https://github.com/aditichamoli1975/DBS_Portfolio_Aditi)
-- **Aditi** — [@aditichamoli1975](https://github.com/aditichamoli1975) · [Portfolio](https://github.com/aditichamoli1975/dbs-portfolio)
-
 ## Learning Goals
 
 <a id="lg1"></a>
