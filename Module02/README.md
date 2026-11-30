@@ -169,3 +169,16 @@ The maintenance schema is a separate teaching case from the WeatherSense sensor 
 My design question here is: **which facts belong to an entity, and which facts describe a relationship?** In particular, the JOB_PART junction table represents the many-to-many relationship between jobs and parts. The repaired contract makes the assumptions executable through keys and constraints instead of leaving them only in prose. The EER alternatives are compared as design options; the portfolio does not claim that one mapping is universally best.
 
 The maintenance data and defects are exercise fixtures. Before submission, I will add a short note explaining one modelling decision I would keep or change, based on the schema and tests I actually ran.
+
+## Contract review checklist
+
+When evaluating the repaired schema, review the application and database layers separately:
+
+- Pydantic checks incoming values and produces useful validation errors before persistence.
+- SQLAlchemy metadata describes the relational structure; inspect the emitted DDL rather than assuming the Python model guarantees the deployed schema.
+- Primary keys identify rows, UNIQUE constraints protect candidate keys, and foreign keys protect references.
+- The JOB_PART junction table gives the many-to-many relationship its own relational representation. Its composite key prevents the same part being attached to the same job twice.
+- DATE and NUMERIC declarations communicate intended types, but SQLite's type-affinity rules are not identical to a strict server database. Test the actual SQLite constraints and stored values.
+- A valid application object is not proof that the database rejects invalid direct SQL. Include at least one negative database-level test for each important constraint.
+
+Keep the ER model, Python validation rules, SQLAlchemy metadata and generated DDL aligned. If one changes, update the others and rerun the contract tests. Record any intentional difference explicitly.
