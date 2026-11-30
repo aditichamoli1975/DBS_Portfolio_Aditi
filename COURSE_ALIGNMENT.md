@@ -26,6 +26,8 @@ The module learning goals are the contract. The evidence suggested in each modul
 
 **Existing:** [Module01 README](Module01/README.md).
 
+**Repository access:** this repository is currently private. The syllabus requires the portfolio to be public or readable by the instructor. If you keep it private, add the instructor as a GitHub collaborator using the address provided in the LMS; I have not changed the visibility.
+
 **Still to complete or verify:** story seed; SQL Island answers and progress evidence; committed `pyproject.toml` and `uv.lock`; `uv-check.py` output; SQLite shell capture and SQL dump; telemetry generator/loader and actual row-count/file-size/query results; LLM prompt, generated SQL, actual `EXPLAIN QUERY PLAN`, and a short verification note. Confirm instructor collaborator and first descriptive commits in GitHub settings/history.
 
 ### Module 2 — Data Contracts & Reading Legacy Schemas
