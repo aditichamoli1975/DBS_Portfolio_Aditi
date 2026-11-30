@@ -58,3 +58,9 @@ A source file proves that an implementation is present; it does not prove that I
 ## Reflection
 
 See [Reflection 1](../Reflections/ref01.md).
+
+## Portfolio context and design choices
+
+I use a campus-building telemetry example as the running context for the first database exercises. It is intentionally a small, synthetic dataset: it lets me practise ingestion, parameterized reads and query plans without implying that I collected readings from a real building. The same local-first perspective is relevant to WeatherSense, but the two repositories remain separate.
+
+The main design question in this module is: **what is the smallest reliable path from a raw reading to a query I can explain?** The scripts separate generation, ingestion and querying so that each stage can be inspected independently. For a submission, I will attach output from my own clean run rather than treating committed sample output as proof of execution.
