@@ -41,12 +41,13 @@ The technical exercises use two related settings: campus environmental monitorin
 
 ## How to review this portfolio
 
-- [Open this draft in VS Code and work on the separate branch](docs/LOCAL_SETUP_AND_VSCODE.md). The draft branch is kept separate from main until the local evidence and review are complete.
+- [Open the current main branch in VS Code](docs/LOCAL_SETUP_AND_VSCODE.md) and follow the local setup instructions.
 
 1. Start with [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md) to see how the repository maps to the official course modules and which evidence still needs personal verification or completion.
 2. Open each module README for its learning goals, tasks, artefacts, and results.
-3. Treat benchmark output as environment-specific; rerun scripts locally before relying on timing claims.
-4. Do not commit generated databases, credentials, or private data. Keep rebuild scripts and text-based evidence in Git.
+3. Read the [reflection logbook](Reflections/README.md). The entries are first-person drafts for Aditi to review and personalise; they intentionally do not invent class discussions, AI interactions, or work not yet verified.
+4. Treat benchmark output as environment-specific; rerun scripts locally before relying on timing claims.
+5. Do not commit generated databases, credentials, or private data. Keep rebuild scripts and text-based evidence in Git.
 
 ## Author and collaboration
 
