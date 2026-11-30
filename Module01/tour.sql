@@ -22,5 +22,5 @@ ORDER BY building;
 
 SELECT room_name, temperature_c
 FROM room_sample
-WHERE temperature_c > ?
+WHERE temperature_c > 21.0
 ORDER BY temperature_c DESC;
