@@ -1,47 +1,31 @@
-# Reflection 1
+# Reflection 1 — Local-First Foundations
 
+> **Personal draft for Aditi to review.** This draft reflects on the concepts and files in this portfolio. It does not claim that I completed SQL Island, collected campus data, used an AI assistant, or ran the local benchmarks. I will add those details only after I have done the work.
 
-# Reflection template
+## What I take from this module
 
-> Copy this file to `ref01.md`, `ref02.md`, … and replace each `[short description here]`
-> with your answer. Keep each section short — a few sentences is plenty.
+The most important distinction for me is that a database does not always need a separate server. SQLite can be embedded in an application and stored as a local file, which makes it a practical choice for a single-user or small local workflow. A client/server database becomes more useful when several clients need shared access, centralized permissions or concurrent writes. The choice should follow the workload rather than the idea that one technology is always more advanced.
 
-## Take-away
+I also need to separate three questions when I work with SQL: does the query run, does it return the right answer, and does it run efficiently enough? A successful query alone proves only the first of those.
 
-What do you want to remember? What would be your advice?
+## How the portfolio example supports the learning goal
 
-We want to remember how embedded databases like SQLite remove the overhead of managing a database server for local and edge applications.
+The Module 1 example uses generated campus environmental readings to practise the path from data creation to ingestion and analysis. The data generator is deterministic and synthetic. It is suitable for testing repeatable queries, but it is not evidence about the air quality or comfort of a real campus.
 
-## What was good?
+The rolling-average query introduces a window function. Its result should be checked against the timestamp order and a small hand-calculated subset. EXPLAIN QUERY PLAN then helps explain the access path. SCAN and SEARCH are descriptions of how SQLite accesses data; neither one, by itself, proves that a query is correct or fast.
 
-Practicing SQL mechanics with SQL, setting up Python 3.14 reproducibly in one command using `uv` worked seamlessly. Observing the underlying database structure using `sqlite3` shell commands like `.schema` and `.timer` was good.
+## What I still need to demonstrate
 
-## What was difficult?
+I need to run the environment check and scripts from a clean checkout, record the actual database row count and file size, and capture the SQLite shell and query-plan output. I also need to complete SQL Island and record the level I genuinely reached. The story seed needs a stakeholder and a decision that are meaningful to me; a fictional persona must be labelled as fictional.
 
-Where did you struggle? What was the root cause?
+## Personal evidence to add
 
-Interpreting the output of `EXPLAIN QUERY PLAN` and spotting the logical mistake in the LLM's "overnight" time filter was challenging initially. The root cause was that the AI but it ended up working at the end.
-## Exploration and show stoppers
+- SQL Island level reached and one query that took effort: [complete after playing]
+- Actual shell / query-plan observation: [paste local output and explain it]
+- The real reason I chose or care about this data story: [write in my own words]
+- Any AI prompt used and how I independently checked its SQL: [record only if it happened]
+- Peer or instructor feedback: [record only if it happened]
 
-Was there any good/fun “struggling” or exploration?
-Anything where you should reach out to peers or instructors?
+## Next step
 
-The struggle was everything looked and sound surreal to us but that was also the fun part now that we think and talk about it.
-
-## Interaction with peers and instructors
-
-My Task Pod members Rithwik and Aditi and I coordinated role assignments effectively. We verified each other's environment setups, terminal command outputs, and repository links to ensure consistency. And we also became good friends.
-
-## How did you verify AI suggestions?
-
-What did you ask an AI, and how did you check the answer against a datasheet,
-a measurement, a packet capture, or a live test? Where was it wrong?
-
-We asked the AI for a query to calculate overnight average spindle load per machine. Running `EXPLAIN QUERY PLAN` revealed a full table scan (`SCAN TABLE`). Furthermore, checking the filtered row counts on real data showed that the AI's `time(ts) >= '18:00:00'` condition omitted the 00:00–06:00 time window, which flipped the top machine ranking when corrected. 
-
-## Help and extra work
-
-Who helped you, gave feedback, and was it valuable?
-Who did you help? Did you present, implement, make a PR, or fix something crucial for the class?
-
-Our pod lead, Rithwik, helped verify toolchain setup commands and terminal logs. 
+Use the run instructions in [Module 1](../Module01/README.md), then update the [telemetry run record](../Module01/telemetry-run-record.md) with local measurements.

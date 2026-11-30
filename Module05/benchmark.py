@@ -1,8 +1,18 @@
-﻿import sqlite3
-import time
+"""Compare normalized and denormalized SQLite report queries.
 
-db = "Module05/normalize.db"
-con = sqlite3.connect(db)
+Run from repository root after Module05/setup.py and Module05/normalize.py.
+"""
+import sqlite3
+import statistics
+import time
+from pathlib import Path
+
+DB_PATH = Path(__file__).with_name("normalize.db")
+OUTPUT_PATH = Path(__file__).with_name("task3-performance.txt")
+REPEATS = 7
+
+con = sqlite3.connect(DB_PATH)
+con.execute("PRAGMA foreign_keys = ON")
 
 con.executescript("""
 DROP TABLE IF EXISTS report_jobpart;
@@ -16,66 +26,80 @@ SELECT
     jp.part_no,
     p.part_price,
     j.done_on
-FROM job j
-JOIN machine m ON j.machine_id = m.machine_id
-JOIN job_part jp ON j.job_id = jp.job_id
-JOIN part p ON jp.part_no = p.part_no;
+FROM job AS j
+JOIN machine AS m ON j.machine_id = m.machine_id
+JOIN job_part AS jp ON j.job_id = jp.job_id
+JOIN part AS p ON jp.part_no = p.part_no;
 
-CREATE INDEX ix_report_done_on
-ON report_jobpart(done_on);
-
-CREATE INDEX ix_job_done_on
-ON job(done_on);
+CREATE INDEX ix_report_done_on ON report_jobpart(done_on);
+CREATE INDEX IF NOT EXISTS ix_job_done_on ON job(done_on);
 """)
 
 normalized_query = """
 SELECT m.machine_id, m.site, j.technician,
        SUM(p.part_price) AS cost
-FROM job j
-JOIN machine m ON j.machine_id = m.machine_id
-JOIN job_part jp ON j.job_id = jp.job_id
-JOIN part p ON jp.part_no = p.part_no
-WHERE j.done_on >= date('2026-03-01')
-GROUP BY m.machine_id, j.technician
+FROM job AS j
+JOIN machine AS m ON j.machine_id = m.machine_id
+JOIN job_part AS jp ON jp.job_id = j.job_id
+JOIN part AS p ON p.part_no = jp.part_no
+WHERE j.done_on >= '2026-03-01'
+GROUP BY m.machine_id, m.site, j.technician
+ORDER BY m.machine_id, j.technician
 """
 
 denormalized_query = """
 SELECT machine_id, site, technician,
        SUM(part_price) AS cost
 FROM report_jobpart
-WHERE done_on >= date('2026-03-01')
-GROUP BY machine_id, technician
+WHERE done_on >= '2026-03-01'
+GROUP BY machine_id, site, technician
+ORDER BY machine_id, technician
 """
 
-def benchmark(query):
-    times = []
-    for _ in range(5):
-        start = time.perf_counter()
-        con.execute(query).fetchall()
-        times.append((time.perf_counter() - start) * 1000)
-    return sum(times) / len(times)
 
-normalized_ms = benchmark(normalized_query)
-denormalized_ms = benchmark(denormalized_query)
+def run_query(query):
+    return con.execute(query).fetchall()
+
+
+def benchmark(query):
+    samples = []
+    result = None
+    for _ in range(REPEATS):
+        started = time.perf_counter()
+        result = run_query(query)
+        samples.append((time.perf_counter() - started) * 1000)
+    return statistics.median(samples), samples, result
+
+
+normalized_ms, normalized_runs, normalized_rows = benchmark(normalized_query)
+denormalized_ms, denormalized_runs, denormalized_rows = benchmark(denormalized_query)
+
+if normalized_rows != denormalized_rows:
+    raise AssertionError("Normalized and denormalized query results differ")
 
 report_rows = con.execute(
     "SELECT COUNT(*) FROM report_jobpart"
 ).fetchone()[0]
 
-with open("Module05/task3-performance.txt", "w", encoding="utf-8") as f:
-    f.write(f"Report rows: {report_rows}\n")
-    f.write(f"Normalized query average: {normalized_ms:.3f} ms\n")
-    f.write(f"Denormalized query average: {denormalized_ms:.3f} ms\n")
-    f.write("\nNormalized query plan:\n")
-    for row in con.execute("EXPLAIN QUERY PLAN " + normalized_query):
-        f.write(str(row) + "\n")
-    f.write("\nDenormalized query plan:\n")
-    for row in con.execute("EXPLAIN QUERY PLAN " + denormalized_query):
-        f.write(str(row) + "\n")
+lines = [
+    f"Report rows: {report_rows}",
+    f"Runs per query: {REPEATS}; reported statistic: median",
+    f"Normalized run times (ms): {[round(x, 3) for x in normalized_runs]}",
+    f"Denormalized run times (ms): {[round(x, 3) for x in denormalized_runs]}",
+    f"Normalized query median: {normalized_ms:.3f} ms",
+    f"Denormalized query median: {denormalized_ms:.3f} ms",
+    f"Result equivalence: PASS ({len(normalized_rows)} grouped rows)",
+    "",
+    "Normalized query plan:",
+]
+for row in con.execute("EXPLAIN QUERY PLAN " + normalized_query):
+    lines.append(str(row))
+lines.append("")
+lines.append("Denormalized query plan:")
+for row in con.execute("EXPLAIN QUERY PLAN " + denormalized_query):
+    lines.append(str(row))
 
-print(f"Report rows: {report_rows}")
-print(f"Normalized query average: {normalized_ms:.3f} ms")
-print(f"Denormalized query average: {denormalized_ms:.3f} ms")
-print("Benchmark and query plans saved to Module05/task3-performance.txt")
-
+output = "\n".join(lines) + "\n"
+print(output, end="")
+OUTPUT_PATH.write_text(output, encoding="utf-8")
 con.close()

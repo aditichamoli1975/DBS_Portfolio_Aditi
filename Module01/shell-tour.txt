@@ -1,0 +1,16 @@
+MODULE 1 SQLITE SHELL TOUR — CAPTURE YOUR OWN OUTPUT
+
+1. Run: sqlite3 Module01/tour.db
+2. In the shell, run: .read Module01/tour.sql
+3. Then run: .headers on
+4. Then run: .mode column
+5. Then run: .schema room_sample
+6. Then run: .timer on
+7. Run: SELECT COUNT(*) FROM room_sample;
+8. Run: .dump room_sample
+9. Exit with: .quit
+
+PASTE YOUR ACTUAL TERMINAL OUTPUT BELOW THIS LINE.
+Do not treat this instruction file as a captured shell session.
+
+[Paste output here after running the commands locally.]

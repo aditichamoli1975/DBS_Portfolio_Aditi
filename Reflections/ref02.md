@@ -1,52 +1,30 @@
+# Reflection 2 — Data Contracts and Legacy Schema Audits
 
-# Reflection 2
+> **Personal draft for Aditi to review.** The technical discussion below is based on the schema examples and scripts in this repository. Personal study-group discussion, AI use and local test outcomes are deliberately left for my own factual record.
 
-## Take-away
+## What I take from this module
 
-We learned how important proper database design is for maintaining data consistency and integrity. Through the maintenance database exercises, We understood the differences between one-to-many and many-to-many relationships, and why database relationships should be modeled correctly.
+A legacy schema contains assumptions about the real world, even when those assumptions are not declared as constraints. Looking at table and column names is not enough to reconstruct a reliable data model. I need to check candidate keys, cardinalities, nulls, duplicates and references against the actual rows.
 
-We also learned how primary keys, foreign keys, unique constraints, and appropriate data types help prevent database errors.
+The maintenance example makes the problem concrete. A job that stores several part numbers in one comma-separated text field is hiding a many-to-many relationship. A separate JobPart table gives each association its own row and makes it possible to enforce references. A duplicate part number or a job referencing a machine that does not exist is not just untidy data: it can make reports misleading and maintenance history difficult to trust.
 
-## What Went Well?
+## What the contract teaches me
 
-We was able to identify several problems in the original maintenance database, including orphan records, duplicate part numbers, invalid dates, and incorrect data types.
+Pydantic validation and database constraints protect different boundaries. Pydantic can reject malformed input before an application writes it. Primary keys, unique constraints, foreign keys and appropriate types protect the stored data even when another script or application writes it. The rules should agree, but application validation should not be mistaken for a substitute for database integrity.
 
-Working with SQL queries helped us understand how to detect these problems using actual database results rather than making assumptions.
+The EER exercise also reminds me that inheritance can be mapped in more than one way. The right mapping depends on which attributes are shared, which are subtype-specific and which queries need to be efficient.
 
-We also successfully implemented a repaired database schema using Python, Pydantic, and SQLAlchemy.
+## What I still need to demonstrate
 
-## What Was Difficult?
+I need to rebuild the legacy fixture, run the cardinality and defect queries, and execute the Pydantic/SQLAlchemy contract tests. I should explain the impact of each defect in terms of a real query or business rule rather than only listing SQL errors. The study log should contain the sources and ER examples I actually reviewed.
 
-Understanding the many-to-many relationship and how to represent it correctly was challenging at first.
+## Personal evidence to add
 
-Another difficult part was comparing the two EER inheritance approaches. We needed to understand the differences between using one table with a discriminator column and using separate supertype and subtype tables.
+- Two ER/EER examples I personally studied and what I learned from each: [complete]
+- One constraint I tested and the exact rejected input/output: [paste local output]
+- Actual study-pod discussion or instructor feedback: [record only if it happened]
+- AI suggestion, if used, and the SQL/code test that checked it: [record only if it happened]
 
-Working with database constraints also required careful attention.
+## Next step
 
-## What Did we Explore Further?
-
-We explored how database design decisions affect data integrity and query behavior.
-
-We compared two different inheritance implementations and examined their advantages and disadvantages.
-
-We also explored how Pydantic can validate application data and how SQLAlchemy can define database tables and constraints.
-
-## Collaboration and Feedback
-
-Working with the practical exercises helped us understand the importance of discussing database structures and checking implementation results.
-
-Comparing different possible solutions helped me think more carefully about database design decisions.
-
-## AI Usage and Verification
-
-We used AI as a supporting tool to help understand database concepts, review SQL and Python implementations, and improve the organization of my portfolio.
-
-We checked the generated code and explanations against the actual SQL queries, execution results, and database schema.
-
-We learned that AI suggestions should always be verified rather than accepted without checking.
-
-## What Do we Need Help With?
-
-We would like to improve my understanding of advanced database constraints, EER modeling, and the practical differences between alternative database architectures.
-
-We also want to become more confident in designing relational databases independently.
+Follow the rebuild instructions in [Module 2](../Module02/README.md) and complete the [study log](../Module02/study-log.md) using my own notes.

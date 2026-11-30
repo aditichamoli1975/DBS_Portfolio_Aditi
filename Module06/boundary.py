@@ -52,12 +52,12 @@ def run_duckdb():
 
     con.close()
     return insert, lookup
-    return insert, lookup
-si, sl = run_sqlite()
-di, dl = run_duckdb()
 
-print(f"inserts sqlite {si:8.1f} ms | duckdb {di:8.1f} ms")
-print(f"lookups sqlite {sl:8.1f} ms | duckdb {dl:8.1f} ms")
 
-si, sl = run_sqlite()
-di, dl = run_duckdb()
+if __name__ == "__main__":
+    si, sl = run_sqlite()
+    di, dl = run_duckdb()
+
+    print(f"Rows per engine: {N}")
+    print(f"inserts sqlite {si:8.1f} ms | duckdb {di:8.1f} ms")
+    print(f"lookups sqlite {sl:8.1f} ms | duckdb {dl:8.1f} ms")

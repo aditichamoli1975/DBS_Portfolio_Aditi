@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local databases and generated analytical files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Operating system and editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated Module 6 CSV export
+Module06/report_jobpart.csv
