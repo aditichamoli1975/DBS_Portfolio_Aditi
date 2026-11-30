@@ -1,0 +1,33 @@
+name: Portfolio draft checks
+
+on:
+  push:
+    branches: [portfolio-completion-draft]
+  workflow_dispatch:
+
+jobs:
+  module-one-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out draft branch
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.14
+
+      - name: Resolve and install project dependencies
+        run: uv sync
+
+      - name: Check Python syntax
+        run: uv run python -m compileall -q .
+
+      - name: Run Module 1 smoke tests
+        run: uv run python tests/smoke_module01.py
+
+      - name: Check Module 2 data contract
+        run: uv run python Module02/contract.py
