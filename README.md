@@ -27,6 +27,10 @@ The syllabus describes project work as the assessment: the portfolio is the tech
 | Learning reflections | [Reflections](Reflections/README.md) |
 | Hardware and equipment notes | [Hardware](Hardware/README.md) |
 
+## How the examples fit together
+
+The technical exercises use two related settings: campus environmental monitoring for the introductory local-first work, and machine/maintenance data for schema auditing, integrity and performance experiments. WeatherSense is the separate final-project application linked from [Module07](Module07/README.md). Generated learning datasets are labelled as synthetic and are not presented as measurements from a real campus or factory.
+
 ## Main technologies
 
 - Python and `uv` for a reproducible local development environment
@@ -36,6 +40,8 @@ The syllabus describes project work as the assessment: the portfolio is the tech
 - Git, GitHub, and Markdown for reproducible documentation
 
 ## How to review this portfolio
+
+- [Open this draft in VS Code and work on the separate branch](docs/LOCAL_SETUP_AND_VSCODE.md). The draft branch is kept separate from main until the local evidence and review are complete.
 
 1. Start with [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md) to see how the repository maps to the official course modules and which evidence still needs personal verification or completion.
 2. Open each module README for its learning goals, tasks, artefacts, and results.
