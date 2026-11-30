@@ -10,6 +10,7 @@ The portfolio is organised around the professor's current course roadmap and syl
 - [Official syllabus and assessment rules](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
 - [My course-alignment and evidence-gap review](COURSE_ALIGNMENT.md)
 - [Portfolio provenance, adaptation and evidence standards](docs/PORTFOLIO_PROVENANCE_AND_EVIDENCE.md)
+- [Refactoring decisions and coding conventions](docs/REFACTORING_NOTES.md)
 
 The syllabus describes project work as the assessment: the portfolio is the technical report, alongside the final-project presentation and individual discussion. The published breakdown is 11 points for Modules 1–6, 4 points for reflections and the engineering decision log, and 5 points for the final project.
 
