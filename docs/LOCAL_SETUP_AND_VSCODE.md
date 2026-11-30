@@ -28,8 +28,12 @@ Install uv if it is not already installed. Then run:
     uv python install 3.14
     uv sync
     uv run python uv-check.py
+uv tool install litecli
+uv tool install datasette
+uv tool install sqlite-utils
+sqlite3 --version
 
-The first sync should create uv.lock if it is not present. Review the generated lockfile and commit it on this draft branch:
+The first sync should create uv.lock if it is not present. The course also uses the sqlite3 command-line shell; install it for your operating system if sqlite3 --version is not recognised. Review the generated lockfile and commit it on this draft branch:
 
     git add uv.lock
     git commit -m "Lock the reproducible course environment"
