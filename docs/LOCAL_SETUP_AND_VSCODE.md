@@ -1,54 +1,61 @@
-# Open the portfolio draft in VS Code
+# Open the DBS portfolio in VS Code
 
-This guide uses the separate branch portfolio-completion-draft. It does not merge or push anything to main.
+The portfolio updates have been merged into the default branch, main. This guide opens that version in a new local folder and keeps it separate from the existing WeatherSense project workspace.
 
-## 1. Clone the draft branch
+## 1. Clone the portfolio into its own folder
 
 Open PowerShell or the VS Code terminal and run:
 
-    git clone --branch portfolio-completion-draft https://github.com/aditichamoli1975/DBS_Portfolio_Aditi.git
+    cd $HOME\Documents
+    git clone https://github.com/aditichamoli1975/DBS_Portfolio_Aditi.git
     cd DBS_Portfolio_Aditi
     code .
 
-If the code command is unavailable, open VS Code, choose File → Open Folder, and select the cloned DBS_Portfolio_Aditi folder.
+If the code command is unavailable, open VS Code, choose File → Open Folder, and select the new DBS_Portfolio_Aditi folder.
 
-## 2. Check the branch before editing
+Do not clone this repository over your existing WeatherSense folder or the Dummy_Databases-Project workspace. They are separate projects.
 
-In the VS Code terminal:
+## 2. Confirm the repository and branch
 
+    git remote -v
     git branch --show-current
     git status
 
-The branch name should be portfolio-completion-draft. Do not switch to main while reviewing the draft.
+The remote should point to aditichamoli1975/DBS_Portfolio_Aditi and the branch should be main. The working tree should initially be clean.
 
-## 3. Create the local environment
+## 3. Install the course environment
 
-Install uv if it is not already installed. Then run:
+Install uv if it is not already available, then run:
 
     uv python install 3.14
     uv sync
     uv run python uv-check.py
-uv tool install litecli
-uv tool install datasette
-uv tool install sqlite-utils
-sqlite3 --version
 
-The first sync should create uv.lock if it is not present. The course also uses the sqlite3 command-line shell; install it for your operating system if sqlite3 --version is not recognised. Review the generated lockfile and commit it on this draft branch:
+The project pins Python 3.14 and declares the course libraries in pyproject.toml. Running uv sync creates or updates uv.lock on your computer. Review and commit uv.lock so the resolved environment is reproducible.
 
-    git add uv.lock
-    git commit -m "Lock the reproducible course environment"
-    git push origin portfolio-completion-draft
+Install the command-line tools used in the course:
 
-## 4. Run Module 1
+    uv tool install litecli
+    uv tool install datasette
+    uv tool install sqlite-utils
+    sqlite3 --version
+
+If sqlite3 is not recognised, install the SQLite command-line shell for your operating system. Python's sqlite3 module is included with Python, but it is separate from the shell executable.
+
+## 4. Run the Module 1 exercises
+
+From the repository root:
 
     uv run python Module01/first_database.py
     uv run python Module01/telemetry_gen.py
+    uv run python Module01/query_telemetry.py BLD_A_R101_TEMP
+    uv run python tests/smoke_module01.py
 
-If the SQLite shell is installed:
+Open the shell-tour database:
 
     sqlite3 Module01/tour.db
 
-At the sqlite prompt, run:
+At the sqlite prompt:
 
     .read Module01/tour.sql
     .headers on
@@ -59,21 +66,33 @@ At the sqlite prompt, run:
     .dump room_sample
     .quit
 
-Paste the real terminal output into Module01/shell-tour.txt. Run the rolling-average SQL against the generated campus_telemetry.db and paste the actual plan into Module01/telemetry-run-record.md.
+The generated telemetry database is synthetic learning data and is excluded from Git. Record your own row count, database size, timing and query-plan output in Module01/telemetry-run-record.md. Do not copy another machine's output and present it as your own.
 
-## 5. Save changes on the draft branch
+## 5. Run the other module exercises
 
-Use the VS Code Source Control panel to review every changed file, write a descriptive commit message, and commit. Then select Sync Changes or Push. The destination must remain portfolio-completion-draft.
+Use the run order in each module README. Module 5 has a single pipeline command:
 
-Equivalent terminal commands are:
+    uv run python Module05/run_lab.py
 
+Module 6a depends on the Module 5 database, so rebuild Module 5 first. The Module 7 WeatherSense application remains in its separate repository.
+
+## 6. Save your own changes safely
+
+For future work, create a feature branch before editing:
+
+    git switch -c aditi/verified-evidence
     git status
+
+Use the VS Code Source Control panel to review every changed file, write a descriptive commit message, and commit. Then push the branch:
+
     git add .
-    git commit -m "Add verified Module 1 evidence"
-    git push origin portfolio-completion-draft
+    git commit -m "Add verified portfolio evidence"
+    git push -u origin aditi/verified-evidence
 
-Do not use git push origin main. Do not merge this branch until the complete draft has been reviewed and the author has approved the merge.
+Open a pull request to main on GitHub after checking that no generated database files, credentials, private data or unverified results are included. Do not commit screenshots or benchmark claims unless they came from your own run.
 
-## 6. Review before any merge
+## 7. What remains personal and must be completed honestly
 
-Check the GitHub compare page for the draft branch against main. Confirm that generated databases, credentials and personal data are not included. The draft is ready for a merge discussion only after the remaining local-run evidence and personal reflection fields have been completed.
+The repository contains all eight reflection entries (01–05, 06a, 06b and 07) as structured first-person drafts. Read each one and change any sentence that does not match your actual understanding or work. Add real pod discussions, instructor feedback, help exchanged, AI prompts, SQL Island progress, project contribution and local benchmark evidence only when they genuinely happened.
+
+The first GitHub Actions smoke-test run passed Python syntax checks, the Module 1 smoke test, the Module 2 legacy fixture audit and the Module 2 contract tests. This is a useful automated check, but it does not replace running the remaining modules on your own computer.
