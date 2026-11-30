@@ -26,3 +26,16 @@ Do not commit passwords or shared server credentials.
 Module 6b is the decision stage, not simply another benchmark. I separate the evidence into (1) the workload and its consistency needs, (2) the behaviour actually observed, and (3) the reason for selecting or rejecting an engine. SQLite's writer-lock exercise is a local fallback for understanding contention; it must not be presented as an observation of the course's shared server.
 
 For each choice, the decision record should identify the exact test, environment and limitation. If the class server or pod exercise was not available, I will state that plainly and use the local fallback only for the narrower question it can answer. This keeps the conclusion useful without overstating the evidence.
+
+
+## Decision record quality check
+
+Before finalising the engine decision, make sure the record distinguishes:
+
+1. **Requirement:** read/write mix, data volume, freshness, concurrency and consistency expectations.
+2. **Evidence:** the exact script or query run, environment, observed output and repeat count.
+3. **Limitation:** what the experiment did not test (for example, a local SQLite lock test is not a measurement of a remote PostgreSQL server).
+4. **Decision:** the selected engine and why its trade-offs fit the stated workload.
+5. **Operational consequence:** backup, refresh, deployment and failure-recovery implications.
+
+A decision supported by a small, well-described experiment is more defensible than a broad claim based on a single timing. If a course server or group discussion did not happen, leave the corresponding evidence item open rather than filling it with an invented observation.
