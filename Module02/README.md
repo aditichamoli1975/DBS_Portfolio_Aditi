@@ -1,6 +1,6 @@
-# Module 2 – Database Modeling and Integrity
+# Module 2 — Data Contracts & Reading Legacy Schemas (ERD Audits)
 
-This module documents practical work on database modeling, cardinality, database integrity, data validation, schema repair, and EER inheritance.
+This module follows the course block on data contracts and legacy-schema audits. It documents practical work on reconstructing an ER model, cardinality, integrity defects, application/database contracts, schema repair, and EER inheritance.
 
 The practical exercises use a maintenance database consisting of machines, maintenance jobs, technicians, and spare parts.
 
