@@ -1,33 +1,30 @@
 # Reflection 2 — Data Contracts and Legacy Schema Audits
 
-## Take-away
+> **Personal draft for Aditi to review.** The technical discussion below is based on the schema examples and scripts in this repository. Personal study-group discussion, AI use and local test outcomes are deliberately left for my own factual record.
 
-A legacy schema is not just a collection of tables. It contains assumptions about the real world, and those assumptions may be missing or represented only by text values. Reconstructing the ER model helped me see why cardinality, keys and business rules must be checked against the data rather than guessed from column names.
+## What I take from this module
 
-## What went well
+A legacy schema contains assumptions about the real world, even when those assumptions are not declared as constraints. Looking at table and column names is not enough to reconstruct a reliable data model. I need to check candidate keys, cardinalities, nulls, duplicates and references against the actual rows.
 
-The Module 2 artefacts cover the main maintenance records: machines, maintenance jobs, technicians and parts. The cardinality queries examine distinct values and relationships. The defect checks look for orphan jobs, duplicate part numbers, malformed dates, non-numeric prices and comma-separated part lists. The corrected contract uses primary and foreign keys, typed values and a junction table for the many-to-many job/part relationship.
+The maintenance example makes the problem concrete. A job that stores several part numbers in one comma-separated text field is hiding a many-to-many relationship. A separate JobPart table gives each association its own row and makes it possible to enforce references. A duplicate part number or a job referencing a machine that does not exist is not just untidy data: it can make reports misleading and maintenance history difficult to trust.
 
-## What was difficult
+## What the contract teaches me
 
-The most subtle modelling decision was separating an entity from an attribute and deciding where a relationship belongs. A comma-separated list may look convenient in a spreadsheet, but it makes it difficult to enforce references or ask questions about each part independently. The EER inheritance exercise also showed that there can be more than one relational implementation, each with different constraints and query costs.
+Pydantic validation and database constraints protect different boundaries. Pydantic can reject malformed input before an application writes it. Primary keys, unique constraints, foreign keys and appropriate types protect the stored data even when another script or application writes it. The rules should agree, but application validation should not be mistaken for a substitute for database integrity.
 
-## Exploration and open questions
+The EER exercise also reminds me that inheritance can be mapped in more than one way. The right mapping depends on which attributes are shared, which are subtype-specific and which queries need to be efficient.
 
-The Pydantic model and SQLAlchemy schema demonstrate two layers of a data contract: the application validates incoming values, while the database protects stored records. I need to check that the database constraints remain effective even when an application bypasses the Pydantic model.
+## What I still need to demonstrate
 
-## Interaction with peers and instructors
+I need to rebuild the legacy fixture, run the cardinality and defect queries, and execute the Pydantic/SQLAlchemy contract tests. I should explain the impact of each defect in terms of a real query or business rule rather than only listing SQL errors. The study log should contain the sources and ER examples I actually reviewed.
 
-[Add the actual study discussion, feedback, and ER examples you reviewed with your pod or another pod. If you worked alone, describe that honestly.]
+## Personal evidence to add
 
-## How I verified AI suggestions
+- Two ER/EER examples I personally studied and what I learned from each: [complete]
+- One constraint I tested and the exact rejected input/output: [paste local output]
+- Actual study-pod discussion or instructor feedback: [record only if it happened]
+- AI suggestion, if used, and the SQL/code test that checked it: [record only if it happened]
 
-[Paste one actual prompt and summarise the answer. Explain which cardinality, key or constraint claim you checked using SQL or the executable contract. If no AI was used, state that.]
+## Next step
 
-## Help and extra work
-
-[Record genuine help received or given and any additional modelling or validation work.]
-
-## Evidence and next step
-
-See [Module 2](../Module02/README.md), especially the ER diagram, SQL audit queries and code-first contract. The next step is to rerun the scripts from a clean environment, retain the actual output and complete the personal study log.
+Follow the rebuild instructions in [Module 2](../Module02/README.md) and complete the [study log](../Module02/study-log.md) using my own notes.
