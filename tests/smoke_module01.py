@@ -55,7 +55,7 @@ def main() -> None:
 
     quality = run("Module01/quality_audit.py")
     assert "Quality checks: PASS" in quality
-    assert "Duplicate sensor/timestamp groups: 0" in quality
+    assert "Excess rows in duplicate sensor/timestamp keys: 0" in quality
 
     normal = run("Module01/query_telemetry.py", "BLD_A_R101_TEMP")
     assert "Query plan:" in normal
