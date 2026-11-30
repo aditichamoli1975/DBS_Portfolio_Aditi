@@ -23,6 +23,7 @@ This module establishes the working environment for the portfolio and introduces
 | SQLite shell | [Shell tour](sqlite-shell-tour.md) | Dot-commands, schema inspection, query timing and dump |
 | SQL practice | [SQL Island record](sql-island.md) | Interactive SQL exercise notes; complete the personal progress fields after playing |
 | Parameterized query | [query_telemetry.py](query_telemetry.py) | Bound parameters for sensor, metric, time, threshold and row limit |
+| Telemetry quality audit | [quality_audit.py](quality_audit.py) | Checks required fields, metric/unit consistency, domain ranges and duplicate sensor/timestamp groups |
 | Query plan | [Rolling average SQL](rolling_average.sql) | Window function and EXPLAIN QUERY PLAN |
 | Story | [Story seed](story-seed.md) | Candidate domain and the personal details still to be completed |
 | AI verification | [Verification record](llm-verification.md) | Record an actual prompt, generated SQL and independent checks |
@@ -38,6 +39,7 @@ uv run python uv-check.py
 uv run python Module01/first_database.py
 uv run python Module01/telemetry_gen.py
 uv run python Module01/query_telemetry.py BLD_A_R101_TEMP
+uv run python Module01/quality_audit.py
 uv run python tests/smoke_module01.py
 ~~~
 
