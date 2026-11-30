@@ -1,0 +1,31 @@
+job_id  parts_used     n_parts
+------  -------------  -------
+1       P-1001,P-1002  2      
+2       P-1003         1      
+3       P-1001         1      
+4       NULL           0      
+
+machine_name  n_jobs
+------------  ------
+cnc-01        2     
+cnc-02        1     
+cnc-05        1     
+
+rows_  distinct_names
+-----  --------------
+4      4             
+
+rows_  distinct_serials
+-----  ----------------
+4      4               
+
+technician  n_jobs
+----------  ------
+Beier       2     
+Klaas       1     
+Werther     1     
+
+rows_  distinct_part_nos
+-----  -----------------
+4      3                
+

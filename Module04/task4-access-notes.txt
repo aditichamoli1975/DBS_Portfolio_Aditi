@@ -1,0 +1,14 @@
+MODULE 04 - TASK 4: ACCESS CONTROL
+
+SQLite does not provide server-style users, roles or GRANT statements like PostgreSQL.
+
+In PostgreSQL, administrators can create different users and roles and grant specific permissions such as SELECT or INSERT on individual tables.
+
+SQLite is an embedded database. Access control is mainly handled through file-system permissions, read-only database connections and views.
+
+The machine_health view exposes aggregated machine information without requiring report readers to access the underlying tables directly.
+
+The read-only connection successfully allowed SELECT queries but rejected DELETE with:
+attempt to write a readonly database
+
+File-permission-based access control can be acceptable for a local application with a small number of trusted users. However, it is insufficient for a multi-tenant web application because different users require separate authentication and fine-grained authorization.

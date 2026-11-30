@@ -1,0 +1,15 @@
+--- A: one table, NULLs for non-applicable columns
+machine_id  serial_no  machine_type      spindle_rpm  clamp_force_kn
+----------  ---------  ----------------  -----------  --------------
+1           SN-88120   CNC_MILL          12000        NULL          
+2           SN-77001   INJECTION_MOLDER  NULL         5000          
+
+--- B: supertype joined to subtype
+machine_id  serial_no  spindle_rpm  clamp_force_kn
+----------  ---------  -----------  --------------
+2           SN-77001   NULL         5000          
+1           SN-88120   12000        NULL          
+
+--- B: try to make machine 1 ALSO a molder (must fail)
+Error: FOREIGN KEY constraint failed
+

@@ -1,0 +1,10 @@
+-- Task 1 output captured from the 1,000-row JSON benchmark
+-- Expression index plan:
+SEARCH device USING INDEX ix_device_vendor (<expr>=?)
+
+-- ->> shorthand plan:
+SCAN device
+
+Conclusion: SQLite uses the expression index when the query expression matches
+the indexed json_extract expression. The ->> expression is not identical,
+so this plan scans the table.

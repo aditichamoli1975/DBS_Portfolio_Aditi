@@ -1,0 +1,3 @@
+Report rows: 200000
+DuckDB normalized query average: 20.157 ms
+DuckDB denormalized query average: 10.426 ms

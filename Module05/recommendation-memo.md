@@ -1,0 +1,7 @@
+﻿# Module 05 – Recommendation Memo
+
+For the dashboard workload, I recommend using a denormalized report table because it was faster in our benchmark. The normalized dashboard query averaged 131.355 ms, while the denormalized query averaged 74.627 ms, making the denormalized query approximately 43.2% faster in this benchmark. I would keep the operational data in normalized tables because a site update for Gütersloh requires updating 196,000 rows in the flat table but only 49 rows in the normalized machine table. This means the normalized design requires approximately 4,000 times fewer row updates for this operation. The SQLite database file was approximately 37,412 KB in our setup. Table-level storage measurements using `dbstat` were unavailable in this SQLite build, so I could not compare the exact storage size of each table. I would refresh the denormalized report table on a scheduled basis or after relevant changes, while keeping the normalized tables as the source of truth.
+
+## Write-Cost Measurement
+
+One test insert was measured for each design. The flat table insert took 7.220 ms, the normalized insert into `job` and `job_part` took 5.565 ms, and the report table insert took 4.137 ms. These are single-run measurements and should be treated as indicative rather than conclusive. The test rows were removed after measurement.

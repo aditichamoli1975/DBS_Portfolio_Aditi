@@ -1,13 +1,11 @@
-# Reflections
+Here are all the reflections — one per teaching block or session, as your syllabus specifies.
+Make sure you plan some time on the day of the session
+to remember interesting points of the session.
 
-This folder contains personal reflections for the teaching blocks or sessions specified by the course.
+They will be named `ref01.md` to `refNN.md`.
 
-Create entries named `ref01.md`, `ref02.md`, and so on. Use the [reflection template](TEMPLATE.md) as a prompt, then replace it with your own experience and observations.
+Use the [reflection template](TEMPLATE.md): copy it to a new `refNN.md`
+and answer the prompts there. The template includes the **AI-verification** question.
 
-Reflections should be written in your own words and should describe what you actually tried, what worked, what was difficult, and how you verified any external or AI-assisted suggestions.
-
-## Entries
-
-- [Reflection 01](ref01.md)
-- [Reflection 02](ref02.md)
-- [Reflection 03](ref03.md)
+`ref01.md` spells the prompts out as a worked example; the other reflection files
+can simply link back to the template and contain your answers.

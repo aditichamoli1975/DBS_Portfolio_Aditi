@@ -1,0 +1,36 @@
+--- Defect 1: orphan maintenance jobs (machine_name not in machine)
+job_id  machine_name
+------  ------------
+3       cnc-05      
+
+--- Defect 2: duplicate natural keys in part
+part_no  copies
+-------  ------
+P-1003   2     
+
+--- Defect 3: unit_price stored as text (text ordering, not money)
+part_no  unit_price
+-------  ----------
+P-1001   12.50     
+
+    ^ P-1003 costs 9.90 (< 15) but is missing, because '9.90' > '15' as text
+--- Same query done right (numeric cast):
+part_no  unit_price
+-------  ----------
+P-1001   12.50     
+P-1003   9.90      
+P-1003   9.90      
+
+--- Defect 4: installed dates that are not dates
+machine_name  installed
+------------  ---------
+RANDOM-NAME   unknown  
+
+--- Defect 5: the m:n list only joins when it holds exactly one part
+job_id  description      
+------  -----------------
+2       Coolant filter   
+2       Coolant filter   
+3       Ball bearing 6203
+
+    ^ job 1 (P-1001,P-1002) silently disappears; job 4 (NULL) too

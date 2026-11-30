@@ -1,0 +1,3 @@
+# Local databases and shelve backend files from the Module 06b benchmarks
+polyglot.db
+sessions*

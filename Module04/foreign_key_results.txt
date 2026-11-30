@@ -1,0 +1,37 @@
+Module 04 - Foreign Key Demonstration
+=====================================
+
+Test 1: Foreign key enforcement OFF
+
+PRAGMA foreign_keys = 0
+
+Attempt:
+Insert sensor_id = 99 into readings.
+
+Result:
+Accepted.
+
+Test 2: Foreign key enforcement ON
+
+PRAGMA foreign_keys = 1
+
+Attempt:
+Insert sensor_id = 99 into readings.
+
+Result:
+Rejected.
+
+Error:
+FOREIGN KEY constraint failed
+
+Legacy invalid row:
+The row inserted while foreign key enforcement was OFF
+remained in the database after enforcement was enabled.
+
+The invalid row was then deleted manually.
+
+Conclusion:
+SQLite foreign key enforcement is disabled by default
+and must be enabled separately for each connection.
+Enabling it does not automatically remove existing
+invalid rows.
