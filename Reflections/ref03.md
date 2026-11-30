@@ -1,33 +1,31 @@
 # Reflection 3 — LLM-Assisted SQL and Query Profiling
 
-## Take-away
+> **Personal draft for Aditi to review.** The saved query output in this repository is existing project evidence, not a claim that I personally ran it on my computer. I will replace or confirm it after reproducing the run locally.
 
-I learned not to treat an index as an automatic performance improvement. The useful question is whether the index matches the query's filtering and join pattern, and whether the planner actually uses it. The query plan and repeated timing results need to be considered together.
+## What I take from this module
 
-## What went well
+An index is not automatically useful just because it exists. Its value depends on the query's filters, joins, ordering, selectivity and the query planner's chosen access path. A table scan can be reasonable when a query needs a large share of the rows; an index can be valuable for a selective lookup. The plan needs to be interpreted in the context of the question.
 
-The dashboard exercise joins customer, order, order-line and product data to calculate customer counts and revenue by city. The saved results show four cities with 500 distinct customers each. The benchmark records three runs per configuration and reports the median. A separate single-day lookup improved from a median of 3.710 ms to 0.357 ms after adding an index on the order date.
+The dashboard task combines joins, aggregation, distinct counting and date filtering. It is especially important to check whether joins multiply rows before trusting a revenue total or customer count. For an AI-generated query, I should keep the original suggestion, test it against the schema and data, and explain any changes rather than treating fluent SQL as proof of correctness.
 
-## What was difficult
+## What the current files show
 
-The cumulative benchmark was harder to interpret than a simple before/after test. Adding indexes one after another changes the configuration each time, so the result for a later index is affected by the earlier indexes too. I need to describe that limitation rather than attributing every timing change to one index in isolation.
+The saved Module 3 output lists four cities, 500 distinct customers in each, and a revenue ranking. Its recorded plan includes a scan of the order-line table, primary-key lookups for related tables, and temporary B-trees for grouping, distinct counting and sorting. These are useful observations to reproduce and explain.
 
-## Exploration and open questions
+The benchmark script compares cumulative index configurations, so later timings include indexes added earlier. A separate single-day lookup gives a more focused comparison for the date index. I should not attribute a cumulative timing change to one index in isolation.
 
-The dashboard query still needed a scan of the order-line table and temporary B-trees for grouping, distinct counting and sorting. The single-day lookup was more selective and benefited from the date index. This comparison helped me understand why the same index can be useful for one query and irrelevant to another.
+## What I still need to demonstrate
 
-## Interaction with peers and instructors
+I need to rebuild the warehouse, rerun the dashboard query and inspect its plan. I should run the benchmarks at least three times per configuration and report the median, with the configuration and environment stated. I also need to execute the SQL-injection demonstration and retain its output.
 
-[Add the real peer review or instructor feedback from this module. If no discussion occurred, say so.]
+## Personal evidence to add
 
-## How I verified AI suggestions
+- Exact AI prompt and generated SQL, if I used an assistant: [paste]
+- Independent correctness check and any change I made: [describe]
+- Actual benchmark output, run count and median: [paste]
+- What the query plan taught me about this particular workload: [write after inspection]
+- Peer or instructor feedback: [record only if it happened]
 
-[Record the exact query prompt and the SQL the assistant suggested, if you used one. Explain how you checked the result rows, the query plan and edge cases. If no AI was used, state that.]
+## Next step
 
-## Help and extra work
-
-[Record actual help given or received.]
-
-## Evidence and next step
-
-See [Module 3](../Module03/README.md), including the dashboard query, plan output, benchmark and injection demonstration. I should rerun the benchmarks locally and keep the output tied to the current script version before submission.
+Use [Module 3](../Module03/README.md) to rebuild the dataset, rerun the dashboard and benchmarks, and complete the [LLM review record](../Module03/llm-review.md).
