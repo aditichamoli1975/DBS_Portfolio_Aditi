@@ -24,3 +24,17 @@ Before submission, rerun the scripts locally and verify row counts/checksums, Pa
 The analytical-engine comparison is useful only when the workload is stated clearly. I treat SQLite as the operational baseline and evaluate DuckDB over columnar files for larger analytical scans. The comparison therefore focuses on equivalent outputs, query-plan operators, repeated timings, file size and the cost of refreshing the analytical copy.
 
 A fast scan alone is not enough to select an engine. The final explanation should also state how fresh the Parquet data is allowed to be, how it is rebuilt, and whether the workload includes frequent single-row writes. Those are the trade-offs I will use when connecting the benchmark back to the WeatherSense project.
+
+
+## Reproducibility checklist for the engine comparison
+
+When recording the final comparison, include:
+
+- The exact query and the number of rows scanned or returned.
+- Confirmation that SQLite and DuckDB return equivalent results.
+- The SQLite and DuckDB versions, Python version, and machine context.
+- Repeated timings, including the median and spread; do not compare a cold run in one engine with a warmed run in the other without saying so.
+- The relevant operator from DuckDB `EXPLAIN ANALYZE`, rather than only the total duration.
+- The Parquet compression codec, file size and time/cost required to refresh the analytical copy.
+
+The decision should name the workload boundary. DuckDB over Parquet is a strong candidate for read-heavy analytical scans, while SQLite remains useful for embedded operational reads and writes. The benchmark does not establish that one engine is best for every workload or that the analytical copy is free to maintain.
