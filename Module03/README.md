@@ -1,89 +1,62 @@
+# Module 3 — LLM-Assisted SQL and Query Profiling
 
-# Module 3 – LLM-Assisted SQL & Query Profiling
+This module uses a synthetic sales warehouse to practise complex DQL, query-plan reading, index benchmarking and SQL injection prevention. The dataset is generated locally by a reproducible SQL setup script; the database file is not committed.
 
-## Overview
+## Learning goals
 
-This module focuses on advanced SQL queries, query
-execution plans, index benchmarking and SQL security.
+1. Write multi-table queries with joins, grouping, aggregation and date filters.
+2. Read SQLite EXPLAIN QUERY PLAN and distinguish scans from indexed searches.
+3. Benchmark index effects using repeated runs and explain when an index is not useful.
+4. Verify an LLM-generated query for correctness, performance and edge cases.
+5. Prevent SQL injection by binding values rather than building SQL strings.
 
-The practical work uses a SQLite database containing
-customers, products, orders and order lines.
+## Rebuild the dataset
 
-## Database Setup
+From the repository root:
 
-The database was generated using:
+~~~powershell
+uv run python Module03/setup_db.py
+~~~
 
-- `setup.sql`
-- SQLite
-- Python 3.14
+This runs setup.sql and reports the row counts. The expected fixture size is 2,000 customers, 500 products, 60,000 orders and 240,000 order lines.
 
-Database size:
+## Task 1 — Dashboard query
 
-| Table | Records |
-|---|---:|
-| customer | 2,000 |
-| product | 500 |
-| orders | 60,000 |
-| order_line | 240,000 |
+The query calculates distinct customers and revenue by city for orders in 2025.
 
-## Task 1 – LLM-Assisted SQL
-
-**Objective:** Calculate the number of distinct
-customers and total revenue for each city in 2025.
-
-Files:
 - [Dashboard SQL](task1_dashboard.sql)
-- [Query Results and Execution Plan](task1_results.txt)
+- [Recorded query result and plan](task1_results.txt)
+- [LLM verification worksheet](llm-review.md)
 
-The query joins four tables, filters orders by date,
-groups results by city and sorts by revenue.
+The saved result has four cities. The plan reports a scan of order_line, primary-key lookups for the joined tables, and temporary B-trees for grouping, distinct counting and sorting. Rebuild and rerun before treating this saved output as current evidence.
 
-## Task 2 – Index Benchmark
+## Task 2 — Index benchmark
 
-**Objective:** Investigate how indexes affect query
-execution time and query plans.
+Run:
 
-Files:
-- [Benchmark Script](bench.py)
-- [Single-Day Benchmark](single_day_benchmark.py)
-- [Benchmark Results](task2_results.txt)
+~~~powershell
+uv run python Module03/bench.py
+uv run python Module03/single_day_benchmark.py
+~~~
 
-The experiment showed that indexes do not
-automatically improve every query.
+The main benchmark uses three runs per configuration and reports medians. Indexes are added cumulatively, so the later measurements include the earlier indexes. The single-day lookup is a separate selective query and provides a clearer before/after comparison for the date index.
 
-The date index significantly improved the
-single-day lookup, while the dashboard query
-became slower under the tested configurations.
+See [task2_results.txt](task2_results.txt) for the recorded results. Rerun locally and retain the output from your current machine.
 
-## Task 3 – SQL Injection
+## Task 3 — SQL injection
 
-**Objective:** Demonstrate SQL injection and
-understand the importance of parameterized queries.
+Run:
 
-Files:
-- [Injection Demonstration](injection_demo.py)
-- [Test Results](task3_results.txt)
+~~~powershell
+uv run python Module03/injection_demo.py
+~~~
 
-The experiment compared vulnerable string-built
-SQL queries with safe bound parameters.
+The vulnerable function builds SQL with string interpolation; the safe function uses a bound parameter. The recorded test uses the payload ' OR '1'='1 and shows why it must be treated as data, not SQL syntax. See [task3_results.txt](task3_results.txt).
 
-## Task 4 – Relational Algebra
+## Task 4 — Relational algebra
 
-**Objective:** Translate the dashboard query into
-relational algebra and compare it with SQL.
-
-File:
-- [Relational Algebra Expression](task4_relational_algebra.md)
-
-The expression covers selection, joins and
-aggregation.
+[task4_relational_algebra.md](task4_relational_algebra.md) translates the dashboard logic into relational-algebra operations and explains the relationship between selection, joins and aggregation.
 
 ## Reflection
 
-See [Reflection 3](../Reflections/ref03.md).
-
-## Conclusion
-
-This module provided practical experience with
-complex SQL queries, SQLite query plans, index
-performance and SQL injection prevention.
+See [Reflection 3](../Reflections/ref03.md). Complete [llm-review.md](llm-review.md) from the AI interaction and verification you actually performed.
