@@ -1,7 +1,43 @@
-﻿# Module 05 – Recommendation Memo
+# Module 5 — Engineering Recommendation
 
-For the dashboard workload, I recommend using a denormalized report table because it was faster in our benchmark. The normalized dashboard query averaged 131.355 ms, while the denormalized query averaged 74.627 ms, making the denormalized query approximately 43.2% faster in this benchmark. I would keep the operational data in normalized tables because a site update for Gütersloh requires updating 196,000 rows in the flat table but only 49 rows in the normalized machine table. This means the normalized design requires approximately 4,000 times fewer row updates for this operation. The SQLite database file was approximately 37,412 KB in our setup. Table-level storage measurements using `dbstat` were unavailable in this SQLite build, so I could not compare the exact storage size of each table. I would refresh the denormalized report table on a scheduled basis or after relevant changes, while keeping the normalized tables as the source of truth.
+## Decision
 
-## Write-Cost Measurement
+Keep the operational maintenance data normalized and use a separate denormalized reporting table for the dashboard workload. The normalized schema is the source of truth because machine, job and part facts are stored once and can be updated without editing repeated copies. The reporting table is a read-optimised projection that can be rebuilt from the normalized tables.
 
-One test insert was measured for each design. The flat table insert took 7.220 ms, the normalized insert into `job` and `job_part` took 5.565 ms, and the report table insert took 4.137 ms. These are single-run measurements and should be treated as indicative rather than conclusive. The test rows were removed after measurement.
+## Evidence currently recorded
+
+The current text result file records 200,000 rows in the reporting table and the following SQLite query timings:
+
+| Query design | Recorded time |
+|---|---:|
+| Normalized | 121.876 ms |
+| Denormalized | 88.979 ms |
+
+In that recorded run, the denormalized query was faster for the tested report. The query plans show the normalized query joining JobPart, Part, Job and Machine, while the denormalized query can search the reporting table using its date index.
+
+A separate write-cost output records:
+
+| Operation | Recorded time |
+|---|---:|
+| Flat relation insert | 7.220 ms |
+| Normalized Job + JobPart insert | 5.565 ms |
+| Reporting table insert | 4.137 ms |
+
+These are single-run timings and should not be treated as conclusive. The storage notes report a total database size of approximately 37,404 KB; table-level dbstat output was unavailable in that environment.
+
+The update-count exercise indicates that changing the site for machine cnc-02 touches 4,000 flat rows but only one Machine row in the normalized model. That is a structural advantage of normalization even when a denormalized table is faster for a read query.
+
+## Trade-offs
+
+- **Normalized source:** fewer duplicated facts, safer updates, explicit relationships and foreign keys; dashboard queries need joins.
+- **Denormalized report:** fewer joins and a simpler read path; repeated attributes need refreshing and may become stale.
+- **Write cost:** every additional representation adds work to ingestion or refresh. The recorded single-run values need to be rerun and checked against equivalent logical operations.
+- **Storage:** repeated values can increase file size, but this portfolio does not yet have reliable per-table storage figures.
+
+## Recommendation for the workload
+
+Maintain the normalized tables as the authoritative operational model. Rebuild the denormalized report on a schedule or after relevant source changes, and record the last successful refresh time. If the reporting workload becomes more frequent or latency-sensitive, benchmark refresh-on-write against scheduled rebuilds.
+
+## Before submission
+
+Run the current setup, validation, SQLite benchmark, write-cost, storage and DuckDB scripts locally. Replace historical timings with the new medians, include the run count and environment, verify that normalized and denormalized query results match, and update this recommendation if the evidence changes.

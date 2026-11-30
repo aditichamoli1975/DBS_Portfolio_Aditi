@@ -2,7 +2,28 @@
 
 This folder preserves the existing Module 6 evidence. The official course divides this block into **Module 6a — The Analytical Engine (DuckDB)** and **Module 6b — Polyglot Persistence & the Decision**. The 6a scripts remain in this folder; the separate 6b evidence is in the repository-level `Module06b/` folder. See the [Module06a evidence index](../Module06a/README.md) and [Module06b README](../Module06b/README.md).
 
-The goal is to compare SQLite, DuckDB, Parquet, and key-value storage using measurements and practical evidence.
+The goal is to compare SQLite, DuckDB, Parquet, JSON and key-value storage using measurements and practical evidence.
+
+## Rebuild and run Module 6a
+
+The Module 6a history database depends on the denormalized report table created in Module 5. From the repository root, run the following in order:
+
+~~~powershell
+uv run python Module05/setup.py
+uv run python Module05/normalize.py
+uv run python Module05/validate.py
+uv run python Module06/prepare.py
+uv run python Module06/to_parquet.py
+uv run python Module06/race.py
+uv run python Module06/plan.py
+uv run python Module06/boundary.py
+uv run python Module06/compress.py
+uv run python Module06/refresh.py --check
+uv run python Module06/refresh.py --check
+~~~
+
+The scripts create local database, CSV and Parquet outputs. The generated Module06/report_jobpart.csv file and database/Parquet files are excluded from Git. The refresh check should be run twice to demonstrate repeatability; retain the actual output from both runs.
+
 
 ## Learning Goals
 
@@ -56,7 +77,7 @@ Choose an engine for a workload and defend the choice with a measurement.
 
 **Evidence:** [Task 2 files and status](#evidence-files-and-status)
 
-- - [DuckDB analytics script](analytics.py)
+- [DuckDB analytics script](analytics.py)
 - [SQLite equivalent](analytics_local.py)
 - [Single-row write boundary benchmark](single_write.py)
 - [Measured comparison and query-plan notes](duckdb-notes.md)
@@ -102,7 +123,7 @@ Completed work includes:
 - Insert and lookup boundary benchmark.
 - Snappy vs. Zstd compression comparison.
 - Decision memo and refresh pipeline.
-- Two successful `refresh.py --check` runs.
+- A saved record of two `refresh.py --check` runs; rerun both locally before submission.
 
 See [DuckDB notes](duckdb-notes.md) for the measurements and results, and the [Module06a README](Module06a/README.md) for the overview.
 
@@ -130,7 +151,7 @@ The links below open evidence files that are currently present in this repositor
 - [JSON benchmark](../Module06b/json_bench.py) and [captured output](../Module06b/json_bench-output.txt).
 - [Key-value benchmark](../Module06b/kv_compare.py), [captured timing output](../Module06b/kv-compare-output.txt), and [shelve backend note](../Module06b/shelve-backend.txt).
 
-The benchmark output files are clearly labeled as captured in a separate Python environment. Rerun the scripts locally and replace those results with your own before submitting.
+The JSON and key-value benchmark output files are clearly labeled as captured in a separate Python environment. Rerun the scripts locally and replace those results with your own before submitting.
 
 ## Still open
 

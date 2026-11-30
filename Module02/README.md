@@ -2,7 +2,7 @@
 
 This module follows the course block on data contracts and legacy-schema audits. It documents practical work on reconstructing an ER model, cardinality, integrity defects, application/database contracts, schema repair, and EER inheritance.
 
-The practical exercises use a maintenance database consisting of machines, maintenance jobs, technicians, and spare parts.
+The practical exercises use a deliberately flawed maintenance database consisting of machines, maintenance jobs, technicians, and spare parts. Rebuild the local fixture with [setup_legacy.py](setup_legacy.py); the generated database is excluded from Git.
 
 ## Learning Goals
 
@@ -14,6 +14,18 @@ This module covers the following topics:
 - EER generalization and inheritance.
 
 ---
+
+## Rebuild the legacy database
+
+From the repository root, run:
+
+~~~powershell
+uv run python Module02/setup_legacy.py
+~~~
+
+Then open Module02/legacy.db with sqlite3 and run the SQL files using .read. They include SQLite shell dot-commands as well as SQL, so they should be executed in the shell.
+
+The full entity/cardinality analysis is in [er-audit.md](er-audit.md), and the [study log](study-log.md) is the place for your own references, ER examples, AI verification and pod discussion.
 
 ## Task 1 – Cardinality Analysis
 
@@ -66,12 +78,13 @@ The implementation uses:
 - DATE and NUMERIC data types.
 - A junction table to represent many-to-many relationships.
 
-The validation demo tests invalid dates and serial numbers without the required prefix.
+The validation demo tests invalid dates, serial numbers without the required prefix, and non-positive prices. The corrected schema has separate Machine, Technician, MaintenanceJob, Part and JobPart tables; both machine and technician references are enforced by foreign keys.
 
 **Task 3 Files:**
 
 - [Task 3 – Python Implementation](contract.py)
 - [Task 3 – Generated Database DDL](contract_ddl.txt)
+- [Contract smoke tests](test_contract.py)
 
 ---
 

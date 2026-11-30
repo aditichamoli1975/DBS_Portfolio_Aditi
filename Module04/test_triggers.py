@@ -1,24 +1,50 @@
+"""Exercise the Module 4 alarm and audit triggers.
+
+Run after setup_db.py, ingest.py and apply_triggers.py.
+"""
 import sqlite3
+from pathlib import Path
 
-db = sqlite3.connect("Module04/edge.db")
-db.execute("PRAGMA foreign_keys = ON")
+DB_PATH = Path(__file__).with_name("edge.db")
 
-# Update the vibration reading
-db.execute("""
-    UPDATE reading
-    SET value = 1.4
-    WHERE sensor_id = 2
-    AND ts = '2026-03-01 09:05:00'
-""")
+with sqlite3.connect(DB_PATH) as db:
+    db.execute("PRAGMA foreign_keys = ON")
 
-# Display audit records
-audit = db.execute("""
-    SELECT reading_id, old_value, new_value
-    FROM audit
-""").fetchall()
+    # A new vibration reading over the threshold should create an alarm.
+    db.execute(
+        """
+        INSERT INTO reading(sensor_id, ts, value, interval_s)
+        VALUES (?, ?, ?, ?)
+        """,
+        (2, "2026-03-01 09:02:00", 2.7, 1),
+    )
 
-print("Audit records:")
-print(audit)
+    alarms = db.execute(
+        "SELECT sensor_id, ts, value, reason FROM alarm ORDER BY alarm_id"
+    ).fetchall()
+    print("Alarm records:")
+    print(alarms)
+    assert len(alarms) == 1
+    assert alarms[0][2] == 2.7
 
-db.commit()
-db.close()
+    # An update should be recorded with both old and new values.
+    db.execute(
+        """
+        UPDATE reading
+        SET value = ?
+        WHERE sensor_id = ? AND ts = ?
+        """,
+        (1.4, 2, "2026-03-01 09:02:00"),
+    )
+
+    audit = db.execute(
+        "SELECT reading_id, old_value, new_value FROM audit ORDER BY audit_id"
+    ).fetchall()
+    print("\nAudit records:")
+    print(audit)
+    assert len(audit) == 1
+    assert audit[0][1:] == (2.7, 1.4)
+
+    db.commit()
+
+print("PASS: insert alarm and update audit triggers both fired.")
