@@ -66,3 +66,19 @@ See [Reflection 3](../Reflections/ref03.md). Complete [llm-review.md](llm-review
 The sales warehouse is a focused query-engineering exercise, not a claim that WeatherSense contains sales data. I use it to isolate joins, aggregation, date boundaries and index behaviour. This keeps the question measurable: does the query return the intended grain, and does the plan support the access pattern?
 
 For each query I check the result shape before discussing speed. In particular, I look for join multiplication, inclusive/exclusive date-boundary errors and whether a distinct count is needed. A saved benchmark is only a reference until I rerun it on my machine; the current local run, SQLite version, query plan and timing belong in the evidence worksheet.
+
+
+## Query review checklist
+
+Before accepting a dashboard query, check these points in order:
+
+1. **Grain:** state what one output row represents (for example, one city and reporting period).
+2. **Join cardinality:** check whether a one-to-many join multiplies revenue or customer rows before aggregation.
+3. **Date interval:** prefer a half-open interval such as `created_at >= start` and `created_at < next_period` so adjacent periods do not overlap.
+4. **Null behaviour:** decide whether missing dimension values should be excluded, grouped as unknown, or replaced for display.
+5. **Plan:** read the EXPLAIN QUERY PLAN output for scans, indexed searches, temporary B-trees and join order. An index existing in the schema does not prove that the planner uses it.
+6. **Security:** bind user-supplied values. Dynamic identifiers require an allow-list because SQL parameters cannot stand in for table or column names.
+
+## Benchmark interpretation rules
+
+The benchmark scripts are experiments, not universal database rankings. Keep the query, dataset, SQLite version, warm-up policy and cache conditions constant between configurations. Report the individual runs as well as the median where possible. Because indexes are added cumulatively in the main benchmark, attribute a result to the complete index configuration at that step—not to the most recently added index alone. For a useful comparison, verify result equality before interpreting elapsed time.
