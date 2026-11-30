@@ -56,3 +56,9 @@ Normalization reduces repeated facts and the number of rows touched when a machi
 ## Reflection
 
 See [Reflection 5](../Reflections/ref05.md). Update the reflection and recommendation with the results from your own local run.
+
+## Design interpretation
+
+The maintenance workload is used here to compare operational storage with a read-optimised reporting shape. The normalized tables are the source of truth because machine, part and job facts should not need to be repeated in every report row. The denormalized table is a derived representation for a specific dashboard access pattern, so its refresh and consistency costs are part of the design—not implementation details to ignore.
+
+My decision rule is to compare equivalent query results first, then compare repeated read timings, write cost and storage. The existing output files provide a starting point for understanding the scripts, but timings can vary by machine and environment. I will only present measurements from a fresh local run as my own performance evidence.
