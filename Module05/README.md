@@ -21,15 +21,10 @@ See [normalization-notes.md](normalization-notes.md) for functional dependencies
 Run these commands from the repository root in order:
 
 ~~~powershell
-uv run python Module05/setup.py
-uv run python Module05/normalize.py
-uv run python Module05/validate.py
-uv run python Module05/benchmark.py
-uv run python Module05/write_cost.py
-uv run python Module05/storage.py
-uv run python Module05/update_count.py
-uv run python Module05/duckdb_benchmark.py
+uv run python Module05/run_lab.py
 ~~~
+
+The runner executes the individual scripts in the required order. If a step fails, run that script separately to inspect and fix the error.
 
 The scripts create a local normalize.db file and temporary CSV exports for the DuckDB comparison. Generated database files are excluded from Git. The DuckDB benchmark exports SQLite tables to CSV before reading them, so it does not depend on DuckDB's downloadable SQLite extension.
 
@@ -37,6 +32,7 @@ The scripts create a local normalize.db file and temporary CSV exports for the D
 
 | Artefact | Purpose |
 |---|---|
+| [run_lab.py](run_lab.py) | Runs the complete Module 5 pipeline in order |
 | [setup.py](setup.py) | Builds the deterministic 200,000-row flat relation |
 | [normalize.py](normalize.py) and [task2-normalize.sql](task2-normalize.sql) | Creates the normalized schema |
 | [validate.py](validate.py) | Rebuilds the normalized/report tables and checks row counts and foreign keys |
