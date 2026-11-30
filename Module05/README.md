@@ -62,3 +62,18 @@ See [Reflection 5](../Reflections/ref05.md). Update the reflection and recommend
 The maintenance workload is used here to compare operational storage with a read-optimised reporting shape. The normalized tables are the source of truth because machine, part and job facts should not need to be repeated in every report row. The denormalized table is a derived representation for a specific dashboard access pattern, so its refresh and consistency costs are part of the design—not implementation details to ignore.
 
 My decision rule is to compare equivalent query results first, then compare repeated read timings, write cost and storage. The existing output files provide a starting point for understanding the scripts, but timings can vary by machine and environment. I will only present measurements from a fresh local run as my own performance evidence.
+
+
+## Reproducibility and comparison checklist
+
+A fair normalized-versus-reporting comparison needs more than two elapsed-time numbers:
+
+1. Rebuild both representations from the same source fixture.
+2. Run integrity checks and confirm that the two query forms return the same grouped values and row count.
+3. Keep filter predicates, output columns and parameter values equivalent.
+4. Separate warm-up from measured runs; report the number of repetitions and median, and retain the individual timings.
+5. Record database file size after closing connections and completing writes/checkpoints.
+6. Treat a single-run write measurement as an observation, not a stable estimate. Repeat it with the same initial database state.
+7. Explain the maintenance cost of the denormalized representation: how it is refreshed and how stale or inconsistent report rows are prevented.
+
+A denormalized table is a workload-specific read model, not automatically a replacement for normalized source tables. If the reporting query is faster but the refresh process is fragile or the data freshness requirement is strict, that operational cost belongs in the recommendation.
