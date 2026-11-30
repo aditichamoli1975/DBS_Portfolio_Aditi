@@ -161,3 +161,11 @@ erDiagram
 ## Reflection
 
 [Reflection 2](../Reflections/ref02.md)
+
+## How this exercise fits the portfolio
+
+The maintenance schema is a separate teaching case from the WeatherSense sensor application. I keep it because it makes asset ownership, work history and spare-part usage easier to reason about than forcing every course topic into one dataset. The useful connection is at the data-modelling level: both cases need stable identifiers, explicit relationships and validation at the database boundary.
+
+My design question here is: **which facts belong to an entity, and which facts describe a relationship?** In particular, the JOB_PART junction table represents the many-to-many relationship between jobs and parts. The repaired contract makes the assumptions executable through keys and constraints instead of leaving them only in prose. The EER alternatives are compared as design options; the portfolio does not claim that one mapping is universally best.
+
+The maintenance data and defects are exercise fixtures. Before submission, I will add a short note explaining one modelling decision I would keep or change, based on the schema and tests I actually ran.
