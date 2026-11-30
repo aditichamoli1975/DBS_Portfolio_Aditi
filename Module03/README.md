@@ -60,3 +60,9 @@ The vulnerable function builds SQL with string interpolation; the safe function 
 ## Reflection
 
 See [Reflection 3](../Reflections/ref03.md). Complete [llm-review.md](llm-review.md) from the AI interaction and verification you actually performed.
+
+## My query-review approach
+
+The sales warehouse is a focused query-engineering exercise, not a claim that WeatherSense contains sales data. I use it to isolate joins, aggregation, date boundaries and index behaviour. This keeps the question measurable: does the query return the intended grain, and does the plan support the access pattern?
+
+For each query I check the result shape before discussing speed. In particular, I look for join multiplication, inclusive/exclusive date-boundary errors and whether a distinct count is needed. A saved benchmark is only a reference until I rerun it on my machine; the current local run, SQLite version, query plan and timing belong in the evidence worksheet.
