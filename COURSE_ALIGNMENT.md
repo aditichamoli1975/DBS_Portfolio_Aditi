@@ -1,81 +1,103 @@
-# Alignment with the HSBI Databases course
+# Course Alignment and Evidence Review
 
-**Reference documents**
-- [Course workbook](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d)
-- [Module index and session roadmap](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/00-index.md)
-- [Syllabus and assessment](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
+This document maps the portfolio to the official HSBI Databases workbook and syllabus. It distinguishes implementation files, recorded results, local work still to run, and personal evidence that only the author can provide.
 
-## Overall result
+## Authoritative course sources
 
-The repository covers the main technical themes in Modules 2–6 and contains substantial code, SQL, and experiment output. It was **not yet fully aligned** with the current course workbook: Module 1's required evidence was incomplete, Module 6a was stored under a different folder name, the final-project arc was not represented in this repository, and several reflection/personal-evidence items still need attention.
+- [Official module index and roadmap](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/00-index.md)
+- [Official syllabus and assessment](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
+- [Official course workbook](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules)
 
-This page distinguishes files that exist from work that must still be run, checked, or written personally. A file's presence does not by itself prove that its learning goal has been achieved.
+The module learning goals are the assessment contract. Suggested evidence lists are guidance; an equivalent artefact is acceptable when it demonstrates the same goal.
 
-## Course assessment at a glance
+## Assessment structure
 
-The syllabus describes project work (20 points), not a written exam:
-- **11 points:** core technologies and lab challenges in Modules 1–6 (1 point for Module 1; 2 points each for Modules 2–6, with 6a and 6b together making Module 6).
-- **4 points:** reflections and engineering decision log.
-- **5 points:** final project (team work plus presentation and individual discussion).
+The syllabus defines 20 points of project work:
 
-The module learning goals are the contract. The evidence suggested in each module is not a rigid checklist; an alternative artefact is acceptable when it clearly demonstrates the same learning goal.
+| Component | Points | Evidence |
+|---|---:|---|
+| Modules 1–6 | 11 | 1 point for Module 1; 2 points each for Modules 2–6. Modules 6a and 6b together make Module 6. |
+| Reflections and engineering decision log | 4 | Four teaching-block entries; Module 6 is represented by ref06a and ref06b. |
+| Final project | 5 | Story, architecture and plan (3 points), plus demo and individual discussion (2 points). |
+| **Total** | **20** | Pass threshold: 14 points. |
 
-## Module-by-module mapping
+There is no written examination. The portfolio is the technical project report, and the final project presentation and individual discussion are part of the assessment.
 
-### Module 1 — Introduction & Local-First Foundations
+## Module-by-module evidence
 
-**Existing:** [Module01 README](Module01/README.md).
+### Module 1 — Introduction and Local-First Foundations
 
-**Repository access:** this repository is currently private. The syllabus requires the portfolio to be public or readable by the instructor. If you keep it private, add the instructor as a GitHub collaborator using the address provided in the LMS; I have not changed the visibility.
+**Available in this branch:** personal Module 1 overview; Python 3.14 pin; project dependency declaration; environment-check script; first SQLite database; deterministic campus telemetry generator; CSV loader; shell walkthrough; SQL Island progress record; rolling-average SQL; story-seed worksheet; AI-verification worksheet; and a telemetry run-record template.
 
-**Still to complete or verify:** story seed; SQL Island answers and progress evidence; committed `pyproject.toml` and `uv.lock`; `uv-check.py` output; SQLite shell capture and SQL dump; telemetry generator/loader and actual row-count/file-size/query results; LLM prompt, generated SQL, actual `EXPLAIN QUERY PLAN`, and a short verification note. Confirm instructor collaborator and first descriptive commits in GitHub settings/history.
+**Still required from the author:** run the environment check and all scripts locally; generate and record the actual database row count, size and timing; capture the SQLite shell tour and query-plan output; complete SQL Island and record the actual level reached; complete the named-person story and personal relevance; record the actual LLM prompt and verification. Generate and commit uv.lock after running uv lock or uv sync.
 
-### Module 2 — Data Contracts & Reading Legacy Schemas
+### Module 2 — Data Contracts and Legacy Schema Audits
 
-**Existing:** [Module02](Module02/README.md), cardinality SQL/results, integrity-defect SQL/results, ER diagram, Pydantic/SQLAlchemy contract and emitted DDL, inheritance SQL/results.
+**Available:** cardinality SQL and results; integrity-defect queries; ER diagram; Pydantic/SQLAlchemy contract; generated DDL; and EER inheritance SQL/results.
 
-**Still to complete or verify:** the study/pod log; a reproducible legacy-schema setup script or clearly documented source database; a concise ER audit that states entities, attributes, cardinalities, and the five defects with production impact; confirm the contract rejects invalid inputs. Add only genuine pod-discussion notes and your own reflection details.
+**Still required:** rerun the scripts and preserve the actual output; finish the personal study log with sources and two ER examples; explain the business impact of the defects; verify that application validation and database constraints reject the intended invalid values; add only genuine pod discussion and feedback.
 
-### Module 3 — LLM-Assisted SQL & Query Profiling
+### Module 3 — LLM-Assisted SQL and Query Profiling
 
-**Existing:** [Module03](Module03/README.md), setup SQL, dashboard query/results, benchmark scripts/results, injection demonstration, relational-algebra notes, and SQL notes.
+**Available:** multi-table dashboard query, query results and plan; repeated benchmark script and recorded medians; single-day index comparison; SQL injection demonstration; and relational-algebra notes.
 
-**Still to complete or verify:** keep the LLM prompt and its generated SQL alongside your independently checked plan; confirm benchmark results use repeated runs and report the method (the brief asks for a median of at least three runs); verify the injection demonstration and parameterized fix; make sure the algebra expression and reflection explicitly explain how AI output was checked.
+**Still required:** record the actual LLM prompt and generated SQL if an assistant was used; independently check the output, plan and edge cases; rerun the benchmarks locally and confirm the method uses at least three runs and a median; explain that the index configurations in the saved dashboard benchmark are cumulative; preserve the local injection test output.
 
-### Module 4 — Data Integrity, Constraints & Edge Triggers
+### Module 4 — Data Integrity, Constraints and Edge Triggers
 
-**Existing:** [Module04](Module04/README.md), schema/setup, acceptance and foreign-key evidence, ingestion/UPSERT scripts, trigger DDL/demo/tests, trigger-cost output, and access-control notes/scripts.
+**Available:** schema and acceptance tests; CHECK, NOT NULL, primary-key and STRICT rejection evidence; foreign-key test; CSV ingestion with UPSERT; trigger definitions and tests; trigger-cost measurement; and read-only access notes.
 
-**Still to complete or verify:** capture the exact rejection/error evidence for each constraint; confirm the ingestion is idempotent by showing the row count after two runs; retain the trigger-produced alarm/audit rows and measured trigger cost; demonstrate the read-only boundary. Add a personal reflection for this block if required by the teaching schedule.
+**Still required:** rerun from a clean database; capture the two-run ingestion count; confirm the alarm and audit rows; rerun the trigger-cost benchmark and record the local environment; verify the read-only connection; check that foreign keys are enabled on every relevant connection.
 
-### Module 5 — Normalization vs. Denormalization Benchmarking Studio
+### Module 5 — Normalization vs. Denormalization
 
-**Existing:** [Module05](Module05/README.md), normalization notes and scripts, SQL, read benchmark, write-cost experiment, DuckDB comparison notes, and recommendation memo.
+**Available:** normalization notes, setup and decomposition scripts, functional dependencies, integrity validation, normalized/denormalized query benchmarks, write-cost output, DuckDB comparison and a recommendation memo.
 
-**Still to complete or verify:** make sure the setup script reproducibly creates the intended approximately 200,000-row source; include the functional dependencies and anomaly examples; include both normalized and denormalized DDL, row-count/integrity checks, query plans, measured read/write/storage results, and a recommendation grounded in your own measurements. The `Module05/task5.duckdb` binary was not copied into this repository; rebuild it from the script rather than committing a generated database file. Add the relevant personal reflection.
+**Recorded results to re-check:** the current text output records 200,000 report rows, a normalized query average of 121.876 ms and a denormalized query average of 88.979 ms. A separate write-cost output records flat, normalized and reporting-table insert times. These values are historical artefacts, not guaranteed results on the current machine.
+
+**Still required:** rebuild the data from scripts; confirm candidate keys and functional dependencies against the course relation; rerun read and write measurements; record database/table sizes where supported; verify that normalized and denormalized queries return equivalent results; update the recommendation using the new measurements. The generated DuckDB/SQLite files should remain local and should not be committed.
 
 ### Module 6a — The Analytical Engine (DuckDB)
 
-**Existing:** scripts and notes are in [Module06](Module06/README.md), with an overview in [Module06/Module06a](Module06/Module06a/README.md).
+**Available:** SQLite preparation, Parquet export, DuckDB/SQLite analytical query comparison, query-plan notes, boundary benchmark, compression comparison, refresh script and checksum/row-count checks.
 
-**Path difference:** the course calls this block **Module06a**; the scripts currently live directly in `Module06/`. [Module06a/README](Module06a/README.md) is an index to the existing files, so the work is discoverable without moving or deleting anything.
+**Recorded results to re-check:** the existing notes report a two-million-row analytical comparison and SQLite/DuckDB timings. The same notes report that SQLite is faster for small inserts and point lookups. These figures must be tied to a fresh local run before being used as final evidence.
 
-**Still to complete or verify:** rerun the preparation, Parquet conversion, benchmark, query-plan, boundary, and refresh scripts locally; record row-count/checksum agreement, file sizes, repeated timing method and spread, and your own decision memo. Add `Reflections/ref06a.md`.
+**Still required:** rerun preparation, export, interleaved benchmark, EXPLAIN ANALYZE, boundary and refresh checks; save local outputs; report median and spread; verify row counts/checksums; state exactly which analytical copy is refreshed and how staleness is detected.
 
-### Module 6b — Polyglot Persistence & the Decision
+### Module 6b — Polyglot Persistence and the Decision
 
-**Existing:** [Module06b](Module06b/README.md), JSON and key-value benchmark scripts, captured outputs, lab notes, concurrency fallback, and decision-record draft.
+**Available:** SQLite JSON benchmark script; expression-index explanation; key-value comparison script; ACID/BASE/CAP notes; local SQLite concurrency fallback; lab worksheet; and workload decision record.
 
-**Still to complete or verify:** rerun benchmark scripts in your own environment and replace reference/example outputs; record the actual shared-server/pod observation (or clearly state that the SQLite fallback was used); complete the one-engine decision and defence; add real project-ticket details and your own `Reflections/ref06b.md`.
+**Important distinction:** the saved JSON and key-value output files are labelled as reference runs from a separate environment. They are useful to show expected output shape, but they are not the author's local benchmark evidence.
+
+**Still required:** rerun JSON and key-value experiments locally; record the actual server/concurrency observation or explicitly document the fallback used; complete the real pod defence and project ticket; update the decision record with current evidence; remove any reference timings that cannot be reproduced.
 
 ### Module 7 — Final Project
 
-The course's final project is a local-first database application built by a Project Team. The WeatherSense project is deliberately kept separate from the technical module folders and is linked from [Module07](Module07/README.md).
+The final-project material is kept in the separate [WeatherSense / Dummy_Databases-Project repository](https://github.com/aditichamoli1975/Dummy_Databases-Project), rather than duplicating it in this technical portfolio.
 
-**Still to verify against the syllabus:** story/stakeholder, team roles and individual contribution, charter/backlog/requirements, schema with FK and CHECK plus trigger or generated column, reproducible real-data ingestion, query and interface, benchmark/query-plan evidence, injection self-test, AI log, rebuild instructions, report, demo plan, and individual presentation contribution.
+The official brief asks for a named stakeholder story, a documented schema with an enforced relationship, reproducible real-world data ingestion, an index with plan and before/after timing, parameterized external inputs and an injection demonstration, a constraint plus trigger or generated column, evaluation evidence, and a reachable interface. It also asks for a team charter, roles/contributions, dated plan, report and demo preparation.
 
-## Reflection and decision-log coverage
+**Still required:** compare the separate project against all seven criteria; run it from a clean environment; complete the dated plan and team/contribution record; capture current index/plan/timing and integrity/security evidence; prepare the live demo and individual explanation. A small sample dataset and a prepared runner do not by themselves prove the full criteria.
 
-The repository currently contains `ref01.md`, `ref02.md`, `ref03.md`, and `ref06b.md`. The latter still contains TODO prompts. Check the course's block schedule and ensure the required entries are completed in your own words; the module briefs also point to `ref04.md`, `ref05.md`, `ref06a.md`, and the final-project reflection `ref07.md`.
+## Reflection logbook
 
-Do not invent personal experiences, pod discussions, timings, or results to fill gaps. A short honest note that an experiment is still pending is better evidence than an unverified claim.
+Drafts are present for ref01, ref02, ref03, ref04, ref05, ref06a, ref06b and ref07. They are written from the technical artefacts currently available. The author must complete the sections about real peer/instructor interaction, help given or received, actual AI use, and personal learning. If an event did not happen, record that honestly rather than inventing it.
+
+## Reproducibility and repository hygiene
+
+- Python is pinned to 3.14 in .python-version.
+- Dependencies are declared in pyproject.toml.
+- uv.lock still needs to be generated by running uv lock or uv sync locally and committed.
+- .gitignore excludes virtual environments, databases, Parquet files and secrets.
+- Do not commit generated .db, .sqlite, .duckdb, .parquet files, credentials, or personal data.
+- Keep scripts and reproducible text evidence; record local versions and measurement conditions.
+
+## Repository access
+
+This repository remains private. The syllabus requires it to be public or readable by the instructor. I have not changed visibility. If it stays private, add the instructor as a collaborator using the address provided in the course LMS.
+
+## Completion rule
+
+A file in GitHub proves that an artefact exists; it does not prove that the author executed it or took part in a class activity. The final review should distinguish **implemented**, **locally run**, **captured as evidence**, and **personally reflected on**. Do not mark a task complete until the relevant kind of evidence exists.
