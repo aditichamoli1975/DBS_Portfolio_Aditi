@@ -23,6 +23,9 @@ jobs:
       - name: Resolve and install project dependencies
         run: uv sync
 
+      - name: Prepare evidence log directory
+        run: mkdir -p evidence/module-runs
+
       - name: Publish the resolved lockfile for local use
         uses: actions/upload-artifact@v4
         with:
@@ -31,23 +34,73 @@ jobs:
           if-no-files-found: error
 
       - name: Check Python syntax
-        run: uv run python -m compileall -q .
+        run: uv run python -m compileall -q . 2>&1 | tee evidence/module-runs/00-python-compileall.txt
 
-      - name: Run Module 1 smoke tests
-        run: uv run python tests/smoke_module01.py
-
-      - name: Test telemetry quality audit edge cases
-        run: uv run python -m unittest discover -s tests -p 'test_quality_audit.py' -v
+      - name: Run Module 1 smoke and audit tests
+        run: |
+          set -o pipefail
+          uv run python tests/smoke_module01.py 2>&1 | tee evidence/module-runs/01-module01-smoke.txt
+          uv run python -m unittest discover -s tests -p 'test_quality_audit.py' -v 2>&1 | tee evidence/module-runs/01-module01-quality-tests.txt
 
       - name: Rebuild and audit the Module 2 legacy fixture
         run: |
-          uv run python Module02/setup_legacy.py
+          set -o pipefail
+          uv run python Module02/setup_legacy.py 2>&1 | tee evidence/module-runs/02-module02-setup.txt
           sudo apt-get update
           sudo apt-get install -y sqlite3
-          sqlite3 Module02/legacy.db ".read Module02/task1_cardinality.sql"
-          sqlite3 Module02/legacy.db ".read Module02/task2_defects.sql"
+          sqlite3 Module02/legacy.db ".read Module02/task1_cardinality.sql" 2>&1 | tee evidence/module-runs/02-module02-cardinality.txt
+          sqlite3 Module02/legacy.db ".read Module02/task2_defects.sql" 2>&1 | tee evidence/module-runs/02-module02-defects.txt
+          uv run python Module02/contract.py 2>&1 | tee evidence/module-runs/02-module02-contract.txt
+          uv run python Module02/test_contract.py 2>&1 | tee evidence/module-runs/02-module02-contract-tests.txt
 
-      - name: Verify the Module 2 data contract
+      - name: Run Module 3 query, benchmark and injection exercises
         run: |
-          uv run python Module02/contract.py
-          uv run python Module02/test_contract.py
+          set -o pipefail
+          uv run python Module03/setup_db.py 2>&1 | tee evidence/module-runs/03-module03-setup.txt
+          uv run python Module03/bench.py 2>&1 | tee evidence/module-runs/03-module03-benchmark.txt
+          uv run python Module03/single_day_benchmark.py 2>&1 | tee evidence/module-runs/03-module03-single-day.txt
+          uv run python Module03/injection_demo.py 2>&1 | tee evidence/module-runs/03-module03-injection.txt
+
+      - name: Run Module 4 integrity, ingestion and trigger exercises
+        run: |
+          set -o pipefail
+          uv run python Module04/setup_db.py 2>&1 | tee evidence/module-runs/04-module04-setup.txt
+          uv run python Module04/ingest.py 2>&1 | tee evidence/module-runs/04-module04-ingest-first.txt
+          uv run python Module04/ingest.py 2>&1 | tee evidence/module-runs/04-module04-ingest-second.txt
+          uv run python Module04/apply_triggers.py 2>&1 | tee evidence/module-runs/04-module04-triggers.txt
+          uv run python Module04/test_triggers.py 2>&1 | tee evidence/module-runs/04-module04-trigger-tests.txt
+          uv run python Module04/task4-access.py 2>&1 | tee evidence/module-runs/04-module04-readonly.txt
+          uv run python Module04/multi_update_test.py 2>&1 | tee evidence/module-runs/04-module04-update-test.txt
+
+      - name: Run the complete Module 5 pipeline
+        run: |
+          set -o pipefail
+          uv run python Module05/run_lab.py 2>&1 | tee evidence/module-runs/05-module05-pipeline.txt
+
+      - name: Run Module 6a analytical engine exercises
+        run: |
+          set -o pipefail
+          uv run python Module06/prepare.py 2>&1 | tee evidence/module-runs/06a-prepare.txt
+          uv run python Module06/to_parquet.py 2>&1 | tee evidence/module-runs/06a-parquet-export.txt
+          uv run python Module06/race.py 2>&1 | tee evidence/module-runs/06a-engine-benchmark.txt
+          uv run python Module06/plan.py 2>&1 | tee evidence/module-runs/06a-query-plans.txt
+          uv run python Module06/boundary.py 2>&1 | tee evidence/module-runs/06a-boundary.txt
+          uv run python Module06/compress.py 2>&1 | tee evidence/module-runs/06a-compression.txt
+          uv run python Module06/refresh.py --check 2>&1 | tee evidence/module-runs/06a-refresh-first.txt
+          uv run python Module06/refresh.py --check 2>&1 | tee evidence/module-runs/06a-refresh-second.txt
+
+      - name: Run Module 6b JSON, key-value and concurrency exercises
+        run: |
+          set -o pipefail
+          uv run python Module06b/json_bench.py 2>&1 | tee evidence/module-runs/06b-json-benchmark.txt
+          uv run python Module06b/kv_compare.py 2>&1 | tee evidence/module-runs/06b-key-value-benchmark.txt
+          uv run python Module06b/concurrency_sqlite.py 2>&1 | tee evidence/module-runs/06b-sqlite-concurrency-fallback.txt
+
+      - name: Upload reproducible module run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-module-run-evidence
+          path: evidence/module-runs/
+          if-no-files-found: warn
+          retention-days: 30
