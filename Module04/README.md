@@ -21,6 +21,8 @@ uv run python Module04/ingest.py
 uv run python Module04/apply_triggers.py
 uv run python Module04/test_triggers.py
 uv run python Module04/task4-access.py
+uv run python Module04/setup_status_audit.py
+uv run python Module04/multi_update_test.py
 ~~~
 
 The setup script creates two sensors and the STRICT schema. The CSV loader uses bound parameters and UPSERT. Running it twice should not duplicate the four sensor readings because the unique sensor/timestamp index is enforced. The trigger test inserts a high-vibration row, checks the alarm record, updates that row and checks the audit record. The access script creates a health view and demonstrates a read-only connection.
@@ -56,7 +58,7 @@ A trigger adds work to the write path. The saved benchmark records 0.006617 seco
 
 ## Additional examples
 
-- [trigger_demo.py](trigger_demo.py) and [multi_update_test.py](multi_update_test.py) demonstrate per-row audit behavior for status updates.
+- [trigger_demo.py](trigger_demo.py) and [multi_update_test.py](multi_update_test.py) demonstrate per-row audit behavior for status updates. Run [setup_status_audit.py](setup_status_audit.py) first; it creates an isolated status/audit schema and trigger in the generated edge.db file.
 - [upsert_demo.py](upsert_demo.py) demonstrates a status UPSERT.
 - [integrity-notes.md](integrity-notes.md) records observations.
 
