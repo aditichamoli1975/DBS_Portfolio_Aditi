@@ -31,7 +31,7 @@ Install uv if it is not already available, then run:
     uv sync
     uv run python uv-check.py
 
-The project pins Python 3.14 and declares the course libraries in pyproject.toml. Running uv sync creates or updates uv.lock on your computer. Review and commit uv.lock so the resolved environment is reproducible.
+The project pins Python 3.14 and declares the course libraries in pyproject.toml. Running uv sync creates or updates uv.lock on your computer. The latest successful GitHub Actions run also publishes a uv-lockfile artifact; you can download it from the Actions run if you prefer, then place uv.lock in the repository root. Review the file and commit it so the resolved environment is reproducible.
 
 Install the command-line tools used in the course:
 
@@ -95,4 +95,4 @@ Open a pull request to main on GitHub after checking that no generated database 
 
 The repository contains all eight reflection entries (01–05, 06a, 06b and 07) as structured first-person drafts. Read each one and change any sentence that does not match your actual understanding or work. Add real pod discussions, instructor feedback, help exchanged, AI prompts, SQL Island progress, project contribution and local benchmark evidence only when they genuinely happened.
 
-The first GitHub Actions smoke-test run passed Python syntax checks, the Module 1 smoke test, the Module 2 legacy fixture audit and the Module 2 contract tests. This is a useful automated check, but it does not replace running the remaining modules on your own computer.
+The latest GitHub Actions run on main passed Python syntax checks, the Module 1 smoke test, the Module 2 legacy fixture audit and the Module 2 contract tests. It also generated the uv-lockfile artifact. These automated checks do not replace running the remaining modules on your own computer.
