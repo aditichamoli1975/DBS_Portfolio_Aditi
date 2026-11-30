@@ -1,15 +1,15 @@
-name: Portfolio draft checks
+name: Portfolio checks
 
 on:
   push:
-    branches: [portfolio-completion-draft]
+    branches: [main, portfolio-completion-draft]
   workflow_dispatch:
 
 jobs:
   portfolio-smoke-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out draft branch
+      - name: Check out portfolio branch
         uses: actions/checkout@v4
 
       - name: Install uv
@@ -22,6 +22,13 @@ jobs:
 
       - name: Resolve and install project dependencies
         run: uv sync
+
+      - name: Publish the resolved lockfile for local use
+        uses: actions/upload-artifact@v4
+        with:
+          name: uv-lockfile
+          path: uv.lock
+          if-no-files-found: error
 
       - name: Check Python syntax
         run: uv run python -m compileall -q .
