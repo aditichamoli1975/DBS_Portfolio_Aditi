@@ -1,33 +1,31 @@
 # Reflection 1 — Local-First Foundations
 
-## Take-away
+> **Personal draft for Aditi to review.** This draft reflects on the concepts and files in this portfolio. It does not claim that I completed SQL Island, collected campus data, used an AI assistant, or ran the local benchmarks. I will add those details only after I have done the work.
 
-The most useful idea from this block is that a database does not always need to run as a separate server. SQLite can live inside a local application and keep the data in a file, which makes the setup simpler when one device or a small number of users are working with the data. I also understand that a query returning rows is not enough: I need to check whether those rows answer the question I intended.
+## What I take from this module
 
-## What went well
+The most important distinction for me is that a database does not always need a separate server. SQLite can be embedded in an application and stored as a local file, which makes it a practical choice for a single-user or small local workflow. A client/server database becomes more useful when several clients need shared access, centralized permissions or concurrent writes. The choice should follow the workload rather than the idea that one technology is always more advanced.
 
-I organised the first module around a reproducible campus-monitoring example. The portfolio now includes a first SQLite exercise, a deterministic telemetry generator, a CSV loader, a shell walkthrough and a rolling-average query. Keeping the generated database out of Git means another person can rebuild it from the script instead of downloading my local database file.
+I also need to separate three questions when I work with SQL: does the query run, does it return the right answer, and does it run efficiently enough? A successful query alone proves only the first of those.
 
-## What was difficult
+## How the portfolio example supports the learning goal
 
-The main point I need to practise is reading the output of EXPLAIN QUERY PLAN. SCAN and SEARCH describe different access paths, but neither label alone tells me whether a query is correct or whether it is fast enough. I need to connect the plan to the query's filter, ordering and the index definition.
+The Module 1 example uses generated campus environmental readings to practise the path from data creation to ingestion and analysis. The data generator is deterministic and synthetic. It is suitable for testing repeatable queries, but it is not evidence about the air quality or comfort of a real campus.
 
-## Exploration and open questions
+The rolling-average query introduces a window function. Its result should be checked against the timestamp order and a small hand-calculated subset. EXPLAIN QUERY PLAN then helps explain the access path. SCAN and SEARCH are descriptions of how SQLite accesses data; neither one, by itself, proves that a query is correct or fast.
 
-The campus example gives me a way to ask what a facilities coordinator could learn from temperature, humidity and CO₂ readings. The data in the generator is synthetic, so it is useful for repeatable SQL exercises but cannot be used to make claims about a real building.
+## What I still need to demonstrate
 
-## Interaction with peers and instructors
+I need to run the environment check and scripts from a clean checkout, record the actual database row count and file size, and capture the SQLite shell and query-plan output. I also need to complete SQL Island and record the level I genuinely reached. The story seed needs a stakeholder and a decision that are meaningful to me; a fictional persona must be labelled as fictional.
 
-[Add what actually happened in the studio: who was in your Task Pod, what you discussed, and what feedback you exchanged. If you completed the work independently, say so accurately.]
+## Personal evidence to add
 
-## How I verified AI suggestions
+- SQL Island level reached and one query that took effort: [complete after playing]
+- Actual shell / query-plan observation: [paste local output and explain it]
+- The real reason I chose or care about this data story: [write in my own words]
+- Any AI prompt used and how I independently checked its SQL: [record only if it happened]
+- Peer or instructor feedback: [record only if it happened]
 
-[Record the actual prompt and AI output you used for the rolling-average query. Include the query plan and the result checks you ran. If you did not use an AI assistant for this task, state that.]
+## Next step
 
-## Help and extra work
-
-[Record real help you received or gave. Do not copy another person's pod notes.]
-
-## Evidence and next step
-
-The implementation files are linked from [Module 1](../Module01/README.md). Before treating this module as finished, I still need to run the environment check, generate the database locally, save the actual row count/file size/timing and query-plan output, and complete the SQL Island progress record.
+Use the run instructions in [Module 1](../Module01/README.md), then update the [telemetry run record](../Module01/telemetry-run-record.md) with local measurements.
