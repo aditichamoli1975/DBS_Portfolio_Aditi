@@ -1,33 +1,31 @@
 # Reflection 4 — Integrity, Constraints and Edge Triggers
 
-## Take-away
+> **Personal draft for Aditi to review.** The explanations refer to the Module 4 implementation. The actual two-run ingestion result, trigger test and benchmark must be confirmed from a local run before I describe them as completed work.
 
-The database should reject invalid data at the point where it is stored. Application validation is useful, but it cannot be the only protection because data can enter through scripts, imports or another application. Constraints and triggers make the rules part of the database itself.
+## What I take from this module
 
-## What went well
+Data integrity is strongest when the database itself enforces the rules. Application-side validation is useful, but data can also arrive through a CSV import, maintenance script or another application. NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY and STRICT typing help make invalid states harder to store.
 
-The saved constraint tests show CHECK, NOT NULL, PRIMARY KEY and STRICT typing rejecting invalid values. The UPSERT exercise was run twice and the final row count remained one, which demonstrates idempotent ingestion for the tested key. The trigger experiment also makes the cost of automatic work visible: the recorded insertion time increased from 0.006617 seconds without the trigger to 0.020664 seconds with it for the 10,000-row test.
+Foreign-key enforcement in SQLite deserves special attention because it must be enabled for each connection. A schema declaration alone does not prove that a particular connection is enforcing the relationship.
 
-## What was difficult
+## What the ingestion and triggers illustrate
 
-The main trade-off is that triggers keep derived actions close to the data, but every qualifying write pays for that extra work. The benchmark suggests a substantial overhead in this test, so I should not add triggers without considering the write rate and the value of the rule they enforce.
+UPSERT can make a repeated import idempotent when the table has a suitable unique key, such as a sensor identifier and timestamp. The important test is not simply that the script runs twice; it is that the second run does not create duplicate logical readings.
 
-## Exploration and open questions
+A trigger can create an alarm when a reading crosses a threshold or preserve old and new values in an audit table. That convenience has a cost: trigger work happens as part of the write path. I should measure the overhead with repeated runs and explain the test conditions before drawing a conclusion.
 
-The generated column and audit trigger show two different kinds of database-side automation. A generated value is derived from the row itself; an audit trigger records an event caused by a change. I also need to keep SQLite's foreign-key setting in mind because enforcement must be enabled on each connection.
+## What I still need to demonstrate
 
-## Interaction with peers and instructors
+I need to rebuild the edge database, run ingestion twice and compare row counts, then run the alarm and audit assertions. I should also verify the read-only connection and repeat the trigger-cost benchmark locally. Saved output from another run is not a substitute for this evidence.
 
-[Describe the actual pod discussion, peer review or instructor feedback. Do not infer this from the files.]
+## Personal evidence to add
 
-## How I verified AI suggestions
+- Row count after the first and second ingestion runs: [paste]
+- Actual alarm and audit rows: [paste]
+- Trigger benchmark runs, median and environment: [paste]
+- Foreign-key test with enforcement off/on: [paste]
+- Actual AI use, peer feedback or help exchanged: [record only if it happened]
 
-[Record any real AI-generated DDL or trigger suggestion and how you tested it with valid and invalid inserts. If you did not use AI, say so.]
+## Next step
 
-## Help and extra work
-
-[Record real help received or given.]
-
-## Evidence and next step
-
-See [Module 4](../Module04/README.md). Before submission, rerun the constraint and trigger tests, confirm the two-run ingestion result and save the local output with the SQLite/Python versions.
+Follow the ordered commands in [Module 4](../Module04/README.md) and retain the output from my own run.
