@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  module-one-smoke-test:
+  portfolio-smoke-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out draft branch
@@ -29,5 +29,15 @@ jobs:
       - name: Run Module 1 smoke tests
         run: uv run python tests/smoke_module01.py
 
-      - name: Check Module 2 data contract
-        run: uv run python Module02/contract.py
+      - name: Rebuild and audit the Module 2 legacy fixture
+        run: |
+          uv run python Module02/setup_legacy.py
+          sudo apt-get update
+          sudo apt-get install -y sqlite3
+          sqlite3 Module02/legacy.db ".read Module02/task1_cardinality.sql"
+          sqlite3 Module02/legacy.db ".read Module02/task2_defects.sql"
+
+      - name: Verify the Module 2 data contract
+        run: |
+          uv run python Module02/contract.py
+          uv run python Module02/test_contract.py
