@@ -1,16 +1,11 @@
 # Hardware
 
-This is the hardware, I/we took out.
+This folder documents hardware and equipment used during the database-systems course where relevant.
 
-## year-month-day
+## Documentation
 
-- Dupont cables 20 socket to socket (watch https://youtu.be/yXirMBP3x4U for documentation)
-- 1x large breadboard, 1x medium size breadboard (watch https://youtu.be/yXirMBP3x4U for documentation)
--  ...
+For each item, record its purpose, relevant specifications, setup, and any observations from your own tests.
 
-![A picture showing all parts taken out this day.](/images/img01.jpg "A picture showing all parts taken out this day.]")
+## Evidence
 
-## Connectivity Classification Table
-
-TODO: here will be a table showing different connection options like serial (uart/rs232), i2c, onewire, pwm, ... 
-and corresponding wiring documentation (update table when you get new and/or interesting parts)
+Add photographs, diagrams, datasheets, or measurement notes to [pictures](pictures/README.md) and link them here.
