@@ -1,74 +1,51 @@
-# Personal Portfolio – HSBI
+# HSBI Databases Portfolio
 
-## About This Portfolio
+This repository is my personal portfolio for the HSBI Databases (DBS) course. It collects my module work, source code, SQL, measured results, engineering decisions, and reflections.
 
-This repository documents my learning journey, practical exercises, projects, and technical skills developed during my studies at HSBI.
+The portfolio is organised around the professor's current course roadmap and syllabus. The module learning goals are the assessment contract; the suggested evidence lists are guidance, and an equivalent artefact may demonstrate a goal.
 
-It serves as a personal record of course activities and provides documented evidence of the work completed throughout the semester.
+## Course roadmap and assessment
 
-The portfolio includes practical tasks, code examples, technical experiments, results, and reflections.
+- [Official module index and session roadmap](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/00-index.md)
+- [Official syllabus and assessment rules](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
+- [My course-alignment and evidence-gap review](COURSE_ALIGNMENT.md)
 
-## Author
+The syllabus describes project work as the assessment: the portfolio is the technical report, alongside the final-project presentation and individual discussion. The published breakdown is 11 points for Modules 1–6, 4 points for reflections and the engineering decision log, and 5 points for the final project.
 
-**Name:** Sevim Nur Aksoy
+## Portfolio contents
 
-**University:** HSBI
+| Course block | My portfolio |
+|---|---|
+| Module 1 — Introduction & Local-First Foundations | [Module01](Module01/README.md) |
+| Module 2 — Data Contracts & Legacy Schema Audits | [Module02](Module02/README.md) |
+| Module 3 — LLM-Assisted SQL & Query Profiling | [Module03](Module03/README.md) |
+| Module 4 — Data Integrity, Constraints & Edge Triggers | [Module04](Module04/README.md) |
+| Module 5 — Normalization vs. Denormalization | [Module05](Module05/README.md) |
+| Module 6a — Analytical Engine (DuckDB) | [Module06a evidence index](Module06a/README.md) |
+| Module 6b — Polyglot Persistence & the Decision | [Module06b](Module06b/README.md) |
+| Module 7 — Final Project | [Separate project pointer](Module07/README.md) |
+| Learning reflections | [Reflections](Reflections/README.md) |
+| Hardware and equipment notes | [Hardware](Hardware/README.md) |
 
-**Study Programme:** B.Sc. Industrial Engineering
+## Main technologies
 
-**GitHub Profile:** [@sevim26](https://github.com/sevim26)
+- Python and `uv` for a reproducible local development environment
+- SQLite for embedded relational data, constraints, transactions, and query plans
+- DuckDB and Parquet for analytical workloads
+- SQL, Python data ingestion, benchmarking, and query profiling
+- Git, GitHub, and Markdown for reproducible documentation
 
-**Portfolio Repository:** [Databases Portfolio](https://github.com/sevim26/dbs-portfolio)
+## How to review this portfolio
 
-## Pod Members
+1. Start with [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md) to see how the repository maps to the official course modules and which evidence still needs personal verification or completion.
+2. Open each module README for its learning goals, tasks, artefacts, and results.
+3. Treat benchmark output as environment-specific; rerun scripts locally before relying on timing claims.
+4. Do not commit generated databases, credentials, or private data. Keep rebuild scripts and text-based evidence in Git.
 
-Our database study pod consists of the following members:
+## Author and collaboration
 
-- **Rithwik** — [@RxckysomA](https://github.com/RxckysomA) · [Portfolio](https://github.com/RxckysomA/dbs-portfolio)
-- **Sevim** — [@sevim26](https://github.com/sevim26) · [Portfolio](https://github.com/sevim26/dbs-portfolio)
-- **Aditi** — [@aditichamoli1975](https://github.com/aditichamoli1975) · [Portfolio](https://github.com/aditichamoli1975/dbs-portfolio)
+This is my personal course portfolio. Pod and project-team contributions are identified in the relevant module notes; individual work and reflections should remain distinguishable.
 
-## Table of Contents
+## Separate final project
 
-- [Pre-Study](PreStudy/README.md)
-- [Module 01 – Introduction](Module01/README.md)
-- [Module 02 – Hardware and Basic Electronics](Module02/README.md)
-- [Module 03 – LLM-Assisted SQL & Query Profiling](Module03/README.md)
-- [Module 04 – Data Integrity, Constraints & Edge Triggers](Module04/README.md)
-- [Module 05 – Normalization vs. Denormalization](Module05/README.md)
-- [Module 06 – Polyglot & Embedded Persistence](Module06/README.md)
-- [Reflections](Reflections/README.md)
-
-## Course Modules
-
-Each module contains documentation of exercises, practical work, code, test results, and relevant learning outcomes.
-
-The module documentation is organized into separate folders to make the work easy to navigate and review.
-
-## Technical Work
-
-This portfolio includes practical work involving:
-
-- Python programming
-- SQL and SQLite database development
-- Database constraints and integrity
-- Data ingestion and processing
-- Triggers and automated database operations
-- Practical technical exercises and experiments
-
-## Hardware
-
-Information about hardware and equipment used during the course can be found here:
-
-[Hardware Documentation](Hardware/README.md)
-
-## Reflections
-
-Personal learning reflections are documented separately in the `Reflections` folder.
-
-## Notes
-
-All personal documentation and code are maintained in this repository using Markdown, SQL, Python, and other appropriate text-based formats.
-
-External projects, resources, and contributions from peers will be linked here when applicable.
-
+The WeatherSense final-project work remains in its own repository and is linked from [Module07](Module07/README.md). It is not merged into the technical module folders here.
