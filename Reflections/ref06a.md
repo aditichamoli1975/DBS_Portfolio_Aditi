@@ -1,33 +1,29 @@
 # Reflection 6a — DuckDB as an Analytical Engine
 
-## Take-away
+> **Personal draft for Aditi to review.** The recorded benchmark values in the existing notes are reference outputs from the repository. I must rerun the scripts locally before presenting them as my own measurements.
 
-DuckDB and SQLite solve different workload problems. SQLite is a strong fit for local transactional records and small point lookups. DuckDB is designed for scanning and aggregating larger columnar datasets, especially when those datasets are stored as Parquet files.
+## What I take from this module
 
-## What went well
+SQLite and DuckDB are designed around different workload strengths. SQLite is useful for embedded transactional data and selective point lookups. DuckDB is designed for analytical scans and aggregations, including work directly over columnar Parquet files. Comparing them fairly means running equivalent logical queries over the same data and being explicit about the data format, cache state, run order and timing statistic.
 
-The saved Module 6a notes compare the same analytical work over two million rows. In the recorded run, the dashboard query took 2,746.5 ms in SQLite and 26.2 ms in DuckDB; the monthly query took 3,740.8 ms and 56.2 ms respectively. The notes also compare single-row inserts and point lookups, where SQLite was substantially faster than the DuckDB executemany path.
+## What the current implementation explores
 
-## What was difficult
+The Module 6a scripts prepare a history dataset, export it to Parquet, compare analytical queries, inspect query plans, measure a point-lookup/insert boundary and compare Snappy and Zstd compression. The refresh script checks whether the analytical copy agrees with its source using row counts and checksums.
 
-The important challenge is to avoid treating a single benchmark as a universal ranking of database engines. The result depends on the query, data format, cache state, hardware and measurement method. The course asks for interleaved runs and a median, so I need to confirm that the saved numbers were produced using that method before presenting them as final evidence.
+The existing notes contain a large difference between the recorded SQLite and DuckDB analytical timings, and also show that SQLite is more suitable for the single-row transactional boundary tested. Those results are not a universal ranking of engines. They need to be reproduced with interleaved runs and a median before they can support a final recommendation.
 
-## Exploration and open questions
+## What I still need to demonstrate
 
-The refresh check compares the SQLite and Parquet row counts and checksums. That is important because a fast analytical copy is only useful if it is refreshed and its contents can be checked. Compression also changes the storage cost: the notes record a smaller Zstd file than the Snappy file, but the choice should consider read/write cost as well as size.
+I need to run the preparation and Parquet export, execute the analytical and boundary benchmarks, and run the refresh check twice. I should preserve the actual output, verify row-count/checksum agreement, and explain which query shape benefits from columnar execution.
 
-## Interaction with peers and instructors
+## Personal evidence to add
 
-[Add what actually happened in the 6a studio and any feedback you received or gave.]
+- Current SQLite/DuckDB versions and machine details: [paste]
+- Interleaved benchmark runs and medians: [paste]
+- Row counts and checksum comparison: [paste]
+- Compression size and timing results: [paste]
+- Actual peer feedback or AI verification, if it happened: [record]
 
-## How I verified AI suggestions
+## Next step
 
-[Record any actual AI-generated SQL or performance explanation and how you checked it against EXPLAIN ANALYZE, row counts, checksums and timings. If no AI was used, state that.]
-
-## Help and extra work
-
-[Record genuine help or additional work.]
-
-## Evidence and next step
-
-See [Module 6a](../Module06a/README.md) and the implementation notes in [Module06](../Module06/README.md). Rerun the preparation, Parquet export, race and refresh scripts locally; preserve actual output and confirm the timing method and row-count/checksum agreement.
+Follow the run order in [Module 6](../Module06/README.md), retain both refresh-check outputs, and update the [DuckDB notes](../Module06/duckdb-notes.md) with the local measurements.
