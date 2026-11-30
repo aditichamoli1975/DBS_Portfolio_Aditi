@@ -70,6 +70,7 @@ jobs:
           uv run python Module04/apply_triggers.py 2>&1 | tee evidence/module-runs/04-module04-triggers.txt
           uv run python Module04/test_triggers.py 2>&1 | tee evidence/module-runs/04-module04-trigger-tests.txt
           uv run python Module04/task4-access.py 2>&1 | tee evidence/module-runs/04-module04-readonly.txt
+          uv run python Module04/setup_status_audit.py 2>&1 | tee evidence/module-runs/04-module04-status-audit-setup.txt
           uv run python Module04/multi_update_test.py 2>&1 | tee evidence/module-runs/04-module04-update-test.txt
 
       - name: Run the complete Module 5 pipeline
