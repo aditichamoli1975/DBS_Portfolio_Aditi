@@ -53,6 +53,10 @@ def main() -> None:
     assert buildings == 5, f"expected 5 buildings, got {buildings}"
     assert "idx_readings_sensor_time" in index_names, "composite index missing"
 
+    quality = run("Module01/quality_audit.py")
+    assert "Quality checks: PASS" in quality
+    assert "Duplicate sensor/timestamp groups: 0" in quality
+
     normal = run("Module01/query_telemetry.py", "BLD_A_R101_TEMP")
     assert "Query plan:" in normal
     assert "Rows returned:" in normal
@@ -65,6 +69,7 @@ def main() -> None:
     print(f"Distinct sensors: {sensors}")
     print(f"Buildings: {buildings}")
     print("Parameterized input test: PASS")
+    print("Telemetry quality audit: PASS")
 
 
 if __name__ == "__main__":
