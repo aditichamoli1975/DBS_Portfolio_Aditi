@@ -24,3 +24,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Generated Module 6 CSV export
+Module06/report_jobpart.csv
