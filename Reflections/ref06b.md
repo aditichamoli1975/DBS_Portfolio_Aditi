@@ -1,33 +1,31 @@
 # Reflection 6b — Polyglot Persistence and the Engine Decision
 
-## Take-away
+> **Personal draft for Aditi to review.** The existing key-value benchmark is marked as a separate-environment reference, and the PostgreSQL concurrency activity requires an authorized course environment. I will not claim either as completed until I have the corresponding evidence.
 
-Polyglot persistence is not about collecting as many database products as possible. It is about matching a data model and engine to a specific access pattern, then being able to explain the cost of that choice. A relational table, a JSON column and a key-value store each make different operations convenient.
+## What I take from this module
 
-## What went well
+Polyglot persistence is useful when different parts of an application have genuinely different access patterns. It is not a reason to use several databases simply to demonstrate variety. Relational tables, JSON documents and key-value stores each make different operations natural, and each introduces different consistency, indexing and operational trade-offs.
 
-The portfolio includes a SQLite JSON experiment, an expression index and a key-value comparison. The recorded JSON plan shows the indexed json_extract expression using the index, while a different expression using the ->> shorthand scans the table. This is a useful reminder that expression indexes depend on the expression used in the query.
+The JSON expression-index exercise highlights a subtle point: an index on a particular expression is most useful when the query uses a matching expression. A logically similar expression may not use that index, so the query plan needs to be checked rather than assumed.
 
-## What was difficult
+## How I approach the decision
 
-The benchmark output for the key-value comparison is explicitly marked as captured in a separate environment. It is useful as a reproducibility example, but it is not my local performance evidence. The PostgreSQL concurrency activity also requires access to the authorized course server; a prepared runner is not proof that the server exercise has been completed.
+For operational records and local point lookups, SQLite is a reasonable starting point. For large analytical scans over Parquet, DuckDB is a stronger fit. A key-value store may help a narrowly defined lookup, but the comparison should include persistence, durability, key design and update behavior—not just elapsed time.
 
-## Exploration and open questions
+The PostgreSQL concurrency exercise is a separate server-side concern. It cannot be inferred from local SQLite work or from having a runner script in the repository.
 
-The current decision record recommends SQLite for operational writes and local point lookups, and DuckDB with Parquet for large analytical reports. That division is supported by the Module 6a results, but the JSON/key-value choice and the server/concurrency row still need my own local or class-session evidence.
+## What I still need to demonstrate
 
-## Interaction with peers and instructors
+I need to rerun the JSON and key-value comparisons locally, record the backend used by the key-value library, and complete the authorized PostgreSQL activity if the course environment is available. I should then update the decision record to distinguish measured findings from design assumptions.
 
-[Record the real discussion with the neighbouring pod and the question or challenge they raised. If the discussion did not happen, state that honestly.]
+## Personal evidence to add
 
-## How I verified AI suggestions
+- JSON query plan for the indexed and non-indexed expressions: [paste]
+- Key-value vs SQLite benchmark runs and median: [paste]
+- Backend and persistence details: [paste]
+- PostgreSQL concurrency output from the authorized course environment: [paste, if available]
+- Actual neighbouring-pod discussion and AI verification: [record only if they happened]
 
-[Record the actual AI recommendation you checked and the experiment or course source used to verify it. If you did not use AI, state that.]
+## Next step
 
-## Help and extra work
-
-[Record genuine help received or given.]
-
-## Evidence and next step
-
-See [Module 6b](../Module06b/README.md), [lab notes](../Module06b/lab.md) and the [decision record](../Module06b/decision-record.md). Rerun the JSON and key-value scripts locally, complete the authorized PostgreSQL activity if available, and replace reference timings with actual results before finalising the engine decision.
+Use [Module 6b](../Module06b/README.md), complete the [lab notes](../Module06b/lab.md), and revise the [decision record](../Module06b/decision-record.md) from verified evidence.
