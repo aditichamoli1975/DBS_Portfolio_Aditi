@@ -1,33 +1,35 @@
 # Reflection 5 — Normalization and Denormalization
 
-## Take-away
+> **Personal draft for Aditi to review.** The numbers in the existing result files are historical repository outputs. They are not represented here as measurements from my own current computer; I need to rerun the experiment and update the evidence.
 
-Normalization reduces repeated facts and makes updates safer, while denormalization can make a frequently used report simpler or faster. Neither design is automatically best. The choice should follow the workload and be supported by measurements.
+## What I take from this module
 
-## What went well
+Normalization is about representing each fact in the right place so that updates do not leave contradictory copies. Functional dependencies help explain why a particular key determines other attributes and why a flat relation can produce update, insertion and deletion anomalies.
 
-The recorded experiment creates a 200,000-row reporting relation and compares a normalized join with a denormalized reporting table. In the saved run, the normalized query averaged 121.876 ms and the denormalized query averaged 88.979 ms. The query plans show the normalized query joining several tables, while the denormalized query can search the reporting table using its date index.
+Denormalization is a deliberate trade-off. A reporting table can reduce joins for a read-heavy query, but duplicated values must be refreshed and kept consistent. The design decision should consider reads, writes, update frequency, storage and the consequences of stale reports.
 
-## What was difficult
+## What the current experiment is designed to show
 
-The read benchmark alone does not describe the full cost of denormalization. Repeated values need to be maintained, and that adds work to writes and creates a risk of inconsistent copies if updates are missed. I should interpret the read result together with the separate write-cost measurements and the data-integrity checks.
+The Module 5 workload creates a 200,000-row job-part relation, decomposes it into Machine, Part, Job and JobPart, and builds a denormalized reporting projection. The existing SQLite result file records a normalized query average of 121.876 ms and a denormalized query average of 88.979 ms. A separate output contains write timings, while the storage script attempts to measure database and table sizes.
 
-## Exploration and open questions
+Those numbers are useful as a starting point for analysis, but the revised benchmark should report medians, check that the two query designs return equivalent results and record the machine/software environment. Single-run write timings should be treated as indicative, not conclusive.
 
-The write-cost file records 7.220 ms for the flat-table insert, 5.565 ms for the normalized insert and 4.137 ms for the report-table insert in that run. Those numbers depend on the specific script and environment. I should confirm that the compared operations insert equivalent logical data before using them to recommend a design.
+## My design position
 
-## Interaction with peers and instructors
+For this workload, the defensible starting design is to keep the normalized tables as the operational source of truth and use a denormalized projection for the dashboard if local measurements justify it. The reporting table should have a defined refresh strategy and a way to identify when it was last refreshed. This avoids making duplicated reporting data the only authoritative copy.
 
-[Add the actual discussion or feedback from this module. If you worked alone, state that.]
+## What I still need to demonstrate
 
-## How I verified AI suggestions
+I need to rebuild the dataset from scratch, verify the functional dependencies and keys, run the validation checks, repeat the read and write benchmarks, and capture storage output. If the new results differ, I should update the recommendation rather than forcing the data to support the existing conclusion.
 
-[Record the real AI suggestion, if any, and how you checked functional dependencies, candidate keys, anomaly examples and query equivalence. If no AI was used, state that.]
+## Personal evidence to add
 
-## Help and extra work
+- Actual median query timings and run count: [paste]
+- Result-equivalence check: [paste]
+- Database/table storage output and any measurement limitations: [paste]
+- One anomaly and the business consequence it would cause: [explain]
+- Actual peer or AI discussion, if it happened: [record]
 
-[Record genuine help received or given.]
+## Next step
 
-## Evidence and next step
-
-See [Module 5](../Module05/README.md), including the normalization notes, setup, benchmark and recommendation memo. I should rerun the experiments locally, verify that both queries return the same logical result and capture database sizes as well as read and write timings.
+Run the Module 5 pipeline with uv run python Module05/run_lab.py, inspect each generated result file, and revise the [recommendation memo](../Module05/recommendation-memo.md) to match the results.
