@@ -1,6 +1,6 @@
-# Module 06 — Polyglot & Embedded Persistence
+# Module 6 — Analytical Engine & Polyglot Persistence (Modules 6a and 6b)
 
-Session 6 of the course. This module explores different persistence approaches and how to choose the right engine for each workload.
+This folder preserves the existing Module 6 evidence. The official course divides this block into **Module 6a — The Analytical Engine (DuckDB)** and **Module 6b — Polyglot Persistence & the Decision**. The 6a scripts remain in this folder; the separate 6b evidence is in the repository-level `Module06b/` folder. See the [Module06a evidence index](../Module06a/README.md) and [Module06b README](../Module06b/README.md).
 
 The goal is to compare SQLite, DuckDB, Parquet, and key-value storage using measurements and practical evidence.
 
