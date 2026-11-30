@@ -22,6 +22,7 @@ This module establishes the working environment for the portfolio and introduces
 | CSV ingestion example | [load_sensor_data.py](load_sensor_data.py), [sample CSV](sensor_readings.csv) | CSV parsing and parameterized batch insertion |
 | SQLite shell | [Shell tour](sqlite-shell-tour.md) | Dot-commands, schema inspection, query timing and dump |
 | SQL practice | [SQL Island record](sql-island.md) | Interactive SQL exercise notes; complete the personal progress fields after playing |
+| Parameterized query | [query_telemetry.py](query_telemetry.py) | Bound parameters for sensor, metric, time, threshold and row limit |
 | Query plan | [Rolling average SQL](rolling_average.sql) | Window function and EXPLAIN QUERY PLAN |
 | Story | [Story seed](story-seed.md) | Candidate domain and the personal details still to be completed |
 | AI verification | [Verification record](llm-verification.md) | Record an actual prompt, generated SQL and independent checks |
@@ -36,6 +37,8 @@ uv sync
 uv run python uv-check.py
 uv run python Module01/first_database.py
 uv run python Module01/telemetry_gen.py
+uv run python Module01/query_telemetry.py BLD_A_R101_TEMP
+uv run python tests/smoke_module01.py
 ~~~
 
 The telemetry generator creates a local SQLite database. It is intentionally excluded from Git; the script is the reproducible source. Record the values from your own run in [telemetry-run-record.md](telemetry-run-record.md).
