@@ -1,47 +1,33 @@
-# Reflection 3 – LLM-Assisted SQL & Query Profiling
+# Reflection 3 — LLM-Assisted SQL and Query Profiling
 
 ## Take-away
 
-We learned how to build complex SQL queries using JOINs, GROUP BY, COUNT(DISTINCT) and SUM. We also learned how to interpret SQLite query execution plans and understand the role of indexes in query performance.
+I learned not to treat an index as an automatic performance improvement. The useful question is whether the index matches the query's filtering and join pattern, and whether the planner actually uses it. The query plan and repeated timing results need to be considered together.
 
-Our most important takeaway was that adding an index does not automatically make every query faster. Its effectiveness depends on the query structure and how the database planner executes it.
+## What went well
 
-## What Went Well?
+The dashboard exercise joins customer, order, order-line and product data to calculate customer counts and revenue by city. The saved results show four cities with 500 distinct customers each. The benchmark records three runs per configuration and reports the median. A separate single-day lookup improved from a median of 3.710 ms to 0.357 ms after adding an index on the order date.
 
-We successfully created a SQLite database containing 2,000 customers, 500 products, 60,000 orders and 240,000 order lines.
+## What was difficult
 
-We completed the dashboard query by joining four tables and calculating the number of distinct customers and total revenue for each city. We also successfully demonstrated SQL injection and prevented it using parameterized queries.
+The cumulative benchmark was harder to interpret than a simple before/after test. Adding indexes one after another changes the configuration each time, so the result for a later index is affected by the earlier indexes too. I need to describe that limitation rather than attributing every timing change to one index in isolation.
 
-## What Was Difficult?
+## Exploration and open questions
 
-We initially found it challenging to interpret EXPLAIN QUERY PLAN results, especially the differences between SCAN and SEARCH operations.
+The dashboard query still needed a scan of the order-line table and temporary B-trees for grouping, distinct counting and sorting. The single-day lookup was more selective and benefited from the date index. This comparison helped me understand why the same index can be useful for one query and irrelevant to another.
 
-Understanding why SQLite sometimes ignored an available index was also difficult. The benchmark results were surprising because some index configurations made our dashboard query significantly slower.
+## Interaction with peers and instructors
 
-## What Did We Explore Further?
+[Add the real peer review or instructor feedback from this module. If no discussion occurred, say so.]
 
-We compared query execution times with different index configurations.
+## How I verified AI suggestions
 
-For the dashboard query, the baseline median was 185.32 ms. Adding indexes did not improve its performance in our experiment.
+[Record the exact query prompt and the SQL the assistant suggested, if you used one. Explain how you checked the result rows, the query plan and edge cases. If no AI was used, state that.]
 
-However, the single-day lookup improved from 3.710 ms to 0.357 ms after adding an index on orders(ordered_on).
+## Help and extra work
 
-We also tested SQL injection with the payload `' OR '1'='1` and compared vulnerable string concatenation with safe parameterized queries.
+[Record actual help given or received.]
 
-## Collaboration and Feedback
+## Evidence and next step
 
-We used the module instructions and practical examples to guide our work. We also used AI assistance to understand SQL concepts, review query structures and interpret execution plans.
-
-## AI Usage and Verification
-
-We used AI assistance to understand SQL joins, relational algebra, indexing and SQL injection.
-
-We verified the generated SQL by executing it against our local SQLite database. We checked the actual query results, execution plans and benchmark timings rather than relying only on AI-generated explanations.
-
-We also tested both vulnerable and parameterized queries to verify the SQL injection demonstration.
-
-## What Do We Need Help With?
-
-We would like to understand composite indexes, query planner decisions and optimization techniques for complex analytical queries on larger databases.
-
-We would also like to explore window functions and compare them with correlated subqueries.
+See [Module 3](../Module03/README.md), including the dashboard query, plan output, benchmark and injection demonstration. I should rerun the benchmarks locally and keep the output tied to the current script version before submission.
