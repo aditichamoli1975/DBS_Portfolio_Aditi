@@ -36,6 +36,9 @@ jobs:
       - name: Run Module 1 smoke tests
         run: uv run python tests/smoke_module01.py
 
+      - name: Test telemetry quality audit edge cases
+        run: uv run python -m unittest tests.test_quality_audit -v
+
       - name: Rebuild and audit the Module 2 legacy fixture
         run: |
           uv run python Module02/setup_legacy.py
