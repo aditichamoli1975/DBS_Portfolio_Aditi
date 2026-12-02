@@ -67,3 +67,6 @@ print(
     conn.execute("SELECT COUNT(*) FROM report_history").fetchone()[0]
 )
 print("csv bytes   :", csv_path.stat().st_size)
+
+# Release the database handle after the export has completed.
+conn.close()
