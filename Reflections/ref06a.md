@@ -27,3 +27,9 @@ I need to run the preparation and Parquet export, execute the analytical and bou
 ## Next step
 
 Follow the run order in [Module 6](../Module06/README.md), retain both refresh-check outputs, and update the [DuckDB notes](../Module06/duckdb-notes.md) with the local measurements.
+
+## What I can improve next
+
+I can strengthen the engine comparison by ensuring both systems process equivalent data and equivalent queries, recording row counts and checksums, and using interleaved repeated runs rather than relying on one timing. I should explain the important operator from EXPLAIN ANALYZE and connect it to the workload. The final recommendation should state the refresh frequency and acceptable staleness of the Parquet copy, along with file size, compression and the transactional boundary where SQLite remains more suitable.
+
+*Suggested critical-review prompt:* [Module 6a prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-6a--duckdb-parquet-and-fair-comparison).
