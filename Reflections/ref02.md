@@ -28,3 +28,9 @@ I need to rebuild the legacy fixture, run the cardinality and defect queries, an
 ## Next step
 
 Follow the rebuild instructions in [Module 2](../Module02/README.md) and complete the [study log](../Module02/study-log.md) using my own notes.
+
+## What I can improve next
+
+I can move from naming schema defects to explaining their consequences: which report or workflow becomes unreliable, how the defect enters the database, and which constraint or normalization change prevents it. I should test the application contract and database constraints separately, including a direct database write that bypasses Pydantic. For the EER alternatives, I can make the trade-off clearer by comparing subtype-specific constraints, joins and the possibility of invalid subtype combinations.
+
+*Suggested critical-review prompt:* [Module 2 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-2--legacy-schema-and-data-contract-review).
