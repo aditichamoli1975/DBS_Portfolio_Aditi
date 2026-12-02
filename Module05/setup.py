@@ -14,7 +14,7 @@ DATABASE = Path(__file__).with_name("normalize.db")
 JOB_COUNT = 20_000
 PARTS_PER_JOB = 10
 MACHINE_COUNT = 50
-PART_COUNT = 40
+PART_COUNT = 10
 
 
 def make_job_part_rows():
@@ -28,7 +28,7 @@ def make_job_part_rows():
         completed_on = (first_day + timedelta(days=job_id % 90)).isoformat()
 
         for slot in range(PARTS_PER_JOB):
-            part_number = ((job_id * 7 + slot) % PART_COUNT) + 1
+            part_number = slot + 1
             part_no = f"P-{part_number:04d}"
             part_price = f"{5 + part_number:.2f}"
 
