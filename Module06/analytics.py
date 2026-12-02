@@ -17,10 +17,13 @@ def main() -> None:
         raise SystemExit("Parquet file missing; run prepare.py and to_parquet.py first.")
 
     source = PARQUET_FILE.as_posix().replace("'", "''")
-    with duckdb.connect(":memory:") as connection:
+    connection = duckdb.connect(":memory:")
+    try:
         result = connection.execute(
             QUERY_TEMPLATE.format(source=source)
         ).fetchall()
+    finally:
+        connection.close()
 
     print(f"Source: {PARQUET_FILE.name}")
     print(f"Grouped rows: {len(result)}")
