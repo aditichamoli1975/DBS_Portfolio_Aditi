@@ -1,3 +1,4 @@
-Flat table insert: 7.220 ms
-Normalized insert (job + job_part): 5.565 ms
-Report table insert: 4.137 ms
+# No fresh local write-cost benchmark has been recorded yet.
+# Run: uv run python Module05/write_cost.py
+# The script reports repeated committed transactions and their median.
+# Record the local environment; do not substitute another environment's measurements.
