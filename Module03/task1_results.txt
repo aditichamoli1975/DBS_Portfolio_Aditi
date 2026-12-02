@@ -1,13 +1,11 @@
+MODULE 3 — TASK 1
+LLM-ASSISTED SQL AND QUERY PROFILING
 
-MODULE 3 – TASK 1
-LLM-Assisted SQL & Query Profiling
+Reference query objective:
+For each city, count distinct customers and sum order-line revenue
+for orders placed during calendar year 2025.
 
-Query objective:
-For each city, calculate the number of distinct
-customers and total revenue from orders placed in 2025.
-Sort the results by revenue in descending order.
-
-Actual query results:
+Reference result from the deterministic course fixture:
 
 City       | Customers | Revenue
 Bielefeld  | 500       | 11242176.0
@@ -15,22 +13,19 @@ Gütersloh  | 500       | 8422344.0
 Münster    | 500       | 5493504.0
 Paderborn  | 500       | 2815656.0
 
-EXPLAIN QUERY PLAN observations:
-
-- SCAN ol
-- SEARCH o USING INTEGER PRIMARY KEY
-- SEARCH c USING INTEGER PRIMARY KEY
-- SEARCH p USING INTEGER PRIMARY KEY
-- USE TEMP B-TREE FOR GROUP BY
-- USE TEMP B-TREE FOR count(DISTINCT)
-- USE TEMP B-TREE FOR ORDER BY
+Reference plan observations:
+- SCAN order_line
+- SEARCH orders using the integer primary key
+- SEARCH customer using the integer primary key
+- SEARCH product using the integer primary key
+- Temporary B-trees for grouping, distinct counting and ordering
 
 Interpretation:
-SQLite scans the order_line table and uses primary-key
-lookups for the other three tables. Temporary B-trees
-are used for grouping, distinct counting and sorting.
+The plan starts from the large order_line relation and performs primary-key
+lookups for the joined records. The grouping, distinct count and final sort
+require temporary structures in this plan.
 
-Conclusion:
-Bielefeld has the highest total revenue, while
-Paderborn has the lowest total revenue.
-Each city has 500 distinct customers.
+Regenerate this result from the course fixture before submission and confirm
+that the query and plan on the local SQLite version match these reference values.
+The result is deterministic for the supplied data; it is not evidence of a
+personal LLM prompt or of a locally timed performance experiment.
