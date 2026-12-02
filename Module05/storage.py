@@ -1,39 +1,37 @@
-﻿import sqlite3
+"""Report the SQLite file size and, when available, per-object page usage."""
+from pathlib import Path
+import sqlite3
 
-db = "Module05/normalize.db"
-con = sqlite3.connect(db)
+DATABASE = Path(__file__).with_name("normalize.db")
 
-flat_rows = con.execute(
-    "SELECT COUNT(*) FROM flat_jobpart WHERE site='Gütersloh'"
-).fetchone()[0]
 
-normalized_machines = con.execute(
-    "SELECT COUNT(*) FROM machine WHERE site='Gütersloh'"
-).fetchone()[0]
+def main() -> None:
+    if not DATABASE.exists():
+        raise SystemExit("Missing normalize.db; run the Module 5 setup first.")
 
-print("Rows requiring site update:")
-print(f"Flat table: {flat_rows}")
-print(f"Normalized machine table: {normalized_machines}")
+    with sqlite3.connect(DATABASE) as connection:
+        pages = connection.execute("PRAGMA page_count").fetchone()[0]
+        page_bytes = connection.execute("PRAGMA page_size").fetchone()[0]
+        total_kib = pages * page_bytes / 1024
+        print(f"Database file: {DATABASE}")
+        print(f"Allocated database pages: {pages}")
+        print(f"Page size: {page_bytes} bytes")
+        print(f"Total allocated size: {total_kib:.1f} KiB")
 
-page_count = con.execute("PRAGMA page_count").fetchone()[0]
-page_size = con.execute("PRAGMA page_size").fetchone()[0]
-total_kb = page_count * page_size / 1024
+        try:
+            objects = connection.execute("""
+                SELECT name, SUM(pgsize) AS bytes_used
+                FROM dbstat
+                GROUP BY name
+                ORDER BY bytes_used DESC
+            """).fetchall()
+        except sqlite3.OperationalError as error:
+            print(f"Per-object breakdown unavailable: {error}")
+        else:
+            print("Per-object allocation:")
+            for name, bytes_used in objects:
+                print(f"  {name}: {bytes_used / 1024:.1f} KiB")
 
-print(f"\nDatabase total size: {total_kb:.2f} KB")
 
-try:
-    sizes = con.execute("""
-        SELECT name, SUM(pgsize)
-        FROM dbstat
-        GROUP BY name
-        ORDER BY SUM(pgsize) DESC
-    """).fetchall()
-
-    print("\nStorage by table (KB):")
-    for name, bytes_used in sizes:
-        print(f"{name}: {bytes_used / 1024:.2f} KB")
-
-except sqlite3.OperationalError as e:
-    print("dbstat unavailable:", e)
-
-con.close()
+if __name__ == "__main__":
+    main()
