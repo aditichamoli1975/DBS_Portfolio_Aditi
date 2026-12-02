@@ -1,31 +1,32 @@
-# Portfolio provenance, adaptation and evidence
+# Where the portfolio work comes from
 
-This repository is a course portfolio, not a claim that every exercise or starter script was invented from scratch. It brings together the official HSBI Databases learning goals, existing working exercises, and portfolio-specific documentation and improvements.
+This portfolio brings together the work for my HSBI Databases course. Not every part started from a blank page: the course provides its own structure, examples and exercises, and I have also used existing portfolio material as a reference while organising my work. I want to be clear about those sources and about which parts I have personally checked.
 
-## What is course material and what is my portfolio work?
+## Course material and references
 
-- The module sequence and assessment criteria follow the [official course module index](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules) and [syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md).
-- Several tasks use the course's teaching scenarios and exercise datasets, including the maintenance-schema audit, sales query workload, telemetry integrity examples and storage-engine comparisons. These are learning exercises, not independent production systems.
-- Existing code and notes were carried forward from the earlier working portfolio/repository as the portfolio was organised. The earlier import/copy-style commits remain visible in Git history; they have not been rewritten or concealed.
-- Portfolio-specific work includes the course-alignment review, navigation, module-specific explanations, run instructions, evidence-gap notes, reproducibility checks, Module 2 contract tests, the Module 5 runner, and the separation of WeatherSense into its own project repository.
+- The module order and assessment requirements come from the [official course module index](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules) and [syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md).
+- This repository was created from the [IoT Empire portfolio template](https://github.com/iotempire/iot-portfolio-template). The template provides a starting structure; it is not work that I created myself.
+- The exercises use course scenarios and datasets, including campus telemetry, maintenance data, sales queries and storage-engine comparisons. These are learning examples, not production systems or data I collected from a real campus or factory.
+- I used Sevim's portfolio as a structural reference when organising the Module 1 README. That reference should not be confused with proof that every part of this portfolio is independently designed. Where I have reused wording, code or other material from a source, I need to identify that source rather than present it as my own.
+- My portfolio work includes the module-specific setup and explanations, course-alignment notes, reproducibility checks, evidence records, tests and scripts that are present in this repository. A file being present does not automatically mean I wrote every line from scratch or personally ran it.
 
-## How I distinguish implementation from evidence
+## What I can claim as evidence
 
-A source file shows that code is present. It does not, by itself, prove that I ran it, collected the data, participated in a discussion or completed a classroom activity.
+I distinguish between four things:
 
-I use these distinctions throughout the repository:
+1. **Included in the repository:** a script, schema, query, diagram or document is present.
+2. **Run by me:** I ran it in my own environment and can give the command and software versions.
+3. **Evidence saved:** I kept the actual output, screenshot, query plan or measurement from that run.
+4. **Understood and reflected on:** I can explain what I did, why I did it, what happened and what I would change.
 
-1. **Implemented:** the script, schema, query or document exists.
-2. **Reproduced locally:** I ran it in my own environment and can state the software versions and commands.
-3. **Evidence captured:** I saved the actual output, screenshot, query plan or measurement from that run.
-4. **Personally reflected on:** I added my own explanation and, where relevant, real peer or instructor feedback.
+A source file alone only supports the first point. GitHub Actions results show that the checked-in work ran in the GitHub-hosted environment; they do not prove that I ran it on my Windows computer or took part in a class activity.
 
-Historical output files are labelled as reference or earlier-run evidence where appropriate. Replace them with fresh local results before making claims about current performance. Do not invent AI prompts, SQL Island progress, pod discussions, measurements, screenshots, stakeholder interviews or individual project contributions.
+Some output files contain earlier or reference results. I should rerun the relevant scripts before using those values as current measurements. I should only describe AI prompts, SQL Island progress, pod discussions, instructor feedback, measurements, interviews or individual contributions that actually happened. If I cannot remember or verify a detail, I should say that instead of guessing.
 
-## Why the examples use more than one domain
+## Why the examples use different datasets
 
-The introductory modules use synthetic campus telemetry to make the ingestion-to-query path concrete. The schema-audit and normalization modules use a maintenance dataset because its machine, technician, job and part relationships make keys, cardinality and normalization easier to examine. WeatherSense is the separate applied project. Keeping these cases distinct avoids pretending that one dataset naturally demonstrates every database concept.
+The first module uses synthetic campus sensor readings so I can practise creating a database, loading data and querying it. Later modules use maintenance data because the relationships between machines, technicians, jobs and parts are useful for studying keys, data quality and normalization. WeatherSense is a separate final project. These examples serve different exercises; they are not claims about one real organisation.
 
 ## Git history
 
-The repository history is intentionally preserved. Earlier commits may have broad import or copy-oriented messages because files were initially brought into this repository together. Later changes use module-specific commit messages that describe the actual documentation or code improvement. Git history is not being rewritten merely to make the project appear older or more independently authored than it is.
+The repository was created from a course portfolio template, and its Git history records changes made in this repository. That history is useful for seeing how the files changed here, but it does not by itself establish who originally wrote every piece of content or prove that every file was created from scratch for this repository. I will keep the history intact and use source notes and accurate descriptions to explain the work.
