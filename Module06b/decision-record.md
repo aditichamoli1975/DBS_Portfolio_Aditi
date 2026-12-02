@@ -37,4 +37,4 @@ This is a workload-based compromise, not a claim that SQLite is the best engine 
 
 ## Basis and limitations
 
-The exercise structure follows the [official HSBI Databases module materials](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules). The operational/analytical split is a design interpretation of the course workloads. The final choice must be checked against the actual project requirements rather than treated as a universal rule.
+The exercise structure follows the [official HSBI Databases module materials](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). The operational/analytical split is a design interpretation of the course workloads. The final choice must be checked against the actual project requirements rather than treated as a universal rule.
