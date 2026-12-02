@@ -1,3 +1,5 @@
+-- Portfolio acceptance tests for the constraint behaviours in the official HSBI Databases Module 4 task.
+-- Course requirements: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md
 -- Module 4 acceptance exercise: compare permissive storage with database rules.
 -- Run in the sqlite3 shell. Each deliberately failing INSERT should be tested
 -- separately so its error can be read without obscuring later test cases.
