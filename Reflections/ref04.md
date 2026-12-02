@@ -29,3 +29,9 @@ I need to rebuild the edge database, run ingestion twice and compare row counts,
 ## Next step
 
 Follow the ordered commands in [Module 4](../Module04/README.md) and retain the output from my own run.
+
+## What I can improve next
+
+I can make the integrity evidence stronger by pairing each important constraint with both a valid case and an invalid case, and by showing the actual database response. I should verify foreign-key enforcement on the exact connection used by the test. For ingestion, I can distinguish idempotency from unchanged data by checking the logical key count and whether updated values are expected. For triggers, I can report correctness separately from performance and use comparable repeated measurements.
+
+*Suggested critical-review prompt:* [Module 4 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-4--integrity-ingestion-and-trigger-review).
