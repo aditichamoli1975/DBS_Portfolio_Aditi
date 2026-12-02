@@ -1,3 +1,7 @@
+"""Course example: HSBI Databases Module 6a Parquet conversion.
+Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
+Retained as the assigned Parquet export exercise.
+"""
 import duckdb
 from pathlib import Path
 
