@@ -18,7 +18,8 @@ def main() -> None:
     source_sql = sql_path(SOURCE)
     target_sql = sql_path(TARGET)
 
-    with duckdb.connect(":memory:") as connection:
+    connection = duckdb.connect(":memory:")
+    try:
         connection.execute(f"""
             COPY (
                 SELECT * FROM read_parquet('{source_sql}')
@@ -34,6 +35,8 @@ def main() -> None:
             SELECT COUNT(*), ROUND(SUM(part_price), 2)
             FROM read_parquet('{target_sql}')
         """).fetchone()
+    finally:
+        connection.close()
 
     if (source_rows, source_sum) != (target_rows, target_sum):
         raise AssertionError("Compressed Parquet copy does not match the source aggregate.")
