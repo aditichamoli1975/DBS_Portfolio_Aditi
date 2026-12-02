@@ -1,39 +1,5 @@
-Module 04 - Task 3: Triggers
-================================
-
-1. Vibration Alarm Trigger
-
-Inserted vibration reading:
-sensor_id = 1
-vibration = 2.7 mm/s
-
-Result:
-(1, 1, 1, 2.7, 'High vibration detected')
-
-The AFTER INSERT trigger automatically created an alarm record.
-
-2. Sensor Status Audit Trigger
-
-Initial status: normal
-Updated status: warning
-
-Audit result:
-(1, 2, 'normal', 'warning', '2026-11-11 20:37:11')
-
-The AFTER UPDATE trigger automatically recorded the status change.
-
-3. Multi-row UPDATE Test
-
-Updated sensor IDs: 2, 3, 4
-New status: offline
-
-Audit row count: 4
-
-Latest audit records:
-(4, 'normal', 'offline')
-(3, 'normal', 'offline')
-(2, 'warning', 'offline')
-
-Conclusion:
-The AFTER UPDATE trigger fires once per affected row.
-A single UPDATE statement affecting three rows created three audit records.
+# No local output from the current alarm/audit trigger test has been recorded yet.
+# Run setup_db.py, ingest.py, apply_triggers.py, then test_triggers.py.
+# Record the alarm row and the old/new audit values actually returned.
+# The separate sensor_status audit extension is tested by setup_status_audit.py
+# and multi_update_test.py; do not mix its output with the reading trigger test.
