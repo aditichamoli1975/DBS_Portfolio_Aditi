@@ -1,10 +1,9 @@
--- Module 04 - Task A Follow-up Tests
+-- Additional constraint edge cases for Module 4.
+-- Execute each failing statement separately in the sqlite3 shell.
 
-PRAGMA foreign_keys = ON;
+DROP TABLE IF EXISTS constraint_edge_case;
 
-DROP TABLE IF EXISTS t2;
-
-CREATE TABLE t2 (
+CREATE TABLE constraint_edge_case (
     sensor_id INTEGER NOT NULL,
     metric TEXT NOT NULL
         CHECK (metric IN ('temp_c', 'vib_rms', 'spindle_load')),
@@ -13,21 +12,18 @@ CREATE TABLE t2 (
     PRIMARY KEY (sensor_id, metric)
 ) STRICT;
 
--- Valid first record
-INSERT INTO t2 VALUES (1, 'temp_c', 41.5);
+INSERT INTO constraint_edge_case VALUES (1, 'temp_c', 22.0);
 
--- Test 1: Duplicate composite primary key
--- Run separately
-INSERT INTO t2 VALUES (1, 'temp_c', 42.0);
+-- Duplicate natural/composite key: expected to fail.
+INSERT INTO constraint_edge_case VALUES (1, 'temp_c', 23.0);
 
--- Test 2: Infinity / overflow
--- Run separately
-INSERT INTO t2 VALUES (2, 'temp_c', 9e999);
+-- Numeric overflow becomes infinity and should fail the upper bound.
+INSERT INTO constraint_edge_case VALUES (2, 'temp_c', 9e999);
 
--- Test 3: Plausible but wrong vibration value
--- Run separately
-INSERT INTO t2 VALUES (3, 'vib_rms', 4999);
+-- This value is inside the broad numeric CHECK and may be accepted, even
+-- though it is not a plausible vibration reading. That is a domain-rule gap,
+-- not a failure of SQLite's CHECK implementation.
+INSERT INTO constraint_edge_case VALUES (3, 'vib_rms', 4999);
 
--- Test 4: Empty metric
--- Run separately
-INSERT INTO t2 VALUES (4, '', 20);
+-- Empty text is not NULL; the metric CHECK should reject it.
+INSERT INTO constraint_edge_case VALUES (4, '', 20.0);
