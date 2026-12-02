@@ -1,4 +1,7 @@
-"""Stretch Module 5's report table to ten quarters (2,000,000 rows)."""
+"""Course example: HSBI Databases Module 6a history preparation.
+Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
+Retained as the assigned ten-quarter expansion exercise.
+"""
 import csv
 import sqlite3
 from pathlib import Path
