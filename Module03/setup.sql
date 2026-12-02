@@ -1,3 +1,6 @@
+-- Course-provided warehouse fixture for HSBI Databases Module 3.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md
+-- Retained as supplied so the exercises use the same deterministic dataset.
 DROP TABLE IF EXISTS order_line;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS product;

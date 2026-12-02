@@ -1,91 +1,64 @@
+# Module 3 — Task 4: Relational Algebra for the City Revenue Query
 
-# Module 3 – Task 4: Relational Algebra
+## Query goal
 
-## Objective
+The dashboard groups 2025 order activity by customer city. For each city it returns the number of distinct customers and the sum of quantity multiplied by product price. The output is sorted from highest to lowest revenue.
 
-Translate the SQL dashboard query from Task 1
-into an extended relational algebra expression.
+## Define the filtered order relation
 
-The query calculates:
-- The number of distinct customers per city.
-- The total revenue per city.
-- Results ordered by revenue in descending order.
+First retain orders whose dates fall in the half-open 2025 interval:
 
-## Relational Algebra Expression
+```text
+O_2025 = σ_(ordered_on ≥ '2025-01-01' ∧ ordered_on < '2026-01-01')(orders)
+```
 
-First, select orders placed in 2025:
+The half-open interval includes every date in 2025 without needing a special final-day timestamp.
 
-\[
-O_{2025} =
-\sigma_{ordered\_on \geq '2025-01-01'
-\land ordered\_on < '2026-01-01'}(orders)
-\]
+## Join the relations needed for the calculation
 
-Join the relevant relations:
+```text
+J1 = customer ⋈_(customer.customer_id = orders.customer_id) O_2025
 
-\[
-R =
-customer
-\bowtie_{customer.customer\_id = orders.customer\_id}
-O_{2025}
-\]
+J2 = J1 ⋈_(orders.order_id = order_line.order_id) order_line
 
-\[
-R_2 =
-R
-\bowtie_{orders.order\_id = order\_line.order\_id}
-order\_line
-\]
+J3 = J2 ⋈_(order_line.product_id = product.product_id) product
+```
 
-\[
-R_3 =
-R_2
-\bowtie_{order\_line.product\_id = product.product\_id}
-product
-\]
+The join path supplies the city and customer identifier, the quantity on each order line, and the price of the referenced product.
 
-Finally, group by city and calculate the aggregates:
+## Group and aggregate
 
-\[
-Result =
-\gamma_{city;\
-COUNT(DISTINCT\ customer\_id)\rightarrow customers;\
-SUM(qty \times price)\rightarrow revenue}(R_3)
-\]
+Using extended relational algebra with grouping:
 
-Sort the result by revenue in descending order.
+```text
+G = γ_(city;
+       COUNT(DISTINCT customer_id) → customers;
+       SUM(qty × price) → revenue)(J3)
+```
 
-## SQL Comparison
+Finally, order the grouped rows by revenue descending:
 
-The relational algebra expression corresponds to
-the SQL query from Task 1.
+```text
+sort_(revenue DESC)(G)
+```
 
-- Selection (\(\sigma\)) filters orders by date.
-- Join (\(\bowtie\)) combines the four tables.
-- Grouping (\(\gamma\)) groups records by city.
-- COUNT(DISTINCT) counts unique customers.
-- SUM(qty × price) calculates total revenue.
+The DISTINCT inside COUNT matters because one customer can place several orders and contribute many order-line rows. Without DISTINCT, the customer count would count joined rows rather than unique customers.
+
+## Correspondence with SQL
+
+| Relational operation | SQL construct |
+|---|---|
+| Date selection | WHERE |
+| Combining customer, order, line and product facts | JOIN ... ON |
+| Grouping by city | GROUP BY city |
+| Unique customer count | COUNT(DISTINCT customer_id) |
+| Revenue aggregation | SUM(qty * price) |
+| Revenue ordering | ORDER BY revenue DESC |
 
 ## Verification
 
-The SQL query was executed successfully.
+Run the SQL from [task1_dashboard.sql](task1_dashboard.sql) against the generated course fixture and compare the grouped result with [task1_results.txt](task1_results.txt). The saved values are reference output until checked locally. This algebra expression describes the query's logical operations; it does not prescribe SQLite's physical join order or index choices.
 
-Actual results:
+## Course source
 
-| City | Customers | Revenue |
-|---|---:|---:|
-| Bielefeld | 500 | 11242176.0 |
-| Gütersloh | 500 | 8422344.0 |
-| Münster | 500 | 5493504.0 |
-| Paderborn | 500 | 2815656.0 |
-
-The relational algebra expression represents
-the same filtering, joining and aggregation logic
-as the SQL query.
-
-## Conclusion
-
-Relational algebra describes the logical operations
-behind the SQL query. Translating SQL into relational
-algebra helps understand how relations are filtered,
-combined and aggregated.
+The query objective and dataset are specified in the [official HSBI Databases Module 3 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md).

@@ -1,33 +1,46 @@
--- Task 1: prove the cardinalities with counts, not guesses
+-- Module 2, Task 1: inspect the relationships represented by the legacy data.
+-- The fixture and task are specified in the official course module.
 .headers on
 .mode column
 .timer on
 
--- m:n hiding in a text column: how many parts does each job list?
-SELECT job_id, parts_used,
-       CASE WHEN parts_used IS NULL THEN 0
-            ELSE LENGTH(parts_used) - LENGTH(REPLACE(parts_used, ',', '')) + 1
-       END AS n_parts
-FROM maint_job;
-
--- 1:n  Machine -> Job : jobs per machine name (a machine has many jobs)
-SELECT machine_name, COUNT(*) AS n_jobs
+.print 'Parts listed on each maintenance job'
+SELECT
+    job_id,
+    parts_used,
+    CASE
+        WHEN parts_used IS NULL THEN 0
+        ELSE LENGTH(parts_used) - LENGTH(REPLACE(parts_used, ',', '')) + 1
+    END AS listed_part_count
 FROM maint_job
-GROUP BY machine_name;
+ORDER BY job_id;
 
--- Is machine_name really unique? (candidate key test)
-SELECT COUNT(*) AS rows_, COUNT(DISTINCT machine_name) AS distinct_names
+.print 'Jobs associated with each machine name'
+SELECT machine_name, COUNT(*) AS job_count
+FROM maint_job
+GROUP BY machine_name
+ORDER BY machine_name;
+
+.print 'Does machine_name uniquely identify every machine row?'
+SELECT
+    COUNT(*) AS total_machine_rows,
+    COUNT(DISTINCT machine_name) AS unique_machine_names
 FROM machine;
 
--- Is serial_no unique? (better natural key candidate)
-SELECT COUNT(*) AS rows_, COUNT(DISTINCT serial_no) AS distinct_serials
+.print 'Does serial_no uniquely identify every machine row?'
+SELECT
+    COUNT(*) AS total_machine_rows,
+    COUNT(DISTINCT serial_no) AS unique_serial_numbers
 FROM machine;
 
--- Technician is only a name here: distinct technicians and jobs each did
-SELECT technician, COUNT(*) AS n_jobs
+.print 'How many jobs are attributed to each technician name?'
+SELECT technician, COUNT(*) AS job_count
 FROM maint_job
-GROUP BY technician;
+GROUP BY technician
+ORDER BY technician;
 
--- Is part_no a key? (rows vs distinct)
-SELECT COUNT(*) AS rows_, COUNT(DISTINCT part_no) AS distinct_part_nos
+.print 'Are part numbers unique in the legacy part table?'
+SELECT
+    COUNT(*) AS total_part_rows,
+    COUNT(DISTINCT part_no) AS distinct_part_numbers
 FROM part;

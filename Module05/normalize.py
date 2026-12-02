@@ -1,64 +1,37 @@
-﻿import sqlite3
+"""Build the normalized tables from the flat Module 5 fixture.
 
-db = "Module05/normalize.db"
-con = sqlite3.connect(db)
-con.execute("PRAGMA foreign_keys = ON")
+The decomposition itself is kept in task2-normalize.sql so the SQL can be
+inspected and run independently of this Python helper.
+"""
+from pathlib import Path
+import sqlite3
 
-con.executescript("""
-DROP TABLE IF EXISTS job_part;
-DROP TABLE IF EXISTS job;
-DROP TABLE IF EXISTS part;
-DROP TABLE IF EXISTS machine;
+MODULE_DIR = Path(__file__).resolve().parent
+DATABASE = MODULE_DIR / "normalize.db"
+SQL_FILE = MODULE_DIR / "task2-normalize.sql"
+TABLES = ("machine", "part", "job", "job_part")
 
-CREATE TABLE machine (
-    machine_id TEXT PRIMARY KEY,
-    site TEXT NOT NULL
-);
 
-CREATE TABLE part (
-    part_no TEXT PRIMARY KEY,
-    part_price REAL NOT NULL
-);
+def main() -> None:
+    if not DATABASE.exists():
+        raise SystemExit("Missing normalize.db; run Module05/setup.py first.")
 
-CREATE TABLE job (
-    job_id INTEGER PRIMARY KEY,
-    machine_id TEXT NOT NULL REFERENCES machine(machine_id),
-    technician TEXT NOT NULL,
-    done_on TEXT NOT NULL
-);
+    script = SQL_FILE.read_text(encoding="utf-8-sig")
+    with sqlite3.connect(DATABASE) as connection:
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.executescript(script)
 
-CREATE TABLE job_part (
-    job_id INTEGER NOT NULL REFERENCES job(job_id),
-    part_no TEXT NOT NULL REFERENCES part(part_no),
-    PRIMARY KEY (job_id, part_no)
-);
+        for table in TABLES:
+            amount = connection.execute(
+                f"SELECT COUNT(*) FROM {table}"
+            ).fetchone()[0]
+            print(f"{table}: {amount} rows")
 
-INSERT INTO machine
-SELECT DISTINCT machine_id, site
-FROM flat_jobpart;
+        violations = connection.execute("PRAGMA foreign_key_check").fetchall()
+        print(f"Foreign-key violations: {len(violations)}")
+        if violations:
+            raise RuntimeError(f"Normalization produced foreign-key violations: {violations}")
 
-INSERT INTO part
-SELECT DISTINCT part_no, CAST(part_price AS REAL)
-FROM flat_jobpart;
 
-INSERT INTO job
-SELECT DISTINCT job_id, machine_id, technician, done_on
-FROM flat_jobpart;
-
-INSERT INTO job_part
-SELECT DISTINCT job_id, part_no
-FROM flat_jobpart;
-""")
-
-print("Normalized tables created.")
-
-for table in ["machine", "part", "job", "job_part"]:
-    count = con.execute(
-        f"SELECT COUNT(*) FROM {table}"
-    ).fetchone()[0]
-    print(f"{table}: {count} rows")
-
-print("Foreign key violations:",
-      con.execute("PRAGMA foreign_key_check").fetchall())
-
-con.close()
+if __name__ == "__main__":
+    main()

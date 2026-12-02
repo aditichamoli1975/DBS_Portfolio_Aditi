@@ -1,6 +1,6 @@
 # Reflection 6b — Polyglot Persistence and the Engine Decision
 
-> **Personal draft for Aditi to review.** The existing key-value benchmark is marked as a separate-environment reference, and the PostgreSQL concurrency activity requires an authorized course environment. I will not claim either as completed until I have the corresponding evidence.
+> **Personal draft for Aditi to review.** The key-value benchmark output is a placeholder for a local run, and the PostgreSQL concurrency activity requires an authorized course environment. I will not claim either as completed until I have the corresponding evidence.
 
 ## What I take from this module
 

@@ -1,3 +1,4 @@
-Report rows: 200000
-DuckDB normalized query average: 20.157 ms
-DuckDB denormalized query average: 10.426 ms
+# No fresh local DuckDB comparison has been recorded yet.
+# Run: uv run python Module05/duckdb_benchmark.py
+# The script compares equivalent query results and records repeated timings.
+# Record the DuckDB/Python versions and do not substitute another environment's output.

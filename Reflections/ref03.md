@@ -12,7 +12,7 @@ The dashboard task combines joins, aggregation, distinct counting and date filte
 
 The saved Module 3 output lists four cities, 500 distinct customers in each, and a revenue ranking. Its recorded plan includes a scan of the order-line table, primary-key lookups for related tables, and temporary B-trees for grouping, distinct counting and sorting. These are useful observations to reproduce and explain.
 
-The benchmark script compares cumulative index configurations, so later timings include indexes added earlier. A separate single-day lookup gives a more focused comparison for the date index. I should not attribute a cumulative timing change to one index in isolation.
+The revised benchmark script resets candidate indexes between configurations, so each timing corresponds to one isolated index choice. A separate single-day lookup measures the date index with repeated batches. I still need to run both scripts locally before drawing a conclusion from their timings.
 
 ## What I still need to demonstrate
 
@@ -32,6 +32,6 @@ Use [Module 3](../Module03/README.md) to rebuild the dataset, rerun the dashboar
 
 ## What I can improve next
 
-I can improve the quality of the query review by writing down the expected output grain before looking at the result, checking join cardinalities before aggregation, and testing date boundaries and NULL cases. For performance claims, I should preserve individual timings, report the median and explain the cumulative index setup so that I do not attribute an effect to the wrong index. I should also compare the safe parameterized query with the vulnerable construction and explain why values can be bound but SQL identifiers need an allow-list.
+I can improve the quality of the query review by writing down the expected output grain before looking at the result, checking join cardinalities before aggregation, and testing date boundaries and NULL cases. For performance claims, I should preserve individual timings, report the median and explain each isolated index configuration so that I do not attribute an effect to the wrong index. I should also compare the safe parameterized query with the vulnerable construction and explain why values can be bound but SQL identifiers need an allow-list.
 
 *Suggested critical-review prompt:* [Module 3 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-3--sql-review-query-plans-and-injection).

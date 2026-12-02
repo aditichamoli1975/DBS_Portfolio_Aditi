@@ -1,43 +1,46 @@
-# Module 5 — Engineering Recommendation
+# Module 5 — Design Recommendation
 
-## Decision
+## Recommendation
 
-Keep the operational maintenance data normalized and use a separate denormalized reporting table for the dashboard workload. The normalized schema is the source of truth because machine, job and part facts are stored once and can be updated without editing repeated copies. The reporting table is a read-optimised projection that can be rebuilt from the normalized tables.
+Keep the normalized relations as the authoritative maintenance data and treat the denormalized report as a derived read model for a specific dashboard workload.
 
-## Evidence currently recorded
+The normalized representation stores each machine's site and each part's price once. It also makes the relationships between jobs and parts explicit. This is the safer place to apply operational changes. A report table can reduce join work for a repeated analytical query, but it duplicates attributes and must be refreshed reliably.
 
-The current text result file records 200,000 rows in the reporting table and the following SQLite query timings:
+## What would justify the report table?
 
-| Query design | Recorded time |
-|---|---:|
-| Normalized | 121.876 ms |
-| Denormalized | 88.979 ms |
+I would keep the additional reporting representation only if all of the following hold:
 
-In that recorded run, the denormalized query was faster for the tested report. The query plans show the normalized query joining JobPart, Part, Job and Machine, while the denormalized query can search the reporting table using its date index.
+1. The dashboard query is important enough that the join cost matters.
+2. The normalized and denormalized query forms return the same grouped values.
+3. Repeated local measurements show a meaningful read benefit.
+4. The refresh process has a clear schedule or trigger and a way to identify stale data.
+5. The extra storage and write/refresh work are acceptable for the application.
 
-A separate write-cost output records:
+A faster query in one run is not sufficient. The comparison should use the same fixture, equivalent predicates and output, repeated runs, and a stated warm-up approach.
 
-| Operation | Recorded time |
-|---|---:|
-| Flat relation insert | 7.220 ms |
-| Normalized Job + JobPart insert | 5.565 ms |
-| Reporting table insert | 4.137 ms |
+## Current evidence status
 
-These are single-run timings and should not be treated as conclusive. The storage notes report a total database size of approximately 37,404 KB; table-level dbstat output was unavailable in that environment.
+The scripts are prepared, but the result files have been cleared of historical figures that were not generated in the current local environment. The following evidence must be added after a fresh run:
 
-The update-count exercise indicates that changing the site for machine cnc-02 touches 4,000 flat rows but only one Machine row in the normalized model. That is a structural advantage of normalization even when a denormalized table is faster for a read query.
+- SQLite normalized-versus-reporting query samples and query plans;
+- write-cost samples using the same trial count and commit conditions;
+- database size and any available per-object allocation;
+- DuckDB results for the same logical query and data volume;
+- confirmation that the compared query results are equivalent.
 
-## Trade-offs
+Until those outputs are available, the recommendation is a reasoned design proposal, not a measured performance conclusion.
 
-- **Normalized source:** fewer duplicated facts, safer updates, explicit relationships and foreign keys; dashboard queries need joins.
-- **Denormalized report:** fewer joins and a simpler read path; repeated attributes need refreshing and may become stale.
-- **Write cost:** every additional representation adds work to ingestion or refresh. The recorded single-run values need to be rerun and checked against equivalent logical operations.
-- **Storage:** repeated values can increase file size, but this portfolio does not yet have reliable per-table storage figures.
+## Risks and operating rules
 
-## Recommendation for the workload
+- The normalized tables remain the source of truth.
+- The report must be reproducible from those tables.
+- The portfolio should record the last successful refresh or rebuild.
+- If a refresh fails, the report should be rebuilt rather than manually patched.
+- Storage and write costs should be considered alongside read latency.
+- If the report's freshness requirement becomes stricter, the refresh strategy must be reconsidered.
 
-Maintain the normalized tables as the authoritative operational model. Rebuild the denormalized report on a schedule or after relevant source changes, and record the last successful refresh time. If the reporting workload becomes more frequent or latency-sensitive, benchmark refresh-on-write against scheduled rebuilds.
+## Decision after measurement
 
-## Before submission
+After the local runs, compare the actual read benefit with refresh cost, write amplification and storage. If the read improvement is small or the freshness requirement makes maintenance difficult, keep the normalized schema and run the report query directly. If the measured gain is material and the projection can be rebuilt safely, retain it as a separate read model.
 
-Run the current setup, validation, SQLite benchmark, write-cost, storage and DuckDB scripts locally. Replace historical timings with the new medians, include the run count and environment, verify that normalized and denormalized query results match, and update this recommendation if the evidence changes.
+The workload and exercise structure follow the [official HSBI Databases Module 5 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/05-normalization-vs-denormalization.md).

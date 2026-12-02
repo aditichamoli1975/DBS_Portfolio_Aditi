@@ -1,3 +1,5 @@
+-- Alarm and audit trigger exercise based on the official HSBI Databases Module 4 task.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md
 -- Module 04 - Task 3: Alarm and Audit Triggers
 
 DROP TABLE IF EXISTS audit;

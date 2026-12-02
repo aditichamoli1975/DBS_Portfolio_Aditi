@@ -1,15 +1,36 @@
 $ErrorActionPreference = "Stop"
 
-# Run from the repository root in PowerShell.
-Write-Host "Running JSON query-plan benchmark..."
-python Module06b/json_bench.py 2>&1 | Tee-Object Module06b/json_bench-output-local.txt
+# Run this script from any directory. All paths are resolved from the repository.
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+Push-Location $repoRoot
 
-Write-Host "Running key-value comparison (20,000 keys)..."
-python Module06b/kv_compare.py 2>&1 | Tee-Object Module06b/kv-compare-output-local.txt
+try {
+    $python = Get-Command python -ErrorAction Stop
+    Write-Host "Python executable: $($python.Source)"
+    python --version
 
-Write-Host "Running SQLite two-writer lock demonstration..."
-python Module06b/concurrency_sqlite.py 2>&1 | Tee-Object Module06b/concurrency-output-local.txt
+    Write-Host ""
+    Write-Host "Running the JSON query-plan exercise..."
+    python Module06b/json_bench.py *> Module06b/json_bench-output-local.txt
+    if ($LASTEXITCODE -ne 0) { throw "JSON benchmark failed; see its local output file." }
 
-Write-Host ""
-Write-Host "Done. Review the *-local.txt files and paste the relevant results into lab.md."
-Write-Host "Do not commit database files or credentials."
+    Write-Host "Running the key-value comparison..."
+    python Module06b/kv_compare.py *> Module06b/kv-compare-output-local.txt
+    if ($LASTEXITCODE -ne 0) { throw "Key-value benchmark failed; see its local output file." }
+
+    Write-Host "Checking the shelve backend..."
+    python -c "import dbm; print(dbm.whichdb('Module06b/sessions'))" *> Module06b/shelve-backend-local.txt
+    if ($LASTEXITCODE -ne 0) { throw "Could not inspect the shelve backend." }
+
+    Write-Host "Running the local SQLite writer-contention illustration..."
+    python Module06b/concurrency_sqlite.py *> Module06b/concurrency-output-local.txt
+    if ($LASTEXITCODE -ne 0) { throw "SQLite concurrency demonstration failed." }
+
+    Write-Host ""
+    Write-Host "Finished. Review the four local output files."
+    Write-Host "Transfer only results you personally verified into lab.md and decision-record.md."
+    Write-Host "Do not commit credentials or generated database files."
+}
+finally {
+    Pop-Location
+}

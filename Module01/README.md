@@ -6,7 +6,7 @@ This module establishes the working environment for the portfolio and introduces
 
 1. Explain the course's challenge-/project-based approach and portfolio assessment.
 2. Maintain a personal GitHub portfolio with a useful commit history and a safe .gitignore.
-3. Reproduce the Python/database toolchain with uv, Python 3.14 and a committed lockfile.
+3. Reproduce the Python/database toolchain with uv and Python 3.14, then generate and commit the resolved uv.lock file.
 4. Explain the difference between embedded and client/server databases using a workload-based argument.
 5. Create and inspect a SQLite database and query it from Python using bound parameters.
 6. Ask an LLM to draft a query, then verify its result and execution plan independently.

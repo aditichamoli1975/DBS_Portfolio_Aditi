@@ -1,3 +1,5 @@
+# Follows the official Module 6a analytical-race task; this implementation also checks result equivalence.
+# Course source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
 """Interleaved SQLite vs DuckDB/Parquet analytical benchmark.
 
 Run after Module06/prepare.py and Module06/to_parquet.py.

@@ -1,16 +1,20 @@
-# Module 06 — Engine Notes (evidence)
+# Module 6 — Engine Selection Notes
 
-This card-sort note uses measurements already recorded in [duckdb-notes.md](duckdb-notes.md) and the Module 06b task evidence. Add any pod-specific card answers below.
+This page is a framework for the card-sort discussion. Fill the evidence column from the local Module 6a and 6b experiments; do not carry over timings from another environment.
 
-| Workload card | Engine choice | Evidence | Trade-off |
+| Workload | Candidate | Evidence to use | Trade-off to discuss |
 |---|---|---|---|
-| Frequent operational inserts / point lookups | SQLite | [Boundary benchmark](duckdb-notes.md#task-5--boundary): SQLite 1.1 ms vs DuckDB executemany 442.9 ms for inserts; point lookups SQLite 1.1 ms vs DuckDB 646.8 ms | Local embedded; not a shared network server |
-| Large analytical scan / monthly report | Parquet + DuckDB | [Race benchmark](duckdb-notes.md#task-3--the-race): dashboard 104.9× and monthly 66.6× faster than SQLite | Parquet copy must be refreshed; report can be stale |
-| Flexible vendor metadata | SQLite JSON column | [JSON benchmark output](../Module06b/json_bench-output.txt): indexed json_extract uses expression index; alternate expression scans | JSON fields lack ordinary column typing and joins |
-| Dashboard session by exact key | shelve or SQLite, decide from local timings | [Key-value comparison](../Module06b/kv-compare-output.txt) is environment-specific; rerun locally | shelve is simple but not relational/queryable |
+| Frequent operational writes and point lookups | SQLite | Local insert and lookup results from [boundary.py](boundary.py) | Embedded and simple, but not a shared multi-client server |
+| Large analytical scan and grouped report | Parquet + DuckDB | Equivalent query results, medians and plans from [duckdb-notes.md](duckdb-notes.md) | Analytical copy must be refreshed and may be stale |
+| Flexible optional metadata | JSON in SQLite | Local query plans from [Module 6b JSON benchmark](../Module06b/json_bench.py) | Flexible shape, but weaker column-level typing and joins |
+| Exact-key session state | shelve or SQLite | Local timing and backend from [Module 6b key-value benchmark](../Module06b/kv_compare.py) | Key-value access is simple; relational queries are less direct |
+| Shared concurrent application access | Server database | Actual course-server/pod observation in [Module 6b lab notes](../Module06b/lab.md) | Network, credentials and administration become part of the system |
 
 ## Card-sort reflection
 
-- Most surprising result:
-- Which workload would break first if forced into one engine:
-- One trade-off I would explain to the pod:
+- Most surprising measured result: **Add after the local runs**
+- Workload that would suffer most if forced into one engine: **Add**
+- Question or objection raised by the pod: **Not recorded yet**
+- Trade-off I can now explain clearly: **Add after the discussion**
+
+The point of the exercise is to match an engine to the access pattern and operating constraints, not to rank database products in general.

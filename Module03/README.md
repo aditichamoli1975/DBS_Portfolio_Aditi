@@ -39,7 +39,7 @@ uv run python Module03/bench.py
 uv run python Module03/single_day_benchmark.py
 ~~~
 
-The main benchmark uses three runs per configuration and reports medians. Indexes are added cumulatively, so the later measurements include the earlier indexes. The single-day lookup is a separate selective query and provides a clearer before/after comparison for the date index.
+The main benchmark uses three timed runs per configuration and reports the median. It resets the candidate indexes before each configuration, so the date, order-line and product indexes are tested separately rather than cumulatively. The single-day lookup uses repeated batches to make a short query measurable; its before/after plans show whether the date index is selected.
 
 See [task2_results.txt](task2_results.txt) for the recorded results. Rerun locally and retain the output from your current machine.
 
@@ -51,7 +51,7 @@ Run:
 uv run python Module03/injection_demo.py
 ~~~
 
-The vulnerable function builds SQL with string interpolation; the safe function uses a bound parameter. The recorded test uses the payload ' OR '1'='1 and shows why it must be treated as data, not SQL syntax. See [task3_results.txt](task3_results.txt).
+The vulnerable function builds SQL with string interpolation; the safe function uses a bound parameter. [task3_results.txt](task3_results.txt) describes the expected behaviour of the course example. Run the script locally and replace or supplement the note with the actual output before claiming a completed test.
 
 ## Task 4 — Relational algebra
 
@@ -63,7 +63,7 @@ See [Reflection 3](../Reflections/ref03.md). Complete [llm-review.md](llm-review
 
 ## My query-review approach
 
-The sales warehouse is a focused query-engineering exercise, not a claim that WeatherSense contains sales data. I use it to isolate joins, aggregation, date boundaries and index behaviour. This keeps the question measurable: does the query return the intended grain, and does the plan support the access pattern?
+The sales warehouse is a focused query-engineering exercise, not a claim that WeatherSense contains sales data. It isolates joins, aggregation, date boundaries and index behaviour. The central checks are whether the query returns the intended grain and whether the plan supports the access pattern.
 
 For each query I check the result shape before discussing speed. In particular, I look for join multiplication, inclusive/exclusive date-boundary errors and whether a distinct count is needed. A saved benchmark is only a reference until I rerun it on my machine; the current local run, SQLite version, query plan and timing belong in the evidence worksheet.
 
@@ -81,4 +81,9 @@ Before accepting a dashboard query, check these points in order:
 
 ## Benchmark interpretation rules
 
-The benchmark scripts are experiments, not universal database rankings. Keep the query, dataset, SQLite version, warm-up policy and cache conditions constant between configurations. Report the individual runs as well as the median where possible. Because indexes are added cumulatively in the main benchmark, attribute a result to the complete index configuration at that step—not to the most recently added index alone. For a useful comparison, verify result equality before interpreting elapsed time.
+The benchmark scripts are experiments, not universal database rankings. Keep the query, dataset, SQLite version, warm-up policy and cache conditions constant between configurations. Report the individual runs as well as the median where possible. The main benchmark resets the candidate indexes between configurations, so each reported result corresponds to one isolated index choice. The single-day lookup is a separate before/after experiment. For a useful comparison, verify result equality before interpreting elapsed time.
+
+
+## Course source
+
+The warehouse schema, dashboard question and injection exercise are based on the [official HSBI Databases Module 3 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md). Files that reproduce course examples are labelled at source; benchmark interpretation and local evidence must come from this repository's own runs.

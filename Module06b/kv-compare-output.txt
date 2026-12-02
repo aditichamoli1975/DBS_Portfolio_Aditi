@@ -1,4 +1,4 @@
-# Captured in the assistant's Python environment (20,000 keys).
-# Timing is environment-dependent; rerun kv_compare.py on your own machine for submission.
-shelve  set=   3.809s get=   0.095s
-sqlite  set=   0.030s get=   0.085s
+# No local timing run has been recorded in this repository yet.
+# Run: python Module06b/kv_compare.py
+# Save the complete output from your own machine here.
+# Record OS, Python version, repeat conditions and shelve backend alongside it.

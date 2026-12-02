@@ -1,4 +1,7 @@
-﻿PRAGMA foreign_keys = ON;
+-- Decomposition exercise from the official HSBI Databases Module 5 materials.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/05-normalization-vs-denormalization.md
+-- This script is retained as the assigned SQL exercise.
+PRAGMA foreign_keys = ON;
 
 DROP TABLE IF EXISTS job_part;
 DROP TABLE IF EXISTS job;

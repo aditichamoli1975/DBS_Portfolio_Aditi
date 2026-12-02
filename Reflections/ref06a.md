@@ -1,6 +1,6 @@
 # Reflection 6a — DuckDB as an Analytical Engine
 
-> **Personal draft for Aditi to review.** The recorded benchmark values in the existing notes are reference outputs from the repository. I must rerun the scripts locally before presenting them as my own measurements.
+> **Personal draft for Aditi to review.** The benchmark notes now contain placeholders rather than reference timings. I must rerun the scripts locally before adding any measurements.
 
 ## What I take from this module
 
@@ -8,9 +8,9 @@ SQLite and DuckDB are designed around different workload strengths. SQLite is us
 
 ## What the current implementation explores
 
-The Module 6a scripts prepare a history dataset, export it to Parquet, compare analytical queries, inspect query plans, measure a point-lookup/insert boundary and compare Snappy and Zstd compression. The refresh script checks whether the analytical copy agrees with its source using row counts and checksums.
+The Module 6a scripts prepare a history dataset, export it to Parquet, compare analytical queries, inspect query plans, measure a point-lookup/insert boundary and compare Snappy and Zstd compression. The refresh script checks whether the analytical copy agrees with its source using row counts and a rounded aggregate sum.
 
-The existing notes contain a large difference between the recorded SQLite and DuckDB analytical timings, and also show that SQLite is more suitable for the single-row transactional boundary tested. Those results are not a universal ranking of engines. They need to be reproduced with interleaved runs and a median before they can support a final recommendation.
+The notes now contain placeholders rather than inherited timing figures. The revised scripts compare equivalent analytical results with interleaved runs and medians, and separately test the single-row transactional boundary. I need to reproduce those measurements locally before they can support a final recommendation.
 
 ## What I still need to demonstrate
 

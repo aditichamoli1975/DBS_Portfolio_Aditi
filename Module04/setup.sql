@@ -1,4 +1,6 @@
-﻿-- Module 04: Data Integrity, Constraints & Edge Triggers
+-- Base sensor/reading schema follows the official HSBI Databases Module 4 task.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md
+-- Module 04: Data Integrity, Constraints & Edge Triggers
 
 PRAGMA foreign_keys = ON;
 

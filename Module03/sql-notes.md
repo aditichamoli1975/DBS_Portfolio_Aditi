@@ -1,65 +1,46 @@
+# Module 3 — Query and Security Notes
 
-# Module 3 – SQL Notes
+## Reading a query plan
 
-## 1. Relational Algebra and SQL
+SQLite's EXPLAIN QUERY PLAN output describes the access strategy chosen for a statement.
 
-- Selection (σ) filters rows.
-- Projection (π) selects columns.
-- Join (⋈) combines related tables.
-- Grouping (γ) performs aggregation.
+- SCAN means the engine walks through a table or index.
+- SEARCH means it uses a lookup condition to visit a subset of rows.
+- USING INDEX identifies an index selected for that access.
+- USING COVERING INDEX means the index contains the values needed for that part of the query.
+- USE TEMP B-TREE indicates a temporary structure for an operation such as grouping, sorting or DISTINCT.
 
-The dashboard query combines customer, orders,
-order_line and product tables.
+A plan is evidence about the access path, not a direct measurement of elapsed time. The same plan can take different amounts of time on different machines, and a plan that uses an index is not automatically faster for every workload.
 
-## 2. Query Plan Vocabulary
+## The dashboard query
 
-Important SQLite query plan terms:
+The Task 1 query joins customer, orders, order_line and product. The date range restricts orders to 2025; the grouping then produces one result per city. Counting distinct customer identifiers is important because a customer may have multiple orders and multiple order lines.
 
-- SCAN: SQLite scans a table or index.
-- SEARCH: SQLite searches for matching rows.
-- USING INDEX: An index is used for lookup.
-- USING COVERING INDEX: The index contains all
-  required data for the operation.
-- USE TEMP B-TREE: SQLite uses a temporary
-  structure for grouping, sorting or DISTINCT.
+The query and deterministic fixture are part of the [official Module 3 materials](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md). The portfolio result file is labelled as reference output until it is regenerated locally.
 
-## 3. Indexing and Performance
+## Why indexes must be tested against a workload
 
-The dashboard query baseline median was 185.32 ms.
+An index has a storage and write-maintenance cost. A date index may help a selective single-day lookup but contribute little to an aggregate that still processes a large fraction of order lines. A foreign-key-like join column may change the plan without reducing elapsed time.
 
-Adding the date index did not improve this query.
-The query planner continued to scan order_line.
+The benchmark therefore tests the dashboard with each candidate index separately. The single-day lookup is measured as a batch so that a very short query is not judged from one noisy timing. For each configuration, keep both the query plan and repeated timing samples.
 
-The single-day lookup showed a different result:
-the median decreased from 3.710 ms to 0.357 ms
-after adding an index on orders(ordered_on).
+## SQL injection
 
-This demonstrates that index usefulness depends
-on the query and its execution plan.
+Building SQL by interpolating user text mixes data with SQL syntax. A value containing quotes or operators can alter the meaning of the statement. A bound parameter keeps the SQL structure fixed and sends the user value separately.
 
-## 4. SQL Security
+The vulnerable function in injection_demo.py is intentionally unsafe so the effect can be demonstrated. It must not be used in application code. The parameterized function is the safe pattern.
 
-String concatenation can make SQL queries
-vulnerable to injection.
+## Evidence still required
 
-Parameterized queries using ? keep user input
-separate from SQL instructions.
+- [ ] Rebuild the fixture and confirm the Task 1 query result.
+- [ ] Record local query plans and timings for each isolated index configuration.
+- [ ] Record the before/after plan and amortized timing for the single-day lookup.
+- [ ] Run the injection demonstration and save the actual output.
+- [ ] Record the actual LLM prompt and the checks performed on its SQL, if the prompt was retained.
 
-## 5. Questions and Further Exploration
+## Questions to revisit
 
-- Why does SQLite sometimes choose a table scan
-  instead of an available index?
-- How do composite indexes affect query plans?
-- How can window functions simplify analytical queries?
-- How do query plans change with larger datasets?
-
-## 6. Practical Evidence
-
-The experiments were performed using SQLite
-and Python 3.14.
-
-See:
-- task1_results.txt
-- task2_results.txt
-- task3_results.txt
-- task4_relational_algebra.md
+- When does a table scan cost less than using an index?
+- What changes when a function is applied to an indexed column?
+- How do composite indexes differ from separate single-column indexes?
+- Which correctness checks should be done before accepting an LLM-generated query?

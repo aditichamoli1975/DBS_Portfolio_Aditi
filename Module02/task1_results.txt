@@ -1,31 +1,33 @@
-job_id  parts_used     n_parts
-------  -------------  -------
-1       P-1001,P-1002  2      
-2       P-1003         1      
-3       P-1001         1      
-4       NULL           0      
+# Reference output for task1_cardinality.sql against the deterministic course fixture.
+# Re-run the SQL locally before treating this as evidence of a local execution.
 
-machine_name  n_jobs
-------------  ------
-cnc-01        2     
-cnc-02        1     
-cnc-05        1     
+job_id  parts_used      listed_part_count
+------  --------------  -----------------
+1       P-1001,P-1002   2
+2       P-1003          1
+3       P-1001          1
+4       NULL            0
 
-rows_  distinct_names
------  --------------
-4      4             
+machine_name  job_count
+------------  ---------
+cnc-01        2
+cnc-02        1
+cnc-05        1
 
-rows_  distinct_serials
------  ----------------
-4      4               
+total_machine_rows  unique_machine_names
+------------------  --------------------
+4                   4
 
-technician  n_jobs
-----------  ------
-Beier       2     
-Klaas       1     
-Werther     1     
+total_machine_rows  unique_serial_numbers
+------------------  ---------------------
+4                   4
 
-rows_  distinct_part_nos
------  -----------------
-4      3                
+technician  job_count
+----------  ---------
+Beier       2
+Klaas       1
+Werther     1
 
+total_part_rows  distinct_part_numbers
+---------------  ---------------------
+4                3

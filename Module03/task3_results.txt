@@ -1,42 +1,16 @@
-
-MODULE 3 – TASK 3
+MODULE 3 — TASK 3
 SQL INJECTION DEMONSTRATION
 
-Test 1: Normal input
-Input: Customer 1
-Output: [(1, 'Customer 1')]
+The vulnerable and safe functions are supplied in the official course example:
+https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md
 
-Test 2: SQL Injection
-Payload: ' OR '1'='1
-Output: [(1, 'Customer 1'), (2, 'Customer 2'),
-(3, 'Customer 3'), ...]
+Expected behaviour when the script is run against the course fixture:
 
-Test 3: Safe parameterized query
-Payload: ' OR '1'='1
-Output: []
+1. Normal input returns the matching customer.
+2. The string-built query treats the injected text as part of the SQL expression
+   and can return records beyond the requested customer.
+3. The parameterized query treats the same input as a value and returns no match.
 
-Analysis:
-
-The vulnerable function builds an SQL statement
-using string formatting. User input becomes part
-of the SQL command and can change its logic.
-
-The injection payload makes the WHERE condition
-always true, returning multiple customer records.
-
-The safe function uses a bound parameter with ?.
-The input is treated as data rather than executable
-SQL code.
-
-Why is manual escaping not the correct solution?
-
-Manually filtering or replacing quotation marks
-is error-prone. Other special characters or SQL
-syntax may still be handled incorrectly.
-Parameterized queries separate SQL instructions
-from user-supplied values and are the correct fix.
-
-Conclusion:
-
-Bound parameters protect this query against
-the demonstrated SQL injection attack.
+This file describes the expected behaviour. Run the script locally and record
+the actual output and any SQLite error message before presenting it as a test
+performed on this machine.

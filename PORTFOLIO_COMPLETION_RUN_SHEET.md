@@ -33,7 +33,7 @@ This is an additional submission checklist. It does not replace existing module 
 
 - [ ] Rebuild the dataset and rerun the dashboard query and query-plan inspection.
 - [ ] Rerun the benchmark with repeated measurements; record the run count, individual timings, median, and environment.
-- [ ] Explain the observed plan operators and the effect of the cumulative index configurations.
+- [ ] Explain the observed plan operators and compare each isolated index configuration with the baseline.
 - [ ] Run the SQL-injection demonstration and retain its actual output.
 - [ ] Record real AI use and independent verification only if applicable.
 
@@ -59,7 +59,7 @@ This is an additional submission checklist. It does not replace existing module 
 ## Module 6a — DuckDB and Parquet analytics
 
 - [ ] Run preparation and Parquet export.
-- [ ] Verify source/export row counts and checksums.
+- [ ] Verify source/export row counts and the documented aggregate checks; do not describe an aggregate sum as a checksum.
 - [ ] Rerun the SQLite/DuckDB analytical comparison and report repeated timings, median, and spread.
 - [ ] Inspect and explain the relevant DuckDB `EXPLAIN ANALYZE` operator.
 - [ ] Rerun boundary and compression comparisons; record file sizes and codec.

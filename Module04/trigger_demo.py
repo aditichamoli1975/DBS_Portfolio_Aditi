@@ -1,73 +1,36 @@
-import sqlite3
+"""Inspect trigger definitions installed in the Module 4 edge database.
+
+The actual trigger behaviour is exercised by test_triggers.py. This helper
+only reads sqlite_master and does not create a second, competing schema.
+"""
 from pathlib import Path
+import sqlite3
 
-DB_PATH = Path(__file__).with_name("edge.db")
+DATABASE = Path(__file__).with_name("edge.db")
 
-with sqlite3.connect(DB_PATH) as db:
-    # Create tables
-    db.executescript("""
-        CREATE TABLE IF NOT EXISTS vibration_readings (
-            reading_id INTEGER PRIMARY KEY,
-            sensor_id INTEGER NOT NULL,
-            vibration REAL NOT NULL,
-            recorded_at TEXT NOT NULL
-        );
 
-        CREATE TABLE IF NOT EXISTS alarms (
-            alarm_id INTEGER PRIMARY KEY,
-            reading_id INTEGER NOT NULL,
-            sensor_id INTEGER NOT NULL,
-            vibration REAL NOT NULL,
-            message TEXT NOT NULL
-        );
+def main() -> None:
+    if not DATABASE.exists():
+        raise SystemExit("edge.db is missing; run Module04/setup_db.py first.")
 
-        CREATE TABLE IF NOT EXISTS sensor_status_audit (
-            audit_id INTEGER PRIMARY KEY,
-            sensor_id INTEGER NOT NULL,
-            old_status TEXT,
-            new_status TEXT,
-            changed_at TEXT DEFAULT CURRENT_TIMESTAMP
-        );
+    with sqlite3.connect(DATABASE) as connection:
+        definitions = connection.execute("""
+            SELECT name, tbl_name, sql
+            FROM sqlite_master
+            WHERE type = 'trigger'
+            ORDER BY name
+        """).fetchall()
 
-        CREATE TABLE IF NOT EXISTS sensor_status (
-            sensor_id INTEGER PRIMARY KEY,
-            status TEXT NOT NULL,
-            updated_at TEXT NOT NULL
-        );
-    """)
+    if not definitions:
+        print("No triggers are installed. Run Module04/apply_triggers.py.")
+        return
 
-    # Alarm trigger: create an alarm for high vibration
-    db.executescript("""
-        CREATE TRIGGER IF NOT EXISTS vibration_alarm_trigger
-        AFTER INSERT ON vibration_readings
-        WHEN NEW.vibration >= 2.7
-        BEGIN
-            INSERT INTO alarms (
-                reading_id, sensor_id, vibration, message
-            )
-            VALUES (
-                NEW.reading_id,
-                NEW.sensor_id,
-                NEW.vibration,
-                'High vibration detected'
-            );
-        END;
-    """)
+    for name, table, sql in definitions:
+        print(f"Trigger: {name}")
+        print(f"Table: {table}")
+        print(sql)
+        print()
 
-    # Audit trigger: record status changes
-    db.executescript("""
-        CREATE TRIGGER IF NOT EXISTS sensor_status_audit_trigger
-        AFTER UPDATE ON sensor_status
-        BEGIN
-            INSERT INTO sensor_status_audit (
-                sensor_id, old_status, new_status
-            )
-            VALUES (
-                OLD.sensor_id,
-                OLD.status,
-                NEW.status
-            );
-        END;
-    """)
 
-    print("Triggers created successfully.")
+if __name__ == "__main__":
+    main()
