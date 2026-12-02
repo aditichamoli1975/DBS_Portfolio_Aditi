@@ -1,82 +1,113 @@
-## Task 3 — The Race
+# Module 6a — DuckDB and Parquet Evidence Log
 
-I benchmarked the dashboard and monthly analytical queries
-using SQLite and DuckDB over 2 million rows.
+This page records the results from the local run. The old timing tables and refresh outputs have been removed because they were not verified on this machine.
 
-| Query | SQLite median | DuckDB median | Speedup |
+## Task 1 — Build the history
+
+The source is Module05/normalize.db and its report_jobpart table. The preparation script creates ten date-shifted copies, so the expected history size is ten times the source row count.
+
+- Source report rows: **Record after running**
+- History rows: **Record after running**
+- SQLite aggregate SUM(part_price): **Record after running**
+- Python and SQLite versions: **Record after running**
+
+Run from the repository root:
+
+    uv run python Module06/prepare.py
+
+## Task 2 — Convert to Parquet
+
+- Parquet row count: **Record after running**
+- Parquet aggregate SUM(part_price): **Record after running**
+- SQLite/Parquet row and sum comparison: **Record PASS/FAIL**
+- SQLite database size: **Record after running**
+- Parquet file size: **Record after running**
+
+Run:
+
+    uv run python Module06/to_parquet.py
+
+The row count and aggregate sum are useful checks that both engines are processing the same logical dataset. They are not a cryptographic proof that every row is identical.
+
+## Task 3 — Compare analytical queries
+
+The benchmark warms both engines, alternates their execution order, verifies result equivalence and reports the median and range.
+
+| Query | SQLite median | DuckDB median | Speed-up |
 |---|---:|---:|---:|
-| Dashboard | 2746.5 ms | 26.2 ms | 104.9x |
-| Monthly | 3740.8 ms | 56.2 ms | 66.6x |
+| Dashboard aggregation | **Add local result** | **Add local result** | **Calculate from local medians** |
+| Monthly aggregation | **Add local result** | **Add local result** | **Calculate from local medians** |
 
-DuckDB was significantly faster for both analytical queries.
-The dashboard query was about 104.9 times faster, while
-the monthly query was about 66.6 times faster.
+Run:
 
-This supports using DuckDB and Parquet for analytical
-reporting rather than running large aggregation queries
-against the operational SQLite database.
-## Task 4 — Query Plan
+    uv run python Module06/race.py
 
-DuckDB's EXPLAIN ANALYZE showed that the query scanned
-2,000,000 rows from one Parquet file across 17 row groups.
+Record the number of runs, environment, and whether both result sets matched. Do not copy timing values from another computer.
 
-The projection operator kept only four required columns:
-machine_id, site, technician, and part_price.
+## Task 4 — Read the plans
 
-The HASH_GROUP_BY operator grouped the data and produced
-350 result rows while calculating SUM(part_price).
+Run:
 
-SQLite's query plan showed a full table scan and a
-temporary B-tree for GROUP BY.
+    uv run python Module06/plan.py
 
-This illustrates how DuckDB scans columnar Parquet data
-and performs analytical aggregation, while SQLite uses
-a temporary structure for grouping.
-## Task 5 — Boundary
+- DuckDB operator that processes the Parquet scan: **Describe the local EXPLAIN ANALYZE output**
+- Rows read by the scan: **Record**
+- Operator responsible for grouping: **Record**
+- SQLite access plan and temporary structures: **Record**
+- What the plan explains about the timing difference: **Write after inspecting the output**
 
-N = 1,000
+## Task 5 — Measure the OLTP boundary
 
-| Operation | SQLite | DuckDB (executemany) |
+Run:
+
+    uv run python Module06/boundary.py
+    uv run python Module06/single_write.py
+
+Record the medians and ranges from your own run:
+
+| Operation | SQLite | DuckDB |
 |---|---:|---:|
-| Inserts | 1.1 ms | 442.9 ms |
-| Point lookups | 1.1 ms | 646.8 ms |
+| Single-row inserts | **Add** | **Add** |
+| Point lookups | **Add** | **Add** |
+| Batched inserts (executemany) | **Add** | **Add** |
 
-DuckDB executemany improved insertion time compared with
-single-row inserts, but SQLite remained much faster for
-small row-oriented operations. DuckDB is designed for large
-analytical workloads, while SQLite is better suited to
-frequent small inserts and point lookups.
-## Task 6 — Decide
+The first script compares single-row writes and point lookups. The second isolates row-by-row versus batched insertion. Keep the two experiments distinct when interpreting the results.
 
-Decision:
-- Keep operational writes and point lookups in SQLite.
-- Move large analytical reporting queries to Parquet and DuckDB.
-- Refresh the Parquet report from SQLite using the refresh script.
+## Compression extension
 
-Evidence:
-- Dashboard query: SQLite 2746.5 ms, DuckDB 26.2 ms (104.9x faster).
-- Monthly query: SQLite 3740.8 ms, DuckDB 56.2 ms (66.6x faster).
-- Parquet size: 2.33 MB with Snappy; 1.38 MB with Zstd.
-- Zstd saves approximately 0.94 MB (40.3%).
+Run:
 
-Boundary:
-SQLite remains the better choice for frequent inserts and point lookups.
-DuckDB is intended for analytical scans, not row-by-row operational work.
+    uv run python Module06/compress.py
 
-Refresh risk:
-If the Parquet copy becomes stale, reports may show outdated data.
-The refresh process should run regularly and its success should be monitored.
-## Task 7 — Refresh and idempotence
+- Source Parquet size: **Add**
+- Zstandard Parquet size: **Add**
+- Percentage reduction: **Add**
+- Row count and aggregate sum preserved: **Record PASS/FAIL**
 
-First run:
+## Task 6 — Decision and freshness
 
-```text
-rows=2000000 checksum=21000000.00 parquet_mb=2.47 elapsed_ms=6069.3
-SQLite: rows=2000000, checksum=21000000.00 | Parquet: rows=2000000, checksum=21000000.00
-CHECK OK
+The provisional architecture is SQLite for operational writes and point lookups, with a Parquet copy queried by DuckDB for large analytical scans. This choice must be defended using the local results above and the actual freshness requirement.
 
-Second run: 
+The refresh script can rebuild the Parquet file from the SQLite history. Its --check option compares row count and rounded SUM(part_price); it cannot detect every possible row-level corruption and does not prove freshness.
 
-rows=2000000 checksum=21000000.00 parquet_mb=2.47 elapsed_ms=5847.4
-SQLite: rows=2000000, checksum=21000000.00 | Parquet: rows=2000000, checksum=21000000.00
-CHECK OK
+## Refresh reproducibility
+
+Run twice:
+
+    uv run python Module06/refresh.py --check
+    uv run python Module06/refresh.py --check
+
+- First run output: **Paste actual output**
+- Second run output: **Paste actual output**
+- Did row count and aggregate sum match both times? **Record**
+- Did file size or elapsed time vary? **Explain from the local runs**
+
+## Pod discussion
+
+- Objection or question actually raised: **Not recorded yet**
+- Which result changed or confirmed the decision: **Add after the discussion**
+- What I would change if freshness had to be under five minutes: **Add own reasoning**
+
+## Course source
+
+The build, Parquet, race, plan and boundary exercises follow the [official HSBI Databases Module 6a instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md). The measured values above must come from a fresh local run.
