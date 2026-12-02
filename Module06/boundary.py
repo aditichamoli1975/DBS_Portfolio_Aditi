@@ -40,7 +40,8 @@ def run_sqlite() -> tuple[float, float]:
 
 
 def run_duckdb() -> tuple[float, float]:
-    with duckdb.connect(":memory:") as connection:
+    connection = duckdb.connect(":memory:")
+    try:
         connection.execute(
             "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text VARCHAR, value DOUBLE)"
         )
@@ -63,6 +64,8 @@ def run_duckdb() -> tuple[float, float]:
             if value != index * 1.5:
                 raise AssertionError("DuckDB point lookup returned an unexpected value.")
         lookup_ms = (time.perf_counter() - started) * 1000
+    finally:
+        connection.close()
     return insert_ms, lookup_ms
 
 
