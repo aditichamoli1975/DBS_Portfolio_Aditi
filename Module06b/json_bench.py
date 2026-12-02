@@ -1,5 +1,5 @@
 # Course example: HSBI Databases, Module 6b.
-# Source: https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules
+# Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md
 # Kept as a course exercise; the query-plan interpretation belongs in lab.md.
 """A JSON column in SQLite: store flexibly, query precisely, index deliberately."""
 import json
