@@ -8,7 +8,7 @@ SQLite and DuckDB are designed around different workload strengths. SQLite is us
 
 ## What the current implementation explores
 
-The Module 6a scripts prepare a history dataset, export it to Parquet, compare analytical queries, inspect query plans, measure a point-lookup/insert boundary and compare Snappy and Zstd compression. The refresh script checks whether the analytical copy agrees with its source using row counts and checksums.
+The Module 6a scripts prepare a history dataset, export it to Parquet, compare analytical queries, inspect query plans, measure a point-lookup/insert boundary and compare Snappy and Zstd compression. The refresh script checks whether the analytical copy agrees with its source using row counts and a rounded aggregate sum.
 
 The notes now contain placeholders rather than inherited timing figures. The revised scripts compare equivalent analytical results with interleaved runs and medians, and separately test the single-row transactional boundary. I need to reproduce those measurements locally before they can support a final recommendation.
 
