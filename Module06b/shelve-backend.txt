@@ -1,7 +1,5 @@
-# Backend detected in the assistant's Python environment
-dbm.sqlite3
-
-The shelve/dbm backend is Python-version and platform dependent. Run this locally to inspect the backend:
-python -c "import dbm; print(dbm.whichdb('Module06b/sessions'))"
-
-Do not treat this backend result or benchmark timing as your own machine's evidence; record your local output for the final submission.
+# Local backend not yet recorded.
+# Run the benchmark first, then inspect the database created by shelve:
+# python -c "import dbm; print(dbm.whichdb('Module06b/sessions'))"
+# The result depends on the Python build and operating system.
+# Record only the value reported by your own environment.
