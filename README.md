@@ -58,3 +58,9 @@ This is my personal course portfolio. Pod and project-team contributions are ide
 ## Separate final project
 
 The WeatherSense final-project work remains in its own repository and is linked from [Module07](Module07/README.md). It is not merged into the technical module folders here.
+
+
+## Completion support for Modules 1–6b
+
+- [Portfolio completion run sheet](PORTFOLIO_COMPLETION_RUN_SHEET.md) — a practical checklist for local verification and evidence capture.
+- [Module-specific AI critical-review prompts](docs/AI_PROMPT_BANK.md) — suggested prompts with independent verification steps; these are not presented as prompts already used.
