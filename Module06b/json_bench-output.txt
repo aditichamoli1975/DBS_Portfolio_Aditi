@@ -1,16 +1,4 @@
-# Output captured by running json_bench.py in the assistant's Python environment.
-# This is a reproducibility example, not a measurement from the user's computer.
--- a path behaves like a column (first five rows)
-('cnc-01', 'Siemens')
-('cnc-02', 'Fanuc')
-('molder-07', 'Arburg')
-('device-0004', 'Fanuc')
-('device-0005', 'Arburg')
--- an object becomes rows
-('cnc-01', 'vendor', 'Siemens')
-('cnc-01', 'firmware', '4.2')
-('cnc-01', 'calibrated', '2026-01-10')
--- indexed expression plan
-[(3, 0, 0, 'SEARCH device USING INDEX ix_device_vendor (<expr>=?)')]
--- shorthand expression plan
-[(2, 0, 0, 'SCAN device')]
+# No local run has been recorded in this repository yet.
+# Run: python Module06b/json_bench.py
+# Save the complete output from your own machine here, including both query plans.
+# Do not copy the example output from another environment and label it as local.
