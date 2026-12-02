@@ -1,63 +1,97 @@
+"""Compare repeated single-row writes and point lookups in SQLite and DuckDB.
+
+This follows the Module 6a boundary exercise. Each engine gets a fresh in-memory
+table per trial; the timer excludes table creation and includes the write commit.
+"""
+import statistics
 import sqlite3
 import time
 
 import duckdb
 
-N = 1_000
+ROWS = 1_000
+TRIALS = 5
 
 
-def run_sqlite():
-    con = sqlite3.connect(":memory:")
-    con.execute("CREATE TABLE s(id INTEGER PRIMARY KEY, k TEXT, v REAL)")
-
-    t0 = time.perf_counter()
-    for i in range(N):
-        con.execute(
-            "INSERT INTO s VALUES (?, ?, ?)",
-            (i, f"k{i}", i * 1.5)
+def run_sqlite() -> tuple[float, float]:
+    with sqlite3.connect(":memory:") as connection:
+        connection.execute(
+            "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text TEXT, value REAL)"
         )
-    con.commit()
-    insert = (time.perf_counter() - t0) * 1000
+        started = time.perf_counter()
+        for index in range(ROWS):
+            connection.execute(
+                "INSERT INTO sample VALUES (?, ?, ?)",
+                (index, f"key-{index}", index * 1.5),
+            )
+        connection.commit()
+        insert_ms = (time.perf_counter() - started) * 1000
 
-    t0 = time.perf_counter()
-    for i in range(N):
-        con.execute(
-           "SELECT v FROM s WHERE id = ?", (i,)
-        ).fetchone()
-    lookup = (time.perf_counter() - t0) * 1000
+        started = time.perf_counter()
+        for index in range(ROWS):
+            value = connection.execute(
+                "SELECT value FROM sample WHERE id = ?",
+                (index,),
+            ).fetchone()[0]
+            if value != index * 1.5:
+                raise AssertionError("SQLite point lookup returned an unexpected value.")
+        lookup_ms = (time.perf_counter() - started) * 1000
+    return insert_ms, lookup_ms
 
-    con.close()
-    return insert, lookup
+
+def run_duckdb() -> tuple[float, float]:
+    with duckdb.connect(":memory:") as connection:
+        connection.execute(
+            "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text VARCHAR, value DOUBLE)"
+        )
+        connection.execute("BEGIN TRANSACTION")
+        started = time.perf_counter()
+        for index in range(ROWS):
+            connection.execute(
+                "INSERT INTO sample VALUES (?, ?, ?)",
+                (index, f"key-{index}", index * 1.5),
+            )
+        connection.execute("COMMIT")
+        insert_ms = (time.perf_counter() - started) * 1000
+
+        started = time.perf_counter()
+        for index in range(ROWS):
+            value = connection.execute(
+                "SELECT value FROM sample WHERE id = ?",
+                (index,),
+            ).fetchone()[0]
+            if value != index * 1.5:
+                raise AssertionError("DuckDB point lookup returned an unexpected value.")
+        lookup_ms = (time.perf_counter() - started) * 1000
+    return insert_ms, lookup_ms
 
 
-def run_duckdb():
-    con = duckdb.connect()
-    con.execute("CREATE TABLE s(id INTEGER PRIMARY KEY, k TEXT, v DOUBLE)")
-
-    rows = [(i, f"k{i}", i * 1.5) for i in range(N)]
-
-    t0 = time.perf_counter()
-    con.executemany(
-        "INSERT INTO s VALUES (?, ?, ?)",
-        rows
+def report(label: str, values: list[float]) -> str:
+    return (
+        f"{label}: median={statistics.median(values):.2f} ms; "
+        f"range={min(values):.2f}-{max(values):.2f} ms"
     )
-    insert = (time.perf_counter() - t0) * 1000
 
-    t0 = time.perf_counter()
-    for i in range(N):
-        con.execute(
-            "SELECT v FROM s WHERE id = ?", (i,)
-        ).fetchone()
-    lookup = (time.perf_counter() - t0) * 1000
 
-    con.close()
-    return insert, lookup
+def main() -> None:
+    sqlite_inserts, sqlite_lookups = [], []
+    duckdb_inserts, duckdb_lookups = [], []
+
+    for _ in range(TRIALS):
+        insert_ms, lookup_ms = run_sqlite()
+        sqlite_inserts.append(insert_ms)
+        sqlite_lookups.append(lookup_ms)
+
+        insert_ms, lookup_ms = run_duckdb()
+        duckdb_inserts.append(insert_ms)
+        duckdb_lookups.append(lookup_ms)
+
+    print(f"Rows per trial: {ROWS}; trials: {TRIALS}")
+    print(report("SQLite single-row inserts", sqlite_inserts))
+    print(report("DuckDB single-row inserts", duckdb_inserts))
+    print(report("SQLite point lookups", sqlite_lookups))
+    print(report("DuckDB point lookups", duckdb_lookups))
 
 
 if __name__ == "__main__":
-    si, sl = run_sqlite()
-    di, dl = run_duckdb()
-
-    print(f"Rows per engine: {N}")
-    print(f"inserts sqlite {si:8.1f} ms | duckdb {di:8.1f} ms")
-    print(f"lookups sqlite {sl:8.1f} ms | duckdb {dl:8.1f} ms")
+    main()
