@@ -23,29 +23,33 @@ GROUP BY machine_id, site, technician
 """
 
 
-def quoted_path(path: Path) -> str:
-    return path.as_posix().replace("'", "''")
-
-
 def main() -> None:
     for required in (PARQUET_FILE, SQLITE_FILE):
         if not required.exists():
             raise SystemExit(f"Required file is missing: {required}")
 
-    analytical_query = DUCKDB_QUERY.format(parquet=quoted_path(PARQUET_FILE))
-    with duckdb.connect(":memory:") as analytical:
+    parquet_path = PARQUET_FILE.as_posix().replace("'", "''")
+    analytical_query = DUCKDB_QUERY.format(parquet=parquet_path)
+
+    analytical = duckdb.connect(":memory:")
+    try:
         print("DuckDB EXPLAIN ANALYZE (executes the analytical query):")
         plan = analytical.execute(
             "EXPLAIN ANALYZE " + analytical_query
         ).fetchone()[1]
         print(plan)
+    finally:
+        analytical.close()
 
-    with sqlite3.connect(SQLITE_FILE) as operational:
+    operational = sqlite3.connect(SQLITE_FILE)
+    try:
         print("\nSQLite EXPLAIN QUERY PLAN (describes the access strategy):")
         for row in operational.execute(
             "EXPLAIN QUERY PLAN " + SQLITE_QUERY
         ):
             print(row)
+    finally:
+        operational.close()
 
 
 if __name__ == "__main__":
