@@ -29,7 +29,7 @@ Run deliberately failing SQL statements separately in the sqlite3 shell so each 
 
 ## Task 2 — CSV ingestion
 
-[ingest.py](ingest.py) loads [readings.csv](readings.csv) using bound values and an UPSERT on (sensor_id, ts). Run it twice and compare the total row count and number of distinct sensor/time keys.
+[ingest.py](ingest.py) loads the four-row synthetic teaching fixture in [readings.csv](readings.csv) using bound values and an UPSERT on (sensor_id, ts). These are test records, not measurements from physical sensors. Run it twice and compare the total row count and number of distinct sensor/time keys.
 
 [task2_results.txt](task2_results.txt) is a placeholder for the output from those two local runs. [upsert_demo.py](upsert_demo.py) is a separate, optional status-table example; it is not evidence that the CSV ingestion task has been completed.
 
