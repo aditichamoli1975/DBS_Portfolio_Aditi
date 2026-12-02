@@ -1,3 +1,6 @@
+# Course example: HSBI Databases, Module 6b.
+# Source: https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules
+# Kept as the assigned benchmark; record your own timings and backend separately.
 """Compare the same key-value access pattern in shelve and SQLite."""
 import shelve
 import sqlite3
