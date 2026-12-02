@@ -20,6 +20,7 @@ def sqlite_trial(batch: bool) -> float:
         connection.execute(
             "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text TEXT, value REAL)"
         )
+        connection.execute("BEGIN TRANSACTION")
         started = time.perf_counter()
         if batch:
             connection.executemany("INSERT INTO sample VALUES (?, ?, ?)", DATA)
