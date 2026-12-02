@@ -25,16 +25,20 @@ COLUMNS = (
 
 
 def sqlite_metrics() -> tuple[int, float]:
-    with sqlite3.connect(SQLITE_DATABASE) as connection:
+    connection = sqlite3.connect(SQLITE_DATABASE)
+    try:
         rows, total = connection.execute("""
             SELECT COUNT(*), ROUND(SUM(part_price), 2)
             FROM report_history
         """).fetchone()
+    finally:
+        connection.close()
     return int(rows), float(total or 0.0)
 
 
 def export_source_csv(destination: Path) -> None:
-    with sqlite3.connect(SQLITE_DATABASE) as connection:
+    connection = sqlite3.connect(SQLITE_DATABASE)
+    try:
         cursor = connection.execute(
             "SELECT job_id, machine_id, site, technician, part_no, part_price, done_on "
             "FROM report_history"
@@ -44,12 +48,15 @@ def export_source_csv(destination: Path) -> None:
             writer.writerow(COLUMNS)
             while batch := cursor.fetchmany(50_000):
                 writer.writerows(batch)
+    finally:
+        connection.close()
 
 
 def build_temporary_parquet(csv_file: Path, parquet_file: Path) -> tuple[int, float]:
     csv_path = csv_file.as_posix().replace("'", "''")
     parquet_path = parquet_file.as_posix().replace("'", "''")
-    with duckdb.connect(":memory:") as connection:
+    connection = duckdb.connect(":memory:")
+    try:
         connection.execute(f"""
             COPY (
                 SELECT * FROM read_csv_auto(
@@ -63,6 +70,8 @@ def build_temporary_parquet(csv_file: Path, parquet_file: Path) -> tuple[int, fl
             SELECT COUNT(*), ROUND(SUM(part_price), 2)
             FROM read_parquet('{parquet_path}')
         """).fetchone()
+    finally:
+        connection.close()
     return int(rows), float(total or 0.0)
 
 
