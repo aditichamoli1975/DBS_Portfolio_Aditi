@@ -1,50 +1,69 @@
-"""Small reproducible SQLite writer-lock demonstration (local fallback for Task 1).
+"""Demonstrate SQLite's single-writer coordination with two local connections.
 
-This is NOT the PostgreSQL pod/server experiment. It demonstrates SQLite's
-single-writer behavior with two connections in one process.
-Run: python Module06b/concurrency_sqlite.py
+This is a local SQLite illustration of the two-writer idea in Module 6b.
+It is not a PostgreSQL test and does not reproduce a remote server or pod.
+Run from the repository root with:
+    python Module06b/concurrency_sqlite.py
 """
+from pathlib import Path
 import sqlite3
 import tempfile
-from pathlib import Path
 
-db_path = Path(tempfile.gettempdir()) / "module06b_lock_demo.db"
-if db_path.exists():
-    db_path.unlink()
 
-setup = sqlite3.connect(db_path)
-setup.execute("CREATE TABLE item(id INTEGER PRIMARY KEY, value TEXT)")
-setup.execute("INSERT INTO item VALUES (1, 'start')")
-setup.commit()
-setup.close()
+def create_demo_database(path: Path) -> None:
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "CREATE TABLE record (record_id INTEGER PRIMARY KEY, note TEXT NOT NULL)"
+        )
+        connection.execute(
+            "INSERT INTO record (record_id, note) VALUES (1, 'initial')"
+        )
 
-writer1 = sqlite3.connect(db_path, timeout=0.2)
-writer2 = sqlite3.connect(db_path, timeout=0.2)
 
-try:
-    writer1.execute("BEGIN IMMEDIATE")
-    writer1.execute("UPDATE item SET value='writer-1' WHERE id=1")
-    print("writer 1: acquired write lock and updated row (not committed yet)")
+def show_writer_contention(path: Path) -> None:
+    first = sqlite3.connect(path, timeout=0.1)
+    second = sqlite3.connect(path, timeout=0.1)
 
     try:
-        writer2.execute("BEGIN IMMEDIATE")
-        writer2.execute("UPDATE item SET value='writer-2' WHERE id=1")
-        writer2.commit()
-        print("writer 2: unexpectedly acquired lock")
-    except sqlite3.OperationalError as exc:
-        print(f"writer 2: blocked/rejected while writer 1 holds lock: {exc}")
-        writer2.rollback()
+        first.execute("BEGIN IMMEDIATE")
+        first.execute(
+            "UPDATE record SET note = ? WHERE record_id = 1",
+            ("written by connection one",),
+        )
+        print("connection one: write transaction is open")
 
-    writer1.commit()
-    print("writer 1: committed")
+        try:
+            second.execute("BEGIN IMMEDIATE")
+            second.execute(
+                "UPDATE record SET note = ? WHERE record_id = 1",
+                ("written by connection two",),
+            )
+        except sqlite3.OperationalError as error:
+            print(f"connection two: could not start competing write ({error})")
+            second.rollback()
+        else:
+            second.commit()
+            print("connection two: acquired the write transaction")
 
-    check = sqlite3.connect(db_path)
-    print("final row:", check.execute("SELECT * FROM item").fetchone())
-    check.close()
-finally:
-    writer1.close()
-    writer2.close()
-    try:
-        db_path.unlink()
-    except FileNotFoundError:
-        pass
+        first.commit()
+        print("connection one: committed")
+
+        with sqlite3.connect(path) as check:
+            final_note = check.execute(
+                "SELECT note FROM record WHERE record_id = 1"
+            ).fetchone()[0]
+        print(f"stored value after the transactions: {final_note}")
+    finally:
+        first.close()
+        second.close()
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory(prefix="module06b-") as folder:
+        database_path = Path(folder) / "writer-contention.sqlite"
+        create_demo_database(database_path)
+        show_writer_contention(database_path)
+
+
+if __name__ == "__main__":
+    main()
