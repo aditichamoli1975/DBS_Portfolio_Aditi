@@ -1,87 +1,62 @@
-# Module 4 — Data Integrity, Constraints and Edge Triggers
+# Module 4 — Integrity Rules, Replay-Safe Ingestion and Triggers
 
-This module uses an industrial sensor database to demonstrate that data rules should be enforced where the data is stored. The exercises cover SQLite constraints, foreign keys, STRICT typing, generated columns, UPSERT, triggers, audit records and read-only access.
+This module uses a small industrial-sensor database to examine which rules should be enforced by the database rather than left to one application script. The central ideas are constraints, foreign-key enforcement, replay-safe ingestion, trigger side effects and the limits of access control in an embedded database.
 
-## Learning goals
+## Rebuild and run
 
-1. Use NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY and STRICT.
-2. Derive values with a generated column.
-3. Use triggers for alarms and audit history.
-4. Make ingestion idempotent with UPSERT.
-5. Explain read/write access in an embedded database and compare it with server-side permissions.
+From the repository root in PowerShell:
 
-## Rebuild and run the edge database exercise
-
-Run from the repository root in PowerShell:
-
-~~~powershell
+```powershell
 uv run python Module04/setup_db.py
 uv run python Module04/ingest.py
 uv run python Module04/ingest.py
 uv run python Module04/apply_triggers.py
 uv run python Module04/test_triggers.py
+uv run python Module04/trigger_cost.py
 uv run python Module04/task4-access.py
-uv run python Module04/setup_status_audit.py
-uv run python Module04/multi_update_test.py
-~~~
+```
 
-The setup script creates two sensors and the STRICT schema. The CSV loader uses bound parameters and UPSERT. Running it twice should not duplicate the four sensor readings because the unique sensor/timestamp index is enforced. The trigger test inserts a high-vibration row, checks the alarm record, updates that row and checks the audit record. The access script creates a health view and demonstrates a read-only connection.
+The first command recreates the edge database. The ingestion command is deliberately run twice to test the unique sensor/timestamp key and UPSERT. The trigger test then checks the alarm and audit records. The benchmark uses an in-memory fixture so that its trigger comparison does not depend on rows left in edge.db.
 
-## Task 1 — Constraint acceptance
+## Task A — Constraint acceptance
 
-- [task-a-acceptance.sql](task-a-acceptance.sql) and [task-a-followup.sql](task-a-followup.sql) contain positive and negative SQL examples.
-- [task1_results.txt](task1_results.txt) records rejection of an out-of-range value, NULL, duplicate key and invalid STRICT type.
-- [foreign_key_results.txt](foreign_key_results.txt) records the difference between foreign-key enforcement being off and on.
+- [task-a-acceptance.sql](task-a-acceptance.sql) compares permissive storage with a STRICT constrained table.
+- [task-a-followup.sql](task-a-followup.sql) explores duplicate keys, numeric overflow and the difference between a broad numeric CHECK and a domain-specific rule.
+- [task-a-acceptance-output.txt](task-a-acceptance-output.txt) is awaiting the actual local shell output.
+- [foreign_key_results.txt](foreign_key_results.txt) describes the expected connection-level foreign-key behaviour; replace it with the local commands and errors after testing.
 
-Run the SQL in the sqlite3 shell so the error messages and shell output are visible. SQLite foreign-key enforcement must be enabled on each connection.
+Run deliberately failing SQL statements separately in the sqlite3 shell so each rejection can be inspected. Foreign-key enforcement must be enabled on every connection that needs it.
 
-## Task 2 — Idempotent ingestion
+## Task 2 — CSV ingestion
 
-- [ingest.py](ingest.py) reads [readings.csv](readings.csv).
-- The unique key is (sensor_id, ts).
-- [task2_results.txt](task2_results.txt) records the two-run UPSERT test for the separate sensor-status example.
+[ingest.py](ingest.py) loads [readings.csv](readings.csv) using bound values and an UPSERT on (sensor_id, ts). Run it twice and compare the total row count and number of distinct sensor/time keys.
 
-Keep the output from your local two-run test and verify the row count after each run.
+[task2_results.txt](task2_results.txt) is a placeholder for the output from those two local runs. [upsert_demo.py](upsert_demo.py) is a separate, optional status-table example; it is not evidence that the CSV ingestion task has been completed.
 
-## Task 3 — Alarm and audit triggers
+## Task 3 — Alarm and audit behaviour
 
-- [task3-triggers.sql](task3-triggers.sql) creates the vibration alarm and reading audit triggers.
-- [test_triggers.py](test_triggers.py) asserts that a high-vibration insert creates an alarm and that an update records old and new values.
-- [trigger_cost.py](trigger_cost.py) compares a 10,000-row insert with and without the alarm trigger.
-- [task3-performance.txt](task3-performance.txt) contains a recorded timing from an earlier run.
+[task3-triggers.sql](task3-triggers.sql) defines the vibration alarm and reading-value audit triggers. [test_triggers.py](test_triggers.py) exercises both paths. [trigger_cost.py](trigger_cost.py) compares repeated 10,000-row insert trials with and without the alarm trigger and writes the local median timings to [task3-performance.txt](task3-performance.txt).
 
-A trigger adds work to the write path. The saved benchmark records 0.006617 seconds without the trigger and 0.020664 seconds with it, approximately 212.28% overhead. Rerun locally before presenting these values as current.
+[task3_results.txt](task3_results.txt) is reserved for the actual output from test_triggers.py. The older output mixed a separate status-audit example with the reading trigger test; it has been cleared to avoid confusing the two.
 
-## Task 4 — Access control
+## Task 4 — Read-only access
 
-[task4-access.py](task4-access.py) creates a machine-health view, opens the database with mode=ro and confirms that a write attempt is rejected. This is a file/connection-level control; it is not equivalent to PostgreSQL GRANT/REVOKE user management.
+[task4-access.py](task4-access.py) creates an aggregated machine-health view and opens a read-only connection. It demonstrates file/connection-level restrictions, not database-user roles or fine-grained PostgreSQL-style privileges. The interpretation is in [task4-access-notes.txt](task4-access-notes.txt).
 
-## Additional examples
+## Supplementary status-audit exercise
 
-- [trigger_demo.py](trigger_demo.py) and [multi_update_test.py](multi_update_test.py) demonstrate per-row audit behavior for status updates. Run [setup_status_audit.py](setup_status_audit.py) first; it creates an isolated status/audit schema and trigger in the generated edge.db file.
-- [upsert_demo.py](upsert_demo.py) demonstrates a status UPSERT.
-- [integrity-notes.md](integrity-notes.md) records observations.
+The status-table exercise is separate from the main reading alarm/audit schema:
 
-## Reflection
+1. Run [setup_status_audit.py](setup_status_audit.py).
+2. Run [multi_update_test.py](multi_update_test.py) to update several status rows and check that each actual status change creates an audit record.
+3. Run [trigger_demo.py](trigger_demo.py) to inspect installed trigger definitions without creating another schema.
 
-See [Reflection 4](../Reflections/ref04.md). Record the actual local output, SQLite version, trigger benchmark method, and any real peer discussion before submission.
+This supplementary fixture is not required to interpret the main reading triggers.
 
-## Why these integrity rules matter
+## Learning notes and reflection
 
-This module takes the telemetry theme one step closer to a dependable ingestion pipeline. A reading should not become trusted just because an insert statement succeeded: the database must reject invalid ranges, missing references and duplicate sensor/time combinations. The examples deliberately separate three responsibilities: schema constraints protect stored facts, UPSERT makes repeated ingestion safe, and triggers record derived alarm/audit events.
+[integrity-notes.md](integrity-notes.md) explains the constraints and their limits. [Reflection 4](../Reflections/ref04.md) should describe only tests actually run, results actually observed and discussions that really happened.
 
-My design question is: **what must remain true even if the Python loader is changed or bypassed?** Those rules belong in the database schema wherever SQLite can enforce them. The read-only demonstration is deliberately described as a file/connection boundary, not as a substitute for server database user permissions.
+## Course source
 
-
-## Integrity verification checklist
-
-Use this sequence when reviewing the exercise:
-
-- Open a fresh connection and explicitly enable foreign keys with `PRAGMA foreign_keys = ON`; SQLite does not make that setting a permanent database-file property.
-- Query `PRAGMA foreign_keys` on the same connection used for the test.
-- Test one valid insert and at least one invalid insert for each important CHECK, NOT NULL, UNIQUE and FOREIGN KEY rule.
-- Run the CSV ingestion twice and compare the key count before and after the second run. Idempotency means the second run does not create duplicate logical readings; it does not mean every column must remain unchanged if the incoming values were updated.
-- Test trigger behaviour for both INSERT and UPDATE paths, and inspect the actual alarm/audit rows rather than relying only on printed messages.
-- Keep trigger timing separate from correctness tests. Use repeated runs and identical input sizes when measuring overhead.
-
-The read-only connection example demonstrates protection through the SQLite connection/file boundary. It should not be described as user-level role-based access control: SQLite does not provide the same database-user and GRANT model as a client/server DBMS.
+The sensor schema, UPSERT pattern, alarm trigger and audit trigger follow the [official HSBI Databases Module 4 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md). Those supplied examples are identified in the relevant files. The Python helpers and supplementary checks are this portfolio's implementations.
