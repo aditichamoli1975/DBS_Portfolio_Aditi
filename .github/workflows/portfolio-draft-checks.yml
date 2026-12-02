@@ -67,8 +67,11 @@ jobs:
           uv run python Module04/setup_db.py 2>&1 | tee evidence/module-runs/04-module04-setup.txt
           uv run python Module04/ingest.py 2>&1 | tee evidence/module-runs/04-module04-ingest-first.txt
           uv run python Module04/ingest.py 2>&1 | tee evidence/module-runs/04-module04-ingest-second.txt
+          uv run python Module04/acceptance_tests.py 2>&1 | tee evidence/module-runs/04-module04-acceptance.txt
+          uv run python Module04/foreign_key_test.py 2>&1 | tee evidence/module-runs/04-module04-foreign-keys.txt
           uv run python Module04/apply_triggers.py 2>&1 | tee evidence/module-runs/04-module04-triggers.txt
           uv run python Module04/test_triggers.py 2>&1 | tee evidence/module-runs/04-module04-trigger-tests.txt
+          uv run python Module04/trigger_cost.py 2>&1 | tee evidence/module-runs/04-module04-trigger-cost.txt
           uv run python Module04/task4-access.py 2>&1 | tee evidence/module-runs/04-module04-readonly.txt
           uv run python Module04/setup_status_audit.py 2>&1 | tee evidence/module-runs/04-module04-status-audit-setup.txt
           uv run python Module04/multi_update_test.py 2>&1 | tee evidence/module-runs/04-module04-update-test.txt

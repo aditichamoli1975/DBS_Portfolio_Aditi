@@ -1,0 +1,4 @@
+# No local update benchmark has been recorded yet.
+# Run: uv run python Module05/run_lab.py
+# The script measures actual site UPDATE statements and rolls back each trial.
+# Replace this placeholder only with output you generated and reviewed locally.
