@@ -17,6 +17,7 @@ def main() -> None:
 
     source_sql = sql_path(SOURCE)
     target_sql = sql_path(TARGET)
+    TARGET.unlink(missing_ok=True)
 
     connection = duckdb.connect(":memory:")
     try:
