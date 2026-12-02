@@ -67,4 +67,4 @@ Related material: [decision record](decision-record.md), [project ticket](projec
 
 ## Course source
 
-The exercise topics and example implementations are based on the [official Module 6b course instructions](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules). The notes above explain the design implications separately; personal observations remain to be supplied from actual work.
+The exercise topics and example implementations are based on the [official Module 6b course instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). The notes above explain the design implications separately; personal observations remain to be supplied from actual work.
