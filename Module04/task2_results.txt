@@ -1,19 +1,7 @@
-Module 04 - Task 2: UPSERT
-==========================
-
-The UPSERT script was executed twice.
-
-First execution:
-Current records:
-(1, 'normal', '2026-11-11 10:00:00')
-
-Second execution:
-Current records:
-(1, 'normal', '2026-11-11 10:00:00')
-
-Final row count:
-Total sensor_status rows: 1
-
-Conclusion:
-Running the UPSERT statement twice did not create a duplicate row.
-The ON CONFLICT clause updated the existing record.
+# No local two-run CSV ingestion output has been recorded yet.
+# Run Module04/setup_db.py, then Module04/ingest.py twice.
+# Record processed CSV rows, total reading rows and distinct sensor/time keys
+# after each run. The second run should not increase the number of logical keys.
+#
+# upsert_demo.py is a separate optional sensor-status example; it is not a
+# substitute for testing the readings.csv ingestion path.
