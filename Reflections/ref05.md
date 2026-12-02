@@ -1,6 +1,6 @@
 # Reflection 5 — Normalization and Denormalization
 
-> **Personal draft for Aditi to review.** The numbers in the existing result files are historical repository outputs. They are not represented here as measurements from my own current computer; I need to rerun the experiment and update the evidence.
+> **Personal draft for Aditi to review.** The result files are now placeholders because the previous measurements were not verified on this computer. I need to run the experiment locally and add the actual evidence.
 
 ## What I take from this module
 
