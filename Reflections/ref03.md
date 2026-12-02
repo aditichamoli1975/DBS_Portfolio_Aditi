@@ -12,7 +12,7 @@ The dashboard task combines joins, aggregation, distinct counting and date filte
 
 The saved Module 3 output lists four cities, 500 distinct customers in each, and a revenue ranking. Its recorded plan includes a scan of the order-line table, primary-key lookups for related tables, and temporary B-trees for grouping, distinct counting and sorting. These are useful observations to reproduce and explain.
 
-The benchmark script compares cumulative index configurations, so later timings include indexes added earlier. A separate single-day lookup gives a more focused comparison for the date index. I should not attribute a cumulative timing change to one index in isolation.
+The revised benchmark script resets candidate indexes between configurations, so each timing corresponds to one isolated index choice. A separate single-day lookup measures the date index with repeated batches. I still need to run both scripts locally before drawing a conclusion from their timings.
 
 ## What I still need to demonstrate
 
