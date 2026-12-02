@@ -1,20 +1,29 @@
-"""Run the equivalent dashboard aggregation against the local SQLite history DB."""
+"""Run the same dashboard aggregation against the SQLite history database."""
 from pathlib import Path
 import sqlite3
 
-here = Path(__file__).parent
-db_path = here / "history.db"
-if not db_path.exists():
-    raise SystemExit(f"Missing database: {db_path}. Run the Module06 preparation pipeline first.")
-
-con = sqlite3.connect(db_path)
-query = """
-SELECT machine_id, site, technician, SUM(part_price) AS cost
+DATABASE = Path(__file__).with_name("history.db")
+QUERY = """
+SELECT machine_id, site, technician, SUM(part_price) AS total_cost
 FROM report_history
 WHERE done_on >= '2026-01-01'
 GROUP BY machine_id, site, technician
-ORDER BY machine_id
+ORDER BY machine_id, site, technician
 """
-for row in con.execute(query):
-    print(row)
-con.close()
+
+
+def main() -> None:
+    if not DATABASE.exists():
+        raise SystemExit("history.db is missing; run Module06/prepare.py first.")
+
+    with sqlite3.connect(DATABASE) as connection:
+        rows = connection.execute(QUERY).fetchall()
+
+    print(f"Source: {DATABASE.name}")
+    print(f"Grouped rows: {len(rows)}")
+    for row in rows:
+        print(row)
+
+
+if __name__ == "__main__":
+    main()
