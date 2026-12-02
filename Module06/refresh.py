@@ -1,5 +1,8 @@
 """Refresh the Parquet reporting copy from SQLite and optionally verify it.
 
+# Optional refresh exercise specified by the official Module 6a instructions.
+# Course source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
+
 Run from the repository root:
     uv run python Module06/refresh.py --check
 
