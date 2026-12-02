@@ -17,6 +17,7 @@ def run_sqlite() -> tuple[float, float]:
         connection.execute(
             "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text TEXT, value REAL)"
         )
+        connection.execute("BEGIN TRANSACTION")
         started = time.perf_counter()
         for index in range(ROWS):
             connection.execute(
