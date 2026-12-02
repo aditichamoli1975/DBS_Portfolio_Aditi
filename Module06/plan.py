@@ -1,3 +1,5 @@
+# Plan inspection follows the official Module 6a query-plan task.
+# Course source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
 """Inspect the DuckDB Parquet plan and the equivalent SQLite access plan."""
 from pathlib import Path
 import sqlite3
