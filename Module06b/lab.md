@@ -1,53 +1,70 @@
-# Module 06b — Lab Evidence
+# Module 6b — Experiment Notes
 
-This lab file contains the analysis supported by the repository's benchmark outputs. The shared PostgreSQL/pod experiment is left as a short personal observation because it must reflect what happened in your session.
+These notes distinguish the behaviour demonstrated by the supplied scripts from observations that must come from the actual class session or a local run. A script's expected output is not recorded here as a personal observation.
 
-## Task 1 — The Boundary
+## 1. Shared database and concurrency
 
-### Connection and query — fill from your class session
-- Server/database connection tested (do not include credentials): **TODO**
-- Query result / inserted row: **TODO**
+### Course-server activity
 
-### Concurrency
-- Two-writer test or SQLite fallback used: **SQLite fallback script provided in concurrency_sqlite.py; run it locally if you did not observe the instructor demo.**
-- What happened to writer 1: **Expected in the fallback: writer 1 holds BEGIN IMMEDIATE and completes its update after commit.**
-- What happened to writer 2: **Expected in the fallback: writer 2 gets a database is locked error while writer 1 holds the write lock.**
-- Result / observed lock or wait: **This describes SQLite's reproducible fallback, not a claim that you personally ran the PostgreSQL pod test. Add your actual server observation above if you did it.**
+Complete this section only from the session or an authorised course environment.
 
-### Three observations (based on the course task's local-vs-remote comparison)
-1. **Easier with the server:** multiple clients can connect to one shared database without passing around a database file.
-2. **Harder with the server:** connection setup, credentials, network latency, and server operations are now part of the system.
-3. **New failure mode:** a network/server outage prevents every client from reaching the shared database; local embedded SQLite does not depend on a separate database server.
+- Database/server used (no hostnames, usernames or credentials): **Not recorded yet**
+- Query or write attempted: **Not recorded yet**
+- Result returned: **Not recorded yet**
+- Concurrency behaviour actually observed: **Not recorded yet**
+- If the activity was unavailable, explain what prevented it: **Not recorded yet**
 
-## Task 2 — The Shape
+### Local SQLite demonstration
 
-### JSON query plans
-The benchmark output is linked in [json_bench-output.txt](json_bench-output.txt).
+[concurrency_sqlite.py](concurrency_sqlite.py) is a separate local exercise. It opens two SQLite connections, starts a write transaction on the first connection, and then attempts a competing write from the second. With the configured short timeout, the second writer is expected to receive a lock-related error before the first transaction commits.
 
-- Indexed expression: SEARCH device USING INDEX ix_device_vendor (<expr>=?)
-- Alternate ->> expression: SCAN device
+This illustrates SQLite's single-writer coordination for this test. It does not measure PostgreSQL, a remote database, network latency, or the behaviour of the course server. After running the script, replace this note with the exact output and environment if the local result is used as evidence.
 
-**Why does ->> lose the expression index?**  
-SQLite expression indexes are matched to the query expression; json_extract(meta, '$.vendor') and meta ->> 'vendor' are not the same expression, so the index is not selected.
+## 2. JSON values and expression indexes
 
-### JSON vs. key-value vs. relational
-- **JSON metadata buys:** optional vendor fields can evolve without adding a new table column; metadata stays beside the relational machine row.
-- **JSON metadata costs:** weaker per-field typing and joins; an expression index only helps the matching path/expression.
-- **Key-value session lookup buys:** direct get/set by one session key with a simple access pattern.
-- **Key-value session lookup costs:** not naturally suited to SQL aggregations or querying across session values.
-- **Why this differs from a relational table:** relational tables have declared columns and are better for joins/constraints across structured attributes; JSON is a flexible document inside a relational row, while key-value storage centers on exact-key access.
+The generated device table keeps a small set of stable relational attributes in columns and stores optional vendor metadata as JSON. The script creates an expression index for:
 
-### Key-value benchmark
-Reference run: [kv-compare-output.txt](kv-compare-output.txt). These timings are from a separate environment and are not your local measurement.
+```sql
+json_extract(meta, '$.vendor')
+```
 
-- shelve: set 3.809 s; get 0.095 s
-- SQLite: set 0.030 s; get 0.085 s
-- Backend note: [shelve-backend.txt](shelve-backend.txt) reports dbm.sqlite3 for that environment.
+It then compares a lookup using that expression with one using SQLite's `->>` operator. The reference plan in [json_bench-output.txt](json_bench-output.txt) shows an indexed search for the first expression and a table scan for the alternate expression.
 
-**Choice:** For a dashboard that only reads/writes a session by exact key, a key-value store is a natural fit. For this course's workload, I would choose SQLite if I also need cross-session queries, constraints, or transactions; the sample timings show SQLite's bulk set was faster in that environment, while get times were close.
+The lesson is not that one spelling is universally faster. SQLite matches an expression index to the expression used in the query; a logically related expression is not guaranteed to match the index definition. I should retain the two plans from my own run and confirm the SQLite version before treating the reference plan as local evidence.
 
-**One thing SQLite can do that shelve cannot conveniently do:** query across all sessions, e.g. count users whose saved filter is city 2, using SQL.
+## 3. Key-value access compared with SQLite
 
-## Task 3 — The Decision
+[kv_compare.py](kv_compare.py) performs 20,000 writes and 20,000 reads using `shelve`, then repeats a comparable access pattern with a SQLite table. The checked-in [timing output](kv-compare-output.txt) is an example from a separate environment, not a measurement from this computer. The [backend note](shelve-backend.txt) is environment-specific too.
 
-See the completed [decision-record.md](decision-record.md). The operational/analytical split is backed by Module 06a measurements; the remaining personal pod-defense fields are marked there.
+For the local run, record:
+
+| Item | Local observation |
+|---|---|
+| Operating system and Python version | **Add after running** |
+| `shelve` backend reported by `dbm.whichdb` | **Add after running** |
+| `shelve` write and read times | **Add after running** |
+| SQLite write and read times | **Add after running** |
+| Repeat count / unusual behaviour | **Add after running** |
+
+The benchmark uses a narrow exact-key workload. A key-value interface makes direct lookup straightforward; a relational table offers SQL filtering, joins, constraints and transactions over the stored values. A fair choice depends on the operations the application actually needs, not just the fastest number in one run.
+
+## 4. Design implications
+
+- JSON is useful when optional attributes vary but should remain beside a relational entity. Its trade-offs include weaker per-attribute relational constraints and expression-specific indexing.
+- A key-value store is a natural candidate when the dominant operation is retrieving or replacing one value by its key. It is less suitable when the application needs flexible queries across values.
+- A relational database is preferable when relationships, constraints, transactions and ad hoc queries are central requirements.
+- A server database can coordinate access by multiple clients, but adds network, credential, availability and operational dependencies. Those costs should be assessed using the actual server exercise, not inferred from the SQLite demonstration.
+
+## 5. Evidence still to add
+
+- [ ] Actual course-server query and concurrency observation, or a truthful note that it was not completed.
+- [ ] Local JSON query plans and the environment used.
+- [ ] Local key-value/SQLite timings and detected `shelve` backend.
+- [ ] Pod defence question, response and any change to the design.
+- [ ] Link to the real project ticket and the reason its storage choice fits.
+
+Related material: [decision record](decision-record.md), [project ticket](project-ticket.md), and [Module 6b reflection](../Reflections/ref06b.md).
+
+## Course source
+
+The exercise topics and example implementations are based on the [official Module 6b course instructions](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules). The notes above explain the design implications separately; personal observations remain to be supplied from actual work.
