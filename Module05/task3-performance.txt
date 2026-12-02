@@ -1,14 +1,4 @@
-Report rows: 200000
-Normalized query average: 121.876 ms
-Denormalized query average: 88.979 ms
-
-Normalized query plan:
-(11, 0, 216, 'SCAN jp')
-(13, 0, 47, 'SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)')
-(18, 0, 45, 'SEARCH j USING INTEGER PRIMARY KEY (rowid=?)')
-(26, 0, 47, 'SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)')
-(31, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
-
-Denormalized query plan:
-(7, 0, 204, 'SEARCH report_jobpart USING INDEX ix_report_done_on (done_on>?)')
-(16, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+# No fresh local SQLite benchmark has been recorded yet.
+# Run: uv run python Module05/benchmark.py
+# The script checks result equivalence and writes the query samples and plans here.
+# Record the local Python/SQLite versions; do not substitute another environment's timings.
