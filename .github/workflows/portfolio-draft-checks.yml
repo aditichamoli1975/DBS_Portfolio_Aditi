@@ -2,7 +2,7 @@ name: Portfolio checks
 
 on:
   push:
-    branches: [main, portfolio-completion-draft]
+    branches: [main, portfolio-completion-draft, review/module-06b-independent-evidence]
   workflow_dispatch:
 
 jobs:
