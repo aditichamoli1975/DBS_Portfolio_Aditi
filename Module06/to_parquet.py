@@ -11,6 +11,7 @@ parquet = here / "report_history.parquet"
 csv_sql = csv_path.as_posix().replace("'", "''")
 parquet_sql = parquet.as_posix().replace("'", "''")
 
+parquet.unlink(missing_ok=True)
 con = duckdb.connect()
 
 con.execute(f"""
