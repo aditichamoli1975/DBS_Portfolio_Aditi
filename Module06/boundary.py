@@ -1,3 +1,5 @@
+# Portfolio implementation of the official Module 6a insert/lookup boundary exercise.
+# Course source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md
 """Compare repeated single-row writes and point lookups in SQLite and DuckDB.
 
 This follows the Module 6a boundary exercise. Each engine gets a fresh in-memory
