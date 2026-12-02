@@ -1,15 +1,10 @@
---- A: one table, NULLs for non-applicable columns
-machine_id  serial_no  machine_type      spindle_rpm  clamp_force_kn
-----------  ---------  ----------------  -----------  --------------
-1           SN-88120   CNC_MILL          12000        NULL          
-2           SN-77001   INJECTION_MOLDER  NULL         5000          
-
---- B: supertype joined to subtype
-machine_id  serial_no  spindle_rpm  clamp_force_kn
-----------  ---------  -----------  --------------
-2           SN-77001   NULL         5000          
-1           SN-88120   12000        NULL          
-
---- B: try to make machine 1 ALSO a molder (must fail)
-Error: FOREIGN KEY constraint failed
-
+# No fresh local output has been recorded for the revised EER exercise.
+# Run task4_inheritance.sql in the sqlite3 shell.
+# Record:
+# 1. The two rows accepted by the single-table design.
+# 2. The supertype/subtype join result.
+# 3. The expected rejection when a CNC machine is inserted into the molder subtype.
+# 4. The incomplete supertype row detected by the final completeness query.
+#
+# Important interpretation: Option B enforces disjoint subtype/type compatibility,
+# but the schema shown does not enforce total (complete) participation by itself.
