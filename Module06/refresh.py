@@ -11,6 +11,7 @@ useful consistency check, not a cryptographic checksum or a freshness proof.
 """
 import argparse
 import csv
+import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -114,8 +115,7 @@ def main() -> int:
             print(f"elapsed_ms={elapsed:.1f}; existing Parquet file was not replaced")
             return 1
 
-        PARQUET_TARGET.unlink(missing_ok=True)
-        parquet_file.replace(PARQUET_TARGET)
+        os.replace(parquet_file, PARQUET_TARGET)
 
     elapsed = (time.perf_counter() - started) * 1000
     size_mb = PARQUET_TARGET.stat().st_size / 1_000_000
