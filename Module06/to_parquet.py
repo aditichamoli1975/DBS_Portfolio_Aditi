@@ -34,3 +34,6 @@ print("parquet MB  :", round(parquet.stat().st_size / 1e6, 2))
 print("parquet sum :", con.execute(
     f"SELECT ROUND(SUM(part_price), 2) FROM read_parquet('{parquet}')"
 ).fetchone()[0])
+
+# Release the database handle after the export has completed.
+con.close()
