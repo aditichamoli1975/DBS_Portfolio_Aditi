@@ -1,38 +1,6 @@
-Module 04 - Task 1: Constraint Rejections
-=========================================
-
-1. CHECK constraint
-Attempt: Insert temperature = 9000
-Result: Rejected
-Error: CHECK constraint failed:
-temperature BETWEEN -50 AND 150
-
-2. NOT NULL constraint
-Attempt: Insert temperature = NULL
-Result: Rejected
-Error: NOT NULL constraint failed:
-sensor_constrained.temperature
-
-3. PRIMARY KEY constraint
-Attempt: Insert duplicate sensor_id = 1
-Result: Rejected
-Error: UNIQUE constraint failed:
-sensor_constrained.sensor_id
-
-4. STRICT table constraint
-Attempt: Insert text value 'hot' into REAL column
-Result: Rejected
-Error: cannot store TEXT value in REAL column
-sensor_constrained.temperature
-
-5. STRICT type conversion
-Attempt: Insert text value '42' into REAL column
-Result: Accepted
-Stored value: 42.0
-Storage type: real
-
-Conclusion:
-The database rejected invalid values through CHECK,
-NOT NULL, PRIMARY KEY and STRICT constraints.
-The STRICT table also accepted numeric text that could
-be converted into a REAL value.
+# This file previously contained output from a separate temperature-table example.
+# It is not the result of the current sensor/reading schema in setup.sql.
+#
+# Current Module 4 constraint evidence belongs in task-a-acceptance-output.txt.
+# Regenerate it by running task-a-acceptance.sql locally and recording the
+# actual accepted rows, rejected statements and SQLite error messages.
