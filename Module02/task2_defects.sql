@@ -1,30 +1,52 @@
--- Task 2: prove the integrity defects with queries
+-- Module 2, Task 2: query the defects in the legacy schema.
+-- Run in sqlite3 because this file uses shell dot-commands.
 .headers on
 .mode column
 .timer on
 
-.print '--- Defect 1: orphan maintenance jobs (machine_name not in machine)'
-SELECT m.job_id, m.machine_name
-FROM maint_job m
-LEFT JOIN machine x ON m.machine_name = x.machine_name
-WHERE x.machine_name IS NULL;
+.print 'Orphan jobs: machine names with no matching machine row'
+SELECT
+    job.job_id,
+    job.machine_name
+FROM maint_job AS job
+LEFT JOIN machine
+    ON machine.machine_name = job.machine_name
+WHERE machine.machine_name IS NULL
+ORDER BY job.job_id;
 
-.print '--- Defect 2: duplicate natural keys in part'
-SELECT part_no, COUNT(*) AS copies
-FROM part GROUP BY part_no HAVING COUNT(*) > 1;
+.print 'Repeated part numbers: a natural key is not protected'
+SELECT part_no, COUNT(*) AS occurrences
+FROM part
+GROUP BY part_no
+HAVING COUNT(*) > 1
+ORDER BY part_no;
 
-.print '--- Defect 3: unit_price stored as text (text ordering, not money)'
-SELECT part_no, unit_price FROM part WHERE unit_price < '15';
-.print '    ^ P-1003 costs 9.90 (< 15) but is missing, because ''9.90'' > ''15'' as text'
-.print '--- Same query done right (numeric cast):'
-SELECT part_no, unit_price FROM part WHERE CAST(unit_price AS REAL) < 15;
+.print 'Text comparison: values are ordered as strings'
+SELECT part_no, unit_price
+FROM part
+WHERE unit_price < '15'
+ORDER BY part_no;
 
-.print '--- Defect 4: installed dates that are not dates'
-SELECT machine_name, installed FROM machine
-WHERE installed NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]';
+.print 'Numeric comparison: cast the stored text before comparing'
+SELECT part_no, unit_price
+FROM part
+WHERE CAST(unit_price AS REAL) < 15
+ORDER BY part_no;
 
-.print '--- Defect 5: the m:n list only joins when it holds exactly one part'
-SELECT j.job_id, p.description
-FROM maint_job j
-JOIN part p ON p.part_no = j.parts_used;
-.print '    ^ job 1 (P-1001,P-1002) silently disappears; job 4 (NULL) too'
+.print 'Installation values that do not match the YYYY-MM-DD pattern'
+SELECT machine_name, installed
+FROM machine
+WHERE installed NOT GLOB
+    '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]';
+
+.print 'A comma-separated list is not a relational many-to-many link'
+SELECT
+    job.job_id,
+    job.parts_used,
+    part.description
+FROM maint_job AS job
+JOIN part
+    ON part.part_no = job.parts_used
+ORDER BY job.job_id;
+
+.print 'The final join only matches rows where parts_used contains one part number exactly.'
