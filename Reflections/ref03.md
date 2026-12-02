@@ -29,3 +29,9 @@ I need to rebuild the warehouse, rerun the dashboard query and inspect its plan.
 ## Next step
 
 Use [Module 3](../Module03/README.md) to rebuild the dataset, rerun the dashboard and benchmarks, and complete the [LLM review record](../Module03/llm-review.md).
+
+## What I can improve next
+
+I can improve the quality of the query review by writing down the expected output grain before looking at the result, checking join cardinalities before aggregation, and testing date boundaries and NULL cases. For performance claims, I should preserve individual timings, report the median and explain the cumulative index setup so that I do not attribute an effect to the wrong index. I should also compare the safe parameterized query with the vulnerable construction and explain why values can be bound but SQL identifiers need an allow-list.
+
+*Suggested critical-review prompt:* [Module 3 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-3--sql-review-query-plans-and-injection).
