@@ -16,8 +16,11 @@ def main() -> None:
     if not DATABASE.exists():
         raise SystemExit("history.db is missing; run Module06/prepare.py first.")
 
-    with sqlite3.connect(DATABASE) as connection:
+    connection = sqlite3.connect(DATABASE)
+    try:
         rows = connection.execute(QUERY).fetchall()
+    finally:
+        connection.close()
 
     print(f"Source: {DATABASE.name}")
     print(f"Grouped rows: {len(rows)}")
