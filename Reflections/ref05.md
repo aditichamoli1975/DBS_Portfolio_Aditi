@@ -33,3 +33,9 @@ I need to rebuild the dataset from scratch, verify the functional dependencies a
 ## Next step
 
 Run the Module 5 pipeline with uv run python Module05/run_lab.py, inspect each generated result file, and revise the [recommendation memo](../Module05/recommendation-memo.md) to match the results.
+
+## What I can improve next
+
+I can make the normalization argument more rigorous by stating the functional dependencies and candidate keys explicitly, then showing which anomalies the decomposition removes. Before comparing speed, I should verify that both query versions return exactly the same result. I can improve the benchmark by recording repeated measurements, medians, storage and write costs under a stated environment. Finally, the recommendation should include the operational cost of refreshing the denormalized projection and the risk of stale data—not just the fastest read time.
+
+*Suggested critical-review prompt:* [Module 5 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-5--normalization-and-benchmark-method).
