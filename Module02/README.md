@@ -95,12 +95,10 @@ This task explores EER generalization by specializing the Machine entity into tw
 - CNC Mill
 - Injection Molder
 
-Two alternative relational database designs are implemented and compared:
+Two alternative relational designs are compared:
 
-1. Single-table approach using a discriminator column and CHECK constraints.
-2. Supertype/subtype approach using shared primary keys and foreign keys.
-
-The implementation demonstrates disjoint specialization, subtype-specific constraints, and the advantages and disadvantages of both approaches.
+1. A single relation uses a discriminator and a CHECK constraint to enforce a complete, disjoint choice of subtype.
+2. A supertype plus subtype relations uses composite foreign keys to enforce type compatibility. The SQL also demonstrates that this design does not, by itself, prevent a supertype row from having no subtype row; a completeness check is therefore required at the application/transaction boundary.
 
 **Task 4 Files:**
 
@@ -154,7 +152,7 @@ erDiagram
 ```
 
 
-**Diagram source:** [er_diagram.mmd](er_diagram.mmd)
+**Diagram source:** [er_diagram.mmd](er_diagram.mmd). The entity set and intended relationships are reconstructed from the course's legacy-schema exercise.
 
 ---
 
@@ -182,3 +180,7 @@ When evaluating the repaired schema, review the application and database layers 
 - A valid application object is not proof that the database rejects invalid direct SQL. Include at least one negative database-level test for each important constraint.
 
 Keep the ER model, Python validation rules, SQLAlchemy metadata and generated DDL aligned. If one changes, update the others and rerun the contract tests. Record any intentional difference explicitly.
+
+## Course source and evidence status
+
+The legacy database, ER audit, cardinality, defect and EER tasks are based on the [official HSBI Databases Module 2 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/02-data-contracts-and-legacy-schemas.md). The saved SQL outputs are deterministic fixture references until rerun locally. Personal study-log entries and pod discussion must describe activities that actually happened.
