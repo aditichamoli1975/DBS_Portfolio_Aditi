@@ -59,7 +59,7 @@ This is an additional submission checklist. It does not replace existing module 
 ## Module 6a — DuckDB and Parquet analytics
 
 - [ ] Run preparation and Parquet export.
-- [ ] Verify source/export row counts and checksums.
+- [ ] Verify source/export row counts and the documented aggregate checks; do not describe an aggregate sum as a checksum.
 - [ ] Rerun the SQLite/DuckDB analytical comparison and report repeated timings, median, and spread.
 - [ ] Inspect and explain the relevant DuckDB `EXPLAIN ANALYZE` operator.
 - [ ] Rerun boundary and compression comparisons; record file sizes and codec.
