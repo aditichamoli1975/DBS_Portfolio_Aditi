@@ -27,41 +27,37 @@ There is no written examination. The portfolio is the technical project report, 
 
 ### Module 1 — Introduction and Local-First Foundations
 
-**Available in this branch:** personal Module 1 overview; Python 3.14 pin; project dependency declaration; environment-check script; first SQLite database; deterministic campus telemetry generator; CSV loader; shell walkthrough; SQL Island progress record; rolling-average SQL; story-seed worksheet; AI-verification worksheet; and a telemetry run-record template.
+**Available in this branch:** personal Module 1 overview; Python 3.14 pin; project dependency declaration; environment-check script; first SQLite database; deterministic campus telemetry generator; CSV loader; shell walkthrough; SQL Island progress record; rolling-average SQL; story-seed worksheet; AI-verification worksheet; and a telemetry run-record template. The resolved uv.lock file is not yet committed.
 
 **Still required from the author:** run the environment check and all scripts locally; generate and record the actual database row count, size and timing; capture the SQLite shell tour and query-plan output; complete SQL Island and record the actual level reached; complete the named-person story and personal relevance; record the actual LLM prompt and verification. Generate and commit uv.lock after running uv lock or uv sync.
 
 ### Module 2 — Data Contracts and Legacy Schema Audits
 
-**Available:** cardinality SQL and results; integrity-defect queries; ER diagram; Pydantic/SQLAlchemy contract; generated DDL; and EER inheritance SQL/results.
+**Available:** cardinality SQL and deterministic fixture reference output; integrity-defect queries; ER diagram; Pydantic/SQLAlchemy contract; generated DDL; and an EER inheritance exercise that distinguishes disjointness from completeness. The revised EER result file is a local-run placeholder.
 
 **Still required:** rerun the scripts and preserve the actual output; finish the personal study log with sources and two ER examples; explain the business impact of the defects; verify that application validation and database constraints reject the intended invalid values; add only genuine pod discussion and feedback.
 
 ### Module 3 — LLM-Assisted SQL and Query Profiling
 
-**Available:** multi-table dashboard query, query results and plan; repeated benchmark script and recorded medians; single-day index comparison; SQL injection demonstration; and relational-algebra notes.
+**Available:** multi-table dashboard query and deterministic fixture reference output; an isolated-index benchmark script; an amortized single-day index comparison; SQL injection demonstration; and a relational-algebra explanation.
 
-**Still required:** record the actual LLM prompt and generated SQL if an assistant was used; independently check the output, plan and edge cases; rerun the benchmarks locally and confirm the method uses at least three runs and a median; explain that the index configurations in the saved dashboard benchmark are cumulative; preserve the local injection test output.
+**Still required:** record the actual LLM prompt and generated SQL if an assistant was used; independently check the output, plan and edge cases; rerun the benchmarks locally and save the repeated timings and medians; explain the effect of each isolated index configuration; preserve the local injection test output.
 
 ### Module 4 — Data Integrity, Constraints and Edge Triggers
 
-**Available:** schema and acceptance tests; CHECK, NOT NULL, primary-key and STRICT rejection evidence; foreign-key test; CSV ingestion with UPSERT; trigger definitions and tests; trigger-cost measurement; and read-only access notes.
+**Available:** schema and acceptance-test scripts; foreign-key test instructions; CSV ingestion with UPSERT; trigger definitions and tests; repeated trigger-cost benchmark; and read-only access notes. Output files are placeholders until local tests are run.
 
 **Still required:** rerun from a clean database; capture the two-run ingestion count; confirm the alarm and audit rows; rerun the trigger-cost benchmark and record the local environment; verify the read-only connection; check that foreign keys are enabled on every relevant connection.
 
 ### Module 5 — Normalization vs. Denormalization
 
-**Available:** normalization notes, setup and decomposition scripts, functional dependencies, integrity validation, normalized/denormalized query benchmarks, write-cost output, DuckDB comparison and a recommendation memo.
-
-**Recorded results to re-check:** the current text output records 200,000 report rows, a normalized query average of 121.876 ms and a denormalized query average of 88.979 ms. A separate write-cost output records flat, normalized and reporting-table insert times. These values are historical artefacts, not guaranteed results on the current machine.
+**Available:** rewritten normalization notes, an independently structured deterministic fixture generator, course-attributed decomposition SQL, integrity validation, normalized/denormalized query benchmark scripts, repeated write-cost benchmark, DuckDB comparison and a provisional recommendation memo. The performance and DuckDB result files are placeholders; no timing is currently claimed.
 
 **Still required:** rebuild the data from scripts; confirm candidate keys and functional dependencies against the course relation; rerun read and write measurements; record database/table sizes where supported; verify that normalized and denormalized queries return equivalent results; update the recommendation using the new measurements. The generated DuckDB/SQLite files should remain local and should not be committed.
 
 ### Module 6a — The Analytical Engine (DuckDB)
 
-**Available:** SQLite preparation, Parquet export, DuckDB/SQLite analytical query comparison, query-plan notes, boundary benchmark, compression comparison, refresh script and checksum/row-count checks.
-
-**Recorded results to re-check:** the existing notes report a two-million-row analytical comparison and SQLite/DuckDB timings. The same notes report that SQLite is faster for small inserts and point lookups. These figures must be tied to a fresh local run before being used as final evidence.
+**Available:** course-attributed SQLite history preparation and Parquet export, a result-equivalence-checked DuckDB/SQLite analytical benchmark, query-plan inspection, repeated boundary benchmark, batch-insert comparison, compression verification and a refresh script with an optional row-count/aggregate-sum check. The notes and decision memo now contain placeholders; no historical timings are presented as current evidence.
 
 **Still required:** rerun preparation, export, interleaved benchmark, EXPLAIN ANALYZE, boundary and refresh checks; save local outputs; report median and spread; verify row counts/checksums; state exactly which analytical copy is refreshed and how staleness is detected.
 
@@ -69,7 +65,7 @@ There is no written examination. The portfolio is the technical project report, 
 
 **Available:** SQLite JSON benchmark script; expression-index explanation; key-value comparison script; ACID/BASE/CAP notes; local SQLite concurrency fallback; lab worksheet; and workload decision record.
 
-**Important distinction:** the saved JSON and key-value output files are labelled as reference runs from a separate environment. They are useful to show expected output shape, but they are not the author's local benchmark evidence.
+**Important distinction:** the JSON and key-value output files are now placeholders for local runs. They contain no measurements from the author's computer.
 
 **Still required:** rerun JSON and key-value experiments locally; record the actual server/concurrency observation or explicitly document the fallback used; complete the real pod defence and project ticket; update the decision record with current evidence; remove any reference timings that cannot be reproduced.
 
