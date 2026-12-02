@@ -59,7 +59,7 @@ There is no written examination. The portfolio is the technical project report, 
 
 **Available:** course-attributed SQLite history preparation and Parquet export, a result-equivalence-checked DuckDB/SQLite analytical benchmark, query-plan inspection, repeated boundary benchmark, batch-insert comparison, compression verification and a refresh script with an optional row-count/aggregate-sum check. The notes and decision memo now contain placeholders; no historical timings are presented as current evidence.
 
-**Still required:** rerun preparation, export, interleaved benchmark, EXPLAIN ANALYZE, boundary and refresh checks; save local outputs; report median and spread; verify row counts/checksums; state exactly which analytical copy is refreshed and how staleness is detected.
+**Still required:** rerun preparation, export, interleaved benchmark, EXPLAIN ANALYZE, boundary and refresh checks; save local outputs; report median and spread; verify row counts and rounded aggregate sums; state exactly which analytical copy is refreshed and how staleness is detected.
 
 ### Module 6b — Polyglot Persistence and the Decision
 
