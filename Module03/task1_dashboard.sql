@@ -1,4 +1,5 @@
-
+-- Reference dashboard query from the official HSBI Databases Module 3 task.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md
 EXPLAIN QUERY PLAN
 SELECT
     c.city,
