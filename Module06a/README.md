@@ -17,7 +17,7 @@ The scripts are currently stored in `Module06/` to preserve the existing reposit
 | Decision memo | [memo.md](../Module06/memo.md) |
 | Existing overview | [Module06 README](../Module06/README.md) |
 
-Before submission, rerun the scripts locally and verify row counts/checksums, Parquet and SQLite file sizes, repeated benchmark timings and spread, the dominating `EXPLAIN ANALYZE` operator, and the decision memo. Add [Reflections/ref06a.md](../Reflections/ref06a.md) in your own words.
+Before submission, rerun the scripts locally and verify row counts and aggregate-sum checks, Parquet and SQLite file sizes, repeated benchmark timings and spread, the dominating `EXPLAIN ANALYZE` operator, and the decision memo. Add [Reflections/ref06a.md](../Reflections/ref06a.md) in your own words.
 
 ## Decision criteria for this portfolio
 
