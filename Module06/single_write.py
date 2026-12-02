@@ -34,7 +34,8 @@ def sqlite_trial(batch: bool) -> float:
 
 
 def duckdb_trial(batch: bool) -> float:
-    with duckdb.connect(":memory:") as connection:
+    connection = duckdb.connect(":memory:")
+    try:
         connection.execute(
             "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text VARCHAR, value DOUBLE)"
         )
@@ -50,6 +51,8 @@ def duckdb_trial(batch: bool) -> float:
         count = connection.execute("SELECT COUNT(*) FROM sample").fetchone()[0]
         if count != ROWS:
             raise AssertionError("DuckDB insert count is incorrect.")
+    finally:
+        connection.close()
     return elapsed
 
 
