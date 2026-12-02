@@ -1,6 +1,6 @@
 # Reflection 6a — DuckDB as an Analytical Engine
 
-> **Personal draft for Aditi to review.** The recorded benchmark values in the existing notes are reference outputs from the repository. I must rerun the scripts locally before presenting them as my own measurements.
+> **Personal draft for Aditi to review.** The benchmark notes now contain placeholders rather than reference timings. I must rerun the scripts locally before adding any measurements.
 
 ## What I take from this module
 
