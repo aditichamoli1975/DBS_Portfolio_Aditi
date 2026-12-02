@@ -8,7 +8,7 @@ The final project should bring the course topics together in one coherent vertic
 
 ## How WeatherSense fits
 
-The WeatherSense project is maintained separately from this technical module portfolio in [Dummy_Databases-Project](https://github.com/aditichamoli1975/Dummy_Databases-Project). Keeping the application separate gives the final project its own source tree while this repository contains the course exercises, reflections and evidence map.
+The WeatherSense project is maintained separately from this technical module portfolio. Keeping the application separate gives the final project its own source tree while this repository contains the course exercises, reflections and evidence map.
 
 The project documentation describes a local SQLite workflow, sample sensor data, validation and query demonstrations, and analytical work. The final assessment still needs clear evidence for the story, team roles, delivery plan, measured index improvement, injection self-test, and live demo with individual discussion. The presence of documentation or a script does not by itself prove that each criterion has been demonstrated.
 
