@@ -10,22 +10,25 @@ From the repository root in PowerShell:
 uv run python Module04/setup_db.py
 uv run python Module04/ingest.py
 uv run python Module04/ingest.py
+uv run python Module04/acceptance_tests.py
+uv run python Module04/foreign_key_test.py
 uv run python Module04/apply_triggers.py
-uv run python Module04/test_triggers.py | Tee-Object Module04/task3_results.txt
+uv run python Module04/test_triggers.py
 uv run python Module04/trigger_cost.py
 uv run python Module04/task4-access.py
 ```
 
-The first command recreates the edge database. The ingestion command is deliberately run twice to test the unique sensor/timestamp key and UPSERT. The trigger test then checks the alarm and audit records. The benchmark uses an in-memory fixture so that its trigger comparison does not depend on rows left in edge.db.
+The first command recreates the edge database. The ingestion command is deliberately run twice to test the unique sensor/timestamp key and UPSERT. The two test scripts execute each constraint and foreign-key case independently and print the actual SQLite error for rejected statements. The trigger test checks alarm and audit records. The benchmark uses an in-memory fixture so its trigger comparison does not depend on rows left in edge.db.
 
 ## Task A — Constraint acceptance
 
-- [task-a-acceptance.sql](task-a-acceptance.sql) compares permissive storage with a STRICT constrained table.
+- [task-a-acceptance.sql](task-a-acceptance.sql) is the original SQLite-shell exercise comparing permissive storage with a STRICT constrained table.
+- [acceptance_tests.py](acceptance_tests.py) runs the acceptance cases independently, captures the actual SQLite exception for each rejected insert, and checks the permitted numeric conversion and CHECK/NULL distinction.
+- [foreign_key_test.py](foreign_key_test.py) compares a missing-reference insert with foreign-key enforcement OFF and ON, using separate connections.
 - [task-a-followup.sql](task-a-followup.sql) explores duplicate keys, numeric overflow and the difference between a broad numeric CHECK and a domain-specific rule.
-- [task-a-acceptance-output.txt](task-a-acceptance-output.txt) is awaiting the actual local shell output.
-- [foreign_key_results.txt](foreign_key_results.txt) describes the expected connection-level foreign-key behaviour; replace it with the local commands and errors after testing.
+- [task-a-acceptance-output.txt](task-a-acceptance-output.txt) and [foreign_key_results.txt](foreign_key_results.txt) are still placeholders until you run the scripts on your computer.
 
-Run deliberately failing SQL statements separately in the sqlite3 shell so each rejection can be inspected. Foreign-key enforcement must be enabled on every connection that needs it.
+The Python test scripts make the expected cases reproducible, but their output in GitHub Actions is not evidence that you personally ran the task. Save your own local output when we work on the evidence stage.
 
 ## Task 2 — CSV ingestion
 
@@ -35,7 +38,7 @@ Run deliberately failing SQL statements separately in the sqlite3 shell so each 
 
 ## Task 3 — Alarm and audit behaviour
 
-[task3-triggers.sql](task3-triggers.sql) defines the vibration alarm and reading-value audit triggers. [test_triggers.py](test_triggers.py) exercises both paths. [trigger_cost.py](trigger_cost.py) compares repeated 10,000-row insert trials with and without the alarm trigger and writes the local median timings to [task3-performance.txt](task3-performance.txt).
+[task3-triggers.sql](task3-triggers.sql) defines the vibration alarm and reading-value audit triggers. [test_triggers.py](test_triggers.py) exercises both paths. [trigger_cost.py](trigger_cost.py) compares repeated 10,000-row insert trials with and without the alarm trigger and writes local median timings to [task3-performance.txt](task3-performance.txt).
 
 [task3_results.txt](task3_results.txt) is reserved for the actual output from test_triggers.py. The older output mixed a separate status-audit example with the reading trigger test; it has been cleared to avoid confusing the two.
 
@@ -59,4 +62,4 @@ This supplementary fixture is not required to interpret the main reading trigger
 
 ## Course source
 
-The sensor schema, UPSERT pattern, alarm trigger and audit trigger follow the [official HSBI Databases Module 4 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md). Those supplied examples are identified in the relevant files. The Python helpers and supplementary checks are this portfolio's implementations.
+The sensor schema, UPSERT pattern, alarm trigger and audit trigger follow the [official HSBI Databases Module 4 instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md). The Python helpers and supplementary checks are this portfolio's implementations.

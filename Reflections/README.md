@@ -1,6 +1,6 @@
 # Reflection Logbook
 
-The course uses reflections as an engineering decision log: what I tried, what I learned, what was difficult, how I verified AI suggestions, and how I assessed my progress. The reflections below are written as drafts based on the artefacts currently in this portfolio.
+The course uses reflections as an engineering decision log: what I tried, what I learned, what was difficult, how I verified AI suggestions, and how I assessed my progress. The reflections below are structured drafts based on the artefacts currently in this portfolio.
 
 | Entry | Course block | Reflection |
 |---|---|---|
@@ -15,13 +15,12 @@ The course uses reflections as an engineering decision log: what I tried, what I
 
 ## Important before submission
 
-These are structured first-person drafts, not a substitute for remembering the actual class experience. I must complete the sections about pod discussion, instructor feedback, help given or received, and actual AI use from my own notes. If a conversation or activity did not happen, I should say so rather than invent it.
+These are structured first-person drafts, not a substitute for remembering the actual class experience. Complete the sections about pod discussion, instructor feedback, help given or received, and actual AI use from your own notes. If a conversation or activity did not happen, say so rather than invent it.
 
-Benchmark values in the reflections are transcribed from result files already present in the portfolio. I must rerun the relevant scripts on my machine and replace any reference or stale results with the actual output before treating them as final evidence.
+Some checked-in result files are placeholders or reference outputs from another environment. Rerun the relevant scripts on your computer and replace those files only with output you actually generated. Do not treat GitHub Actions timings as personal-machine measurements.
 
 Use the [course reflection template](TEMPLATE.md) if a later teaching block requires another entry.
 
-
 ## Critical-review support
 
-A set of suggested, module-specific AI review prompts is available in [docs/AI_PROMPT_BANK.md](../docs/AI_PROMPT_BANK.md). These are prompt ideas, not a claim that the prompts have already been used. If I use one, I should record the actual interaction and independently test its suggestions in the relevant module worksheet.
+A set of suggested, module-specific AI review prompts is available in [docs/AI_PROMPT_BANK.md](../docs/AI_PROMPT_BANK.md). These are prompt ideas, not a claim that the prompts have already been used. If you use one, record the actual interaction and independently test its suggestions in the relevant module worksheet.
