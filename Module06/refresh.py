@@ -1,122 +1,122 @@
-from pathlib import Path
+"""Refresh the Parquet reporting copy from SQLite and optionally verify it.
+
+Run from the repository root:
+    uv run python Module06/refresh.py --check
+
+The check compares row count and rounded SUM(part_price). This aggregate is a
+useful consistency check, not a cryptographic checksum or a freshness proof.
+"""
 import argparse
 import csv
+from pathlib import Path
 import sqlite3
 import tempfile
 import time
 
 import duckdb
 
+MODULE_DIR = Path(__file__).resolve().parent
+SQLITE_DATABASE = MODULE_DIR / "history.db"
+PARQUET_TARGET = MODULE_DIR / "report_history.parquet"
+COLUMNS = (
+    "job_id", "machine_id", "site", "technician",
+    "part_no", "part_price", "done_on",
+)
 
-here = Path(__file__).parent
-db_path = here / "history.db"
-parquet_path = here / "report_history.parquet"
+
+def sqlite_metrics() -> tuple[int, float]:
+    with sqlite3.connect(SQLITE_DATABASE) as connection:
+        rows, total = connection.execute("""
+            SELECT COUNT(*), ROUND(SUM(part_price), 2)
+            FROM report_history
+        """).fetchone()
+    return int(rows), float(total or 0.0)
 
 
-def sql_path(path):
-    return str(path).replace("\\", "/").replace("'", "''")
-
-
-def refresh():
-    started = time.perf_counter()
-
-    # Read the source data and its expected metrics from SQLite
-    sqlite_conn = sqlite3.connect(db_path)
-
-    sqlite_rows, sqlite_sum = sqlite_conn.execute("""
-        SELECT COUNT(*), ROUND(SUM(part_price), 2)
-        FROM report_history
-    """).fetchone()
-
-    # Export SQLite data to a temporary CSV
-    with tempfile.NamedTemporaryFile(
-        mode="w",
-        encoding="utf-8",
-        newline="",
-        suffix=".csv",
-        delete=False,
-    ) as temp:
-        temp_path = Path(temp.name)
-
-        writer = csv.writer(temp)
-        writer.writerow([
-            "job_id", "machine_id", "site", "technician",
-            "part_no", "part_price", "done_on"
-        ])
-
-        cursor = sqlite_conn.execute("SELECT * FROM report_history")
-
-        while True:
-            batch = cursor.fetchmany(50000)
-            if not batch:
-                break
-            writer.writerows(batch)
-
-    sqlite_conn.close()
-
-    # Rebuild Parquet with DuckDB
-    con = duckdb.connect()
-
-    csv_sql = sql_path(temp_path)
-    parquet_sql = sql_path(parquet_path)
-
-    con.execute(f"""
-        COPY (
-            SELECT *
-            FROM read_csv_auto(
-                '{csv_sql}',
-                header = true,
-                encoding = 'utf-8'
-            )
+def export_source_csv(destination: Path) -> None:
+    with sqlite3.connect(SQLITE_DATABASE) as connection:
+        cursor = connection.execute(
+            "SELECT job_id, machine_id, site, technician, part_no, part_price, done_on "
+            "FROM report_history"
         )
-        TO '{parquet_sql}'
-        (FORMAT parquet)
-    """)
+        with destination.open("w", newline="", encoding="utf-8") as output:
+            writer = csv.writer(output)
+            writer.writerow(COLUMNS)
+            while batch := cursor.fetchmany(50_000):
+                writer.writerows(batch)
 
-    # Check the rebuilt Parquet
-    parquet_rows, parquet_sum = con.execute(f"""
-        SELECT COUNT(*), ROUND(SUM(part_price), 2)
-        FROM read_parquet('{parquet_sql}')
-    """).fetchone()
 
-    con.close()
-    temp_path.unlink(missing_ok=True)
+def build_temporary_parquet(csv_file: Path, parquet_file: Path) -> tuple[int, float]:
+    csv_path = csv_file.as_posix().replace("'", "''")
+    parquet_path = parquet_file.as_posix().replace("'", "''")
+    with duckdb.connect(":memory:") as connection:
+        connection.execute(f"""
+            COPY (
+                SELECT * FROM read_csv_auto(
+                    '{csv_path}', header = true, encoding = 'utf-8'
+                )
+            )
+            TO '{parquet_path}'
+            (FORMAT PARQUET)
+        """)
+        rows, total = connection.execute(f"""
+            SELECT COUNT(*), ROUND(SUM(part_price), 2)
+            FROM read_parquet('{parquet_path}')
+        """).fetchone()
+    return int(rows), float(total or 0.0)
 
-    elapsed_ms = (time.perf_counter() - started) * 1000
-    size_mb = parquet_path.stat().st_size / 1_000_000
 
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="compare SQLite and the rebuilt Parquet row count and aggregate sum",
+    )
+    args = parser.parse_args()
+
+    if not SQLITE_DATABASE.exists():
+        raise SystemExit(f"Missing source database: {SQLITE_DATABASE}")
+
+    started = time.perf_counter()
+    source_rows, source_sum = sqlite_metrics()
+
+    with tempfile.TemporaryDirectory(
+        prefix="module06-refresh-",
+        dir=MODULE_DIR,
+    ) as temporary:
+        temp_dir = Path(temporary)
+        csv_file = temp_dir / "history_export.csv"
+        parquet_file = temp_dir / "report_history.parquet"
+
+        export_source_csv(csv_file)
+        target_rows, target_sum = build_temporary_parquet(csv_file, parquet_file)
+
+        matches = (source_rows, source_sum) == (target_rows, target_sum)
+        if args.check and not matches:
+            elapsed = (time.perf_counter() - started) * 1000
+            print(
+                f"CHECK FAILED: SQLite=({source_rows}, {source_sum:.2f}) "
+                f"Parquet=({target_rows}, {target_sum:.2f})"
+            )
+            print(f"elapsed_ms={elapsed:.1f}; existing Parquet file was not replaced")
+            return 1
+
+        PARQUET_TARGET.unlink(missing_ok=True)
+        parquet_file.replace(PARQUET_TARGET)
+
+    elapsed = (time.perf_counter() - started) * 1000
+    size_mb = PARQUET_TARGET.stat().st_size / 1_000_000
     print(
-        f"rows={parquet_rows} "
-        f"checksum={parquet_sum:.2f} "
-        f"parquet_mb={size_mb:.2f} "
-        f"elapsed_ms={elapsed_ms:.1f}"
+        f"rows={target_rows} aggregate_sum={target_sum:.2f} "
+        f"parquet_mb={size_mb:.2f} elapsed_ms={elapsed:.1f}"
     )
+    if args.check:
+        print("CHECK OK: row count and aggregate sum match SQLite.")
+    else:
+        print("Refresh complete. Use --check to verify against SQLite.")
+    return 0
 
-    return (
-        sqlite_rows, sqlite_sum,
-        parquet_rows, parquet_sum
-    )
 
-
-parser = argparse.ArgumentParser()
-parser.add_argument("--check", action="store_true")
-args = parser.parse_args()
-
-if not db_path.exists():
-    raise SystemExit(f"Missing database: {db_path}")
-
-sqlite_rows, sqlite_sum, parquet_rows, parquet_sum = refresh()
-
-if args.check:
-    print(
-        f"SQLite: rows={sqlite_rows}, checksum={sqlite_sum:.2f} | "
-        f"Parquet: rows={parquet_rows}, checksum={parquet_sum:.2f}"
-    )
-
-    if (
-        sqlite_rows != parquet_rows
-        or sqlite_sum != parquet_sum
-    ):
-        raise SystemExit(1)
-
-    print("CHECK OK")
+if __name__ == "__main__":
+    raise SystemExit(main())
