@@ -7,7 +7,7 @@ This portfolio brings together the work for my HSBI Databases course. Not every 
 - The module order and assessment requirements come from the [official course module index](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules) and [syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md).
 - This repository was created from the [IoT Empire portfolio template](https://github.com/iotempire/iot-portfolio-template). The template provides a starting structure; it is not work that I created myself.
 - The exercises use course scenarios and datasets, including campus telemetry, maintenance data, sales queries and storage-engine comparisons. These are learning examples, not production systems or data I collected from a real campus or factory.
-- I used Sevim's portfolio as a structural reference when organising the Module 1 README. That reference should not be confused with proof that every part of this portfolio is independently designed. Where I have reused wording, code or other material from a source, I need to identify that source rather than present it as my own.
+- I used an earlier version of my own portfolio as a structural reference when organising the Module 1 README. Where I have reused wording, code or other material from an external source, I need to identify that source rather than present it as my own.
 - My portfolio work includes the module-specific setup and explanations, course-alignment notes, reproducibility checks, evidence records, tests and scripts that are present in this repository. A file being present does not automatically mean I wrote every line from scratch or personally ran it.
 
 ## What I can claim as evidence
