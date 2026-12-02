@@ -15,7 +15,8 @@ DATA = [(index, f"key-{index}", index * 1.5) for index in range(ROWS)]
 
 
 def sqlite_trial(batch: bool) -> float:
-    with sqlite3.connect(":memory:") as connection:
+    connection = sqlite3.connect(":memory:")
+    try:
         connection.execute(
             "CREATE TABLE sample (id INTEGER PRIMARY KEY, key_text TEXT, value REAL)"
         )
@@ -30,7 +31,9 @@ def sqlite_trial(batch: bool) -> float:
         count = connection.execute("SELECT COUNT(*) FROM sample").fetchone()[0]
         if count != ROWS:
             raise AssertionError("SQLite insert count is incorrect.")
-    return elapsed
+        return elapsed
+    finally:
+        connection.close()
 
 
 def duckdb_trial(batch: bool) -> float:
@@ -51,21 +54,21 @@ def duckdb_trial(batch: bool) -> float:
         count = connection.execute("SELECT COUNT(*) FROM sample").fetchone()[0]
         if count != ROWS:
             raise AssertionError("DuckDB insert count is incorrect.")
+        return elapsed
     finally:
         connection.close()
-    return elapsed
 
 
-def median_runs(function) -> list[float]:
+def sample_runs(function) -> list[float]:
     return [function() for _ in range(TRIALS)]
 
 
 def main() -> None:
     measurements = {
-        "SQLite row-by-row": median_runs(lambda: sqlite_trial(False)),
-        "SQLite executemany": median_runs(lambda: sqlite_trial(True)),
-        "DuckDB row-by-row": median_runs(lambda: duckdb_trial(False)),
-        "DuckDB executemany": median_runs(lambda: duckdb_trial(True)),
+        "SQLite row-by-row": sample_runs(lambda: sqlite_trial(False)),
+        "SQLite executemany": sample_runs(lambda: sqlite_trial(True)),
+        "DuckDB row-by-row": sample_runs(lambda: duckdb_trial(False)),
+        "DuckDB executemany": sample_runs(lambda: duckdb_trial(True)),
     }
 
     print(f"Rows per trial: {ROWS}; trials: {TRIALS}; statistic: median")
