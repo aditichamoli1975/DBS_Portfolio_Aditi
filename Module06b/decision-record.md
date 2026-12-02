@@ -1,31 +1,40 @@
-# Module 06b — Storage Decision Record
+# Module 6b — Storage Decision Record
 
-Decision for Kortmann, based on the course measurements in Module 06a and the completed Module 04 integrity work. For Module 06b, replace the marked sample/reference timings with the local run before submission.
+**Status: provisional.** This is a design proposal based on the workload descriptions and the evidence currently recorded elsewhere in the portfolio. It is not a claim that every benchmark or class discussion has been completed locally. Replace provisional evidence with verified results before submission.
 
-| Workload | Engine | Why | Evidence | Cost accepted | What breaks if stale/missing? |
-|---|---|---|---|---|---|
-| Month-end report over two years | Parquet + DuckDB | Columnar scan and aggregation are much faster than the operational row store; the operational writer remains free | Module 06a: 2M-row dashboard SQLite 2746.5 ms vs DuckDB 26.2 ms (104.9×); monthly 3740.8 ms vs 56.2 ms (66.6×); refresh checks passed twice | Scheduled export and a stale reporting copy | Rebuild Parquet from SQLite; report shows last successfully refreshed data |
-| Sensor/job ingest, every 30 s, crash must not lose rows | SQLite | Transactional writes, constraints, and idempotent UPSERT protect operational records | Module 04: unique (sensor_id, ts) plus UPSERT; ingestion was run twice and total remained 4 rows; invalid values/references rejected by constraints | Single-machine writer coordination; not a shared network server | A failed transaction rolls back; restore/replay source CSV or retry idempotently |
-| Vendor metadata that gains fields | SQLite JSON column with json_valid and expression index | Keeps metadata beside relational machine rows; new optional fields need no table migration; index supports the exact vendor path | Module 06b JSON benchmark: json_extract(meta,'$.vendor') plan uses ix_device_vendor; alternate ->> expression shows table scan | JSON values lack normal per-field column typing; index is expression-specific | Missing/invalid metadata is rejected by CHECK; unindexed paths may scan |
-| Dashboard session state | Key-value store for exact-key get/set; choose SQLite if session analytics/transactions are required | Access pattern is one key at a time; simple KV is appropriate. SQLite adds SQL queries and constraints | KV sample run (20,000 keys): shelve set 3.809 s/get 0.095 s; SQLite set 0.030 s/get 0.085 s. These are environment-specific reference timings, not user's local measurement. shelve backend in sample was dbm.sqlite3. | KV has no convenient relational queries; shelve backend/platform behavior varies | Expired or missing session means user must sign in/reselect filters; keep sessions short-lived |
-| *(optional)* Concurrent users on the network | PostgreSQL server | Central server supports multiple clients and coordinates conflicting writes | Course Task 1 design: two clients update one row; record the actual wait/lock outcome in lab.md. This row is a design choice until your pod test is recorded. | Network latency, credentials/operations, and server availability become dependencies | Server outage/partition makes clients unable to reach the shared database |
+## Workload choices
 
-## If Kortmann could run only one engine, which would it be — and what would break first?
+| Workload | Candidate | Reason for the choice | Evidence available now | Main trade-off / failure concern |
+|---|---|---|---|---|
+| Operational sensor and job ingestion | SQLite | Transactions, constraints and idempotent writes are useful when incoming records must remain consistent. | Module 4 schema and UPSERT exercise. Recheck the local ingestion output before claiming the test passed on this machine. | A single local database file is not a multi-writer server. A failed or delayed ingest needs a replay/retry plan. |
+| Large analytical reports | Parquet queried with DuckDB | Columnar storage and analytical execution suit scans and aggregations better than a row-oriented operational workload. | Module 6a benchmark artefacts. Treat the stored numbers as reference evidence until rerun and recorded with the local environment. | Export/refresh work is required; reports may be stale if refresh fails. |
+| Optional vendor/device attributes | JSON within SQLite | Keeps changing metadata next to the relational device row without adding a column for every optional field. | Module 6b JSON script compares an indexed `json_extract` expression with an alternate expression. Confirm the plan locally. | JSON fields have fewer ordinary column-level guarantees; an expression index only helps matching expressions. |
+| Dashboard session state | Key-value storage for exact-key access; SQLite if querying/constraints are needed | A direct key lookup is simple in a key-value model. SQLite is more flexible if sessions must be filtered, grouped or joined. | Module 6b benchmark script. Local timing and backend have not yet been recorded in this document. | Backend and timing vary by platform; a simple key-value API does not provide the same relational query facilities. |
+| Multiple remote clients | A server database such as PostgreSQL | A central server is designed to serve multiple clients and coordinate concurrent transactions. | Requires the actual authorised course-server/pod observation. The local SQLite lock demonstration is not evidence for this row. | Network availability, credentials, administration and latency become part of the system. |
 
-**Choice: SQLite.** It is the strongest single-engine compromise for Kortmann's operational workload: reliable ingest, constraints, UPSERT, local access, JSON metadata, and key lookups. The measured Module 06a boundary shows that it is much faster than DuckDB for small row-oriented inserts and point lookups (SQLite 1.1 ms vs DuckDB 442.9 ms for 1,000 inserts; 1.1 ms vs 646.8 ms for point lookups).
+## If only one engine could be operated
 
-**What breaks first:** the two-year analytical report. Module 06a measured DuckDB + Parquet at 66.6×–104.9× faster for the report queries. If forced to use SQLite alone, the report remains correct but takes substantially longer and competes with operational work.
+**Provisional choice: SQLite**, because the core operational workload described here needs reliable writes, constraints, transactions and local access. It can also store JSON metadata and support ordinary relational queries.
 
-## Pod defence — complete after discussion
+The first capability likely to become uncomfortable is the large analytical report. The Module 6a examples suggest that DuckDB with Parquet is a better fit for repeated large scans, but I should cite the measured speed-up only after rerunning the benchmark and recording the actual output, dataset size and machine. A correct report that takes longer is a performance trade-off, not necessarily a correctness failure.
 
-- Challenge/question from the other pod: **TODO — add the actual question.**
-- What changed after the defence: **TODO — record whether a row changed.**
-- Why it changed (or why the original decision stayed): **TODO — add the pod's reason.**
+This is a workload-based compromise, not a claim that SQLite is the best engine for every part of the system.
 
-## Completion check
+## Decision review after the pod discussion
 
-- [x] Required workloads have a proposed engine and supporting course evidence.
-- [x] “Only one engine” line is defended with Module 06a measurements.
-- [ ] Replace the KV reference timings with local timings.
-- [ ] Record the actual Task 1 server/concurrency observation.
-- [ ] Add real pod defence notes and whether a row changed.
+- Question or objection actually raised: **Add the wording from the discussion**
+- Evidence or requirement challenged: **Add**
+- Did the proposed design change? **Add yes/no**
+- Reason for keeping or changing it: **Add the group's actual reasoning**
+
+## Verification before submission
+
+- [ ] Replace reference benchmark figures with local results, or label them clearly as reference data.
+- [ ] Record the Python/SQLite versions and `shelve` backend for the key-value test.
+- [ ] Add the actual course-server/concurrency observation, or state that it was not completed.
+- [ ] Record the real pod defence and project ticket.
+- [ ] Check that every numerical claim points to a reproducible output file.
+
+## Basis and limitations
+
+The exercise structure follows the [official HSBI Databases module materials](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules). The operational/analytical split is a design interpretation of the course workloads. The final choice must be checked against the actual project requirements rather than treated as a universal rule.
