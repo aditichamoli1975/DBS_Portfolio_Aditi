@@ -1,3 +1,6 @@
+-- Reporting-table exercise follows the official HSBI Databases Module 5 task.
+-- Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/05-normalization-vs-denormalization.md
+-- The explicit schema and date index below are the portfolio implementation.
 -- Build a disposable read model from the normalized operational tables.
 -- The date index supports the date-filtered report query used in benchmark.py.
 DROP TABLE IF EXISTS report_jobpart;
