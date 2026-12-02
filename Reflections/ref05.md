@@ -10,9 +10,9 @@ Denormalization is a deliberate trade-off. A reporting table can reduce joins fo
 
 ## What the current experiment is designed to show
 
-The Module 5 workload creates a 200,000-row job-part relation, decomposes it into Machine, Part, Job and JobPart, and builds a denormalized reporting projection. The existing SQLite result file records a normalized query average of 121.876 ms and a denormalized query average of 88.979 ms. A separate output contains write timings, while the storage script attempts to measure database and table sizes.
+The Module 5 workload creates a 200,000-row job-part relation, decomposes it into Machine, Part, Job and JobPart, and builds a denormalized reporting projection. The result files now contain placeholders rather than historical timings. The revised scripts use repeated samples, verify selected dependencies and compare the normalized and reporting representations.
 
-Those numbers are useful as a starting point for analysis, but the revised benchmark should report medians, check that the two query designs return equivalent results and record the machine/software environment. Single-run write timings should be treated as indicative, not conclusive.
+I still need to run the pipeline locally, confirm result equivalence, and record the actual medians, write-cost samples, storage information and machine/software environment. No performance conclusion should be drawn before those runs.
 
 ## My design position
 
