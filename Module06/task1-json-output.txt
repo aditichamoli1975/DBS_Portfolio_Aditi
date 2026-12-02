@@ -1,10 +1,26 @@
--- Task 1 output captured from the 1,000-row JSON benchmark
--- Expression index plan:
+REFERENCE OUTPUT — THREE-ROW JSON WARM-UP
+This file corresponds to Module06/task1-json.sql, not the 1,000-row
+Module06b JSON benchmark. Re-run the SQL locally to confirm the plan
+on the installed SQLite version.
+
+Scalar extraction:
+cnc-01     Siemens
+cnc-02     Fanuc
+molder-07  Arburg
+
+Expanded properties for cnc-01:
+vendor       Siemens
+firmware     4.2
+calibrated   2026-01-10
+
+Expected indexed lookup plan:
 SEARCH device USING INDEX ix_device_vendor (<expr>=?)
 
--- ->> shorthand plan:
+Expected alternate-expression plan:
 SCAN device
 
-Conclusion: SQLite uses the expression index when the query expression matches
-the indexed json_extract expression. The ->> expression is not identical,
-so this plan scans the table.
+Interpretation:
+The first predicate uses the same json_extract expression as the index.
+The ->> predicate is a different expression, so the expression index is
+not selected in this plan. This is a small illustrative fixture; the
+main performance exercise is Module06b/json_bench.py.
