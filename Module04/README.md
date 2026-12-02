@@ -11,7 +11,7 @@ uv run python Module04/setup_db.py
 uv run python Module04/ingest.py
 uv run python Module04/ingest.py
 uv run python Module04/apply_triggers.py
-uv run python Module04/test_triggers.py
+uv run python Module04/test_triggers.py | Tee-Object Module04/task3_results.txt
 uv run python Module04/trigger_cost.py
 uv run python Module04/task4-access.py
 ```
