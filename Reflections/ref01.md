@@ -29,3 +29,9 @@ I need to run the environment check and scripts from a clean checkout, record th
 ## Next step
 
 Use the run instructions in [Module 1](../Module01/README.md), then update the [telemetry run record](../Module01/telemetry-run-record.md) with local measurements.
+
+## What I can improve next
+
+I can make the evidence chain more precise by recording the exact command, environment, row count and database size from a clean run. I should explain one query-plan choice in relation to the actual query rather than treating the words SCAN or SEARCH as a performance verdict. I can also strengthen the story by identifying a real decision-maker and explaining what decision a reading or rolling average would support. SQL Island progress and any AI-assisted work should be added only after I have actually completed and checked them.
+
+*Suggested critical-review prompt:* [Module 1 prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-1--local-first-and-query-correctness).
