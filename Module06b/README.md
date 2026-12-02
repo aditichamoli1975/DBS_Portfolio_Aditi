@@ -43,4 +43,4 @@ Generated databases and `shelve` backend files are local artefacts; do not commi
 
 ## Source and attribution
 
-The JSON and key-value exercises follow the examples supplied in the [HSBI Databases course module materials](https://github.com/iotempire/iotempire-teaching/tree/main/full-classes/hsbi-databases-10d/modules). Their similarity to another student's implementation is not, by itself, evidence of shared student authorship. The analysis, measured results, project record and reflection in this portfolio must be supported by my own work and observations.
+The JSON and key-value exercises follow the examples supplied in the [HSBI Databases course module materials](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). Their similarity to another student's implementation is not, by itself, evidence of shared student authorship. The analysis, measured results, project record and reflection in this portfolio must be supported by my own work and observations.
