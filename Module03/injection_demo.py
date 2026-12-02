@@ -1,4 +1,6 @@
-
+# Course example: HSBI Databases, Module 3.
+# Source: https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md
+# Retained as supplied for the assigned vulnerable-versus-parameterized comparison.
 """Demonstrate SQL injection and its one correct fix: bound parameters."""
 
 import sqlite3
@@ -29,10 +31,8 @@ if __name__ == "__main__":
 
     try:
         print("injected :", vulnerable("' OR '1'='1")[:3], "...")
-    except sqlite3.Error as e:
-        print("injected : crashed with", e)
+    except sqlite3.Error as error:
+        print("injected : crashed with", error)
 
     print("safe     :", safe("' OR '1'='1"))
-
     conn.close()
-
