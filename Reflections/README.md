@@ -20,3 +20,8 @@ These are structured first-person drafts, not a substitute for remembering the a
 Benchmark values in the reflections are transcribed from result files already present in the portfolio. I must rerun the relevant scripts on my machine and replace any reference or stale results with the actual output before treating them as final evidence.
 
 Use the [course reflection template](TEMPLATE.md) if a later teaching block requires another entry.
+
+
+## Critical-review support
+
+A set of suggested, module-specific AI review prompts is available in [docs/AI_PROMPT_BANK.md](../docs/AI_PROMPT_BANK.md). These are prompt ideas, not a claim that the prompts have already been used. If I use one, I should record the actual interaction and independently test its suggestions in the relevant module worksheet.

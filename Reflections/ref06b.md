@@ -29,3 +29,9 @@ I need to rerun the JSON and key-value comparisons locally, record the backend u
 ## Next step
 
 Use [Module 6b](../Module06b/README.md), complete the [lab notes](../Module06b/lab.md), and revise the [decision record](../Module06b/decision-record.md) from verified evidence.
+
+## What I can improve next
+
+I can make the polyglot decision more evidence-led by stating the access pattern and consistency needs before selecting an engine. For JSON, I should compare the exact indexed expression with a non-matching expression and preserve both query plans. For key-value storage, I should report the actual backend and persistence behaviour as well as timings. I should keep local SQLite concurrency evidence separate from observations on an authorized shared PostgreSQL server, and include the operational costs of backup, credentials, availability and recovery in the final decision.
+
+*Suggested critical-review prompt:* [Module 6b prompt in the AI prompt bank](../docs/AI_PROMPT_BANK.md#module-6b--polyglot-persistence-and-engine-selection).
