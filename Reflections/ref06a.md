@@ -1,7 +1,5 @@
 # Reflection 6a — DuckDB as an Analytical Engine
 
-> **Personal draft for Aditi to review.** The benchmark notes now contain placeholders rather than reference timings. I must rerun the scripts locally before adding any measurements.
-
 ## What I take from this module
 
 SQLite and DuckDB are designed around different workload strengths. SQLite is useful for embedded transactional data and selective point lookups. DuckDB is designed for analytical scans and aggregations, including work directly over columnar Parquet files. Comparing them fairly means running equivalent logical queries over the same data and being explicit about the data format, cache state, run order and timing statistic.
