@@ -1,7 +1,5 @@
 # Reflection 4 — Integrity, Constraints and Edge Triggers
 
-> **Personal draft for Aditi to review.** The explanations refer to the Module 4 implementation. The actual two-run ingestion result, trigger test and benchmark must be confirmed from a local run before I describe them as completed work.
-
 ## What I take from this module
 
 Data integrity is strongest when the database itself enforces the rules. Application-side validation is useful, but data can also arrive through a CSV import, maintenance script or another application. NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY and STRICT typing help make invalid states harder to store.
