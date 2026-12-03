@@ -1,7 +1,5 @@
 # Reflection 5 — Normalization and Denormalization
 
-> **Personal draft for Aditi to review.** The result files are now placeholders because the previous measurements were not verified on this computer. I need to run the experiment locally and add the actual evidence.
-
 ## What I take from this module
 
 Normalization is about representing each fact in the right place so that updates do not leave contradictory copies. Functional dependencies help explain why a particular key determines other attributes and why a flat relation can produce update, insertion and deletion anomalies.
