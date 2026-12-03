@@ -1,7 +1,5 @@
 # Reflection 3 — LLM-Assisted SQL and Query Profiling
 
-> **Personal draft for Aditi to review.** The saved query output in this repository is existing project evidence, not a claim that I personally ran it on my computer. I will replace or confirm it after reproducing the run locally.
-
 ## What I take from this module
 
 An index is not automatically useful just because it exists. Its value depends on the query's filters, joins, ordering, selectivity and the query planner's chosen access path. A table scan can be reasonable when a query needs a large share of the rows; an index can be valuable for a selective lookup. The plan needs to be interpreted in the context of the question.
