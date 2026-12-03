@@ -1,7 +1,5 @@
 # Reflection 1 — Local-First Foundations
 
-> **Personal draft for Aditi to review.** This draft reflects on the concepts and files in this portfolio. It does not claim that I completed SQL Island, collected campus data, used an AI assistant, or ran the local benchmarks. I will add those details only after I have done the work.
-
 ## What I take from this module
 
 The most important distinction for me is that a database does not always need a separate server. SQLite can be embedded in an application and stored as a local file, which makes it a practical choice for a single-user or small local workflow. A client/server database becomes more useful when several clients need shared access, centralized permissions or concurrent writes. The choice should follow the workload rather than the idea that one technology is always more advanced.
