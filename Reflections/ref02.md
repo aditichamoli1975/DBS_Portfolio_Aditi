@@ -1,6 +1,5 @@
 # Reflection 2 — Data Contracts and Legacy Schema Audits
 
-> **Personal draft for Aditi to review.** The technical discussion below is based on the schema examples and scripts in this repository. Personal study-group discussion, AI use and local test outcomes are deliberately left for my own factual record.
 
 ## What I take from this module
 
